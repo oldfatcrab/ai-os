@@ -1,0 +1,4 @@
+# Managed by chezmoi from ai-os (home/dot_zshrc). Edit there, then `chezmoi apply`.
+
+# zinit, installed by Homebrew (see Brewfile). Add plugins with `zinit light <repo>`.
+source "${HOMEBREW_PREFIX:-/opt/homebrew}/opt/zinit/zinit.zsh"
