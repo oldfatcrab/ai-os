@@ -15,6 +15,7 @@ Every install or setting change on the Mac, newest last. "Manual" = a person has
 | 2026-12-18 | LazyVim starter, no extras (permission given for this non-brew install) | starter files copied to `home/private_dot_config/nvim`, `chezmoi apply`; first `nvim` run installs LazyVim's core plugins | Neovim distro | no |
 | 2026-12-18 | ripgrep 16.0, fd 10.5, fzf 0.76, tree-sitter-cli 0.27, Meslo LG Nerd Font 3.5.1 | `brew install ripgrep fd fzf tree-sitter-cli` and `brew install --cask font-meslo-lg-nerd-font` | What LazyVim needs | no (Brewfile) |
 | 2026-12-18 | `~/.ssh/config` now managed (1Password SSH agent; GitHub over port 443); `~/.ssh` set to 700 | `home/private_dot_ssh/config.tmpl`, `chezmoi apply` | Same content as before; macOS branch only | no |
+| 2026-12-18 | Deleted the extra SSH key `gh auth login` made (`~/.ssh/id_ed25519`); GitHub login uses the "Github Auth Mac Mini" key in 1Password | `rm ~/.ssh/id_ed25519 ~/.ssh/id_ed25519.pub`; remove the "GitHub CLI" key at github.com/settings/keys | One key, kept in 1Password. Next time answer "no" when `gh auth login` offers to make an SSH key | **yes** (GitHub side) |
 
 ## Still manual
 
