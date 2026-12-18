@@ -54,9 +54,15 @@ _star_dir() {
     first=0
   done
   _star_dir_out
-  # Shorten only when the path is long enough that it might not fit.
-  if [[ $p != / ]] && (( ${#p} > 80 || ${#p} + 30 > COLUMNS )); then
-    local line=${${(@f)"$(starship prompt --terminal-width=$COLUMNS 2>/dev/null)"}[1]}
+  # Shorten only when the line might not fit: a rough width guess first, so
+  # starship runs a second time only for long lines.
+  local -i est=$(( ${#p} + 40 + 13 + ${#jobstates} * 4 )); local v
+  for v in STAR_OK STAR_ERR STAR_DUR STAR_VENV STAR_CONDA STAR_NODEENV STAR_CTX STAR_CTXB STAR_NIX CHEZMOI; do
+    [[ -n ${(P)v} ]] && (( est += ${#${(P)v}} + 5 ))
+  done
+  unset STARSHIP_CONFIG
+  if [[ $p != / ]] && (( ${#p} > 80 || est > COLUMNS )); then
+    local line=${${(@f)"$(starship prompt --terminal-width=$COLUMNS --jobs=${#jobstates} 2>/dev/null)"}[1]}
     line=${(S)line//\%\{*\%\}}
     local -i need=$(( ${#${line//─}} + 1 - COLUMNS )) j saved
     (( ${#p} - 80 > need )) && need=$(( ${#p} - 80 ))
@@ -70,6 +76,8 @@ _star_dir() {
       (( saved > 0 )) && short[k]=$s[1,j] && (( need -= saved ))
     done
     _star_dir_out
+    # Still too long: drop line 1's right side, as p10k does.
+    (( need > 0 )) && export STARSHIP_CONFIG=${XDG_CONFIG_HOME:-$HOME/.config}/starship-narrow.toml
   fi
   if [[ ! -w $PWD ]]; then STAR_DIR_ICON=$'\uF023'
   elif [[ $PWD == $HOME ]]; then STAR_DIR_ICON=$'\uF015'
@@ -106,12 +114,37 @@ _star_git() {
   else export STAR_GIT_AT=@ STAR_GIT_REF=$f[1]; fi
 }
 
+# 1d. Env names like p10k's virtualenv, anaconda, nodeenv and nix_shell segments.
+_star_pyenv() {
+  emulate -L zsh -o extended_glob
+  unset STAR_VENV STAR_CONDA STAR_NODEENV STAR_NIX
+  if [[ -n $VIRTUAL_ENV ]]; then
+    local v=${VIRTUAL_ENV:t} cfg=$VIRTUAL_ENV/pyvenv.cfg line
+    [[ -r $cfg ]] && for line in "${(@f)$(<$cfg)}"; do
+      [[ $line == prompt[[:space:]]#=* ]] || continue
+      v=${${${line#*=}##[[:space:]]#}%%[[:space:]]#}
+      [[ $v == (\"*\"|\'*\') ]] && v=$v[2,-2]
+      break
+    done
+    if [[ $v == ${VIRTUAL_ENV:t} ]]; then
+      if [[ $VIRTUAL_ENV_PROMPT == '('?*') ' && $VIRTUAL_ENV_PROMPT != "($v) " ]]; then v=$VIRTUAL_ENV_PROMPT[2,-3]
+      elif [[ $v == (virtualenv|venv|.venv|env) ]]; then v=${VIRTUAL_ENV:h:t}; fi
+    fi
+    export STAR_VENV=$v
+  fi
+  local c=${CONDA_PREFIX:-$CONDA_ENV_PATH}
+  [[ -n $c ]] && export STAR_CONDA=${${${${CONDA_PROMPT_MODIFIER#\(}% }%\)}:-${c:t}}
+  [[ -n $NODE_VIRTUAL_ENV ]] && export STAR_NODEENV=${NODE_VIRTUAL_ENV:t}
+  [[ $IN_NIX_SHELL == (pure|impure) ]] && export STAR_NIX=$IN_NIX_SHELL
+  return 0
+}
+
 # 1c. user@host like p10k: only over SSH (STAR_CTX) or as root (STAR_CTXB, bold).
 unset STAR_CTX STAR_CTXB
 if (( EUID == 0 )); then export STAR_CTXB=${(%):-%n@%m}
 elif [[ -n $SSH_CONNECTION$SSH_CLIENT$SSH_TTY ]]; then export STAR_CTX=${(%):-%n@%m}; fi
 
-precmd_functions=(_star_status _star_dur _star_dir _star_git $precmd_functions)
+precmd_functions=(_star_status _star_dur _star_git _star_pyenv _star_dir $precmd_functions)
 eval "$(starship init zsh)"
 
 # 2. Transient prompt: once a command runs, its prompt shrinks to ❯.
