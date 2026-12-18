@@ -17,9 +17,12 @@ Every install or setting change on the Mac, newest last. "Manual" = a person has
 | 2026-12-18 | `~/.ssh/config` now managed (1Password SSH agent; GitHub over port 443); `~/.ssh` set to 700 | `home/private_dot_ssh/config.tmpl`, `chezmoi apply` | Same content as before; macOS branch only | no |
 | 2026-12-18 | Deleted the extra SSH key `gh auth login` made (`~/.ssh/id_ed25519`); GitHub login uses the "Github Auth Mac Mini" key in 1Password | `rm ~/.ssh/id_ed25519 ~/.ssh/id_ed25519.pub`; remove the "GitHub CLI" key at github.com/settings/keys | One key, kept in 1Password. Next time answer "no" when `gh auth login` offers to make an SSH key | **yes** (GitHub side) |
 | 2026-12-18 | Tailscale app 1.106.7 | `brew install --cask tailscale-app` (its .pkg installer asks for your Mac password) | Mesh VPN between my machines | **yes** (password, VPN approval, sign-in) |
+| 2026-12-18 | Tailscale 1.106.7 installed, signed in, running | (by hand, see Still manual) | Mesh VPN | **yes** |
+| 2026-12-18 | Rex config from the old Ghostty one: key bindings in `~/.config/rex/init.lua`, Bicerin colors in `~/.config/rex/themes/bicerin`, app settings (font, size, padding, cursor, theme) in `~/.config/rex/apply-settings.sh` | `home/private_dot_config/rex/`, `chezmoi apply`, `rex config reload`, then `~/.config/rex/apply-settings.sh` | Same terminal look and keys as before | partly (see Still manual) |
 
 ## Still manual
 
+- **Rex appearance**: Rex keeps font/theme/padding in its app settings. Turn on Rex Settings > General > Remote Control, then run `~/.config/rex/apply-settings.sh`. Record the quick terminal shortcut (ctrl+`) in Settings > Interface > Quick Terminal, pinned to the top at 90% height.
 - **Tailscale**: `brew install --cask tailscale-app` asks for your Mac password. Then open Tailscale, allow the VPN configuration (and the system extension in System Settings > General > Login Items & Extensions if asked), and sign in.
 - **1Password**: sign in, then turn on Settings > Developer > "Use the SSH agent". The SSH keys live in 1Password, not in `~/.ssh`.
 - **Ponytail plugin**: run the two `claude plugin` commands above. Its optional settings (ledger, webhook) are left unset.

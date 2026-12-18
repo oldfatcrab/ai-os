@@ -1,0 +1,23 @@
+# Bicerin, the colors of the old Ghostty config (Ghostty theme format, imported by apply-settings.sh).
+background = #1e1e2e
+foreground = #cdd6f4
+cursor-color = #f7ccc3
+cursor-text = #11111b
+selection-foreground = #11111b
+selection-background = #9399b2
+palette = 0=#45475a
+palette = 1=#e64f5c
+palette = 2=#89c857
+palette = 3=#e6ba60
+palette = 4=#6790f5
+palette = 5=#faa1e4
+palette = 6=#41bdaf
+palette = 7=#a6adc8
+palette = 8=#585b70
+palette = 9=#d61637
+palette = 10=#5daf16
+palette = 11=#cb9a10
+palette = 12=#4d72eb
+palette = 13=#e577c8
+palette = 14=#0fa197
+palette = 15=#bac2de
