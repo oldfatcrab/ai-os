@@ -1,0 +1,41 @@
+# ai-os
+
+My Mac setup as code, so a person or an agent can rebuild it from scratch.
+macOS only for now; Linux (VPS) gets its own branch in the templates later.
+
+## Layout
+
+| Path | What |
+| --- | --- |
+| `Brewfile` | Everything installed with Homebrew (`brew bundle`). |
+| `home/` | chezmoi source for files in `~` (picked by `.chezmoiroot`). |
+| `docs/manual-steps.md` | Log of every install and setting, and what is still manual. |
+| `.github/workflows/ci.yml` | Secret scan + a chezmoi dry run on each push. |
+
+## Bootstrap a new Mac
+
+```bash
+# 1. Homebrew: https://brew.sh
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+# 2. Get this repo
+git clone git@github.com:oldfatcrab/ai-os.git ~/workspaces/ai-os
+# 3. Install apps and tools
+brew bundle --file ~/workspaces/ai-os/Brewfile
+# 4. Put dotfiles in place (chezmoi keeps using this clone as its source)
+chezmoi init --source ~/workspaces/ai-os --apply
+```
+
+Then do the manual steps in [docs/manual-steps.md](docs/manual-steps.md).
+
+## Day to day
+
+- Installed something with brew: `brew bundle dump --force --taps --brews --casks --file Brewfile`, commit.
+- Changed a dotfile: edit it under `home/`, run `chezmoi diff`, then `chezmoi apply`, commit.
+
+## What's in it
+
+- zsh with [zinit](https://github.com/zdharma-continuum/zinit) (no plugins yet): `home/dot_zshrc`
+- Neovim with the stock [LazyVim starter](https://www.lazyvim.org/installation), no extras: `home/private_dot_config/nvim`
+- lazygit, gh, chezmoi, node
+
+Private things live in the separate private repo `ai-os-private`, never here.
