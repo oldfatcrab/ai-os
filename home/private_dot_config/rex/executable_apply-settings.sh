@@ -4,7 +4,6 @@
 set -e
 s() { rex do "client.setting.$1" "value=$2"; }
 rex do client.theme.import path="$HOME/.config/rex/themes/bicerin"
-s terminal.typography.font "MesloLGS Nerd Font"
 s terminal.typography.size 16
 s terminal.advanced_fonts.synthesize true
 s terminal.colors.bold_bright always
@@ -13,3 +12,5 @@ s interface.pane_padding.vertical 14
 s terminal.cursor.style block
 s terminal.cursor.blink normal
 s notifications.macos.terminal_notifications true
+# Last: fails if macOS has not registered the font yet (log out and in after installing it).
+s terminal.typography.font "MesloLGS Nerd Font"
