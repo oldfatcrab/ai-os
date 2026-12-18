@@ -30,6 +30,8 @@ cask "claude-code"
 cask "font-meslo-lg-nerd-font"
 # Web browser
 cask "google-chrome"
+# Mesh VPN based on WireGuard
+cask "tailscale-app"
 # Tiling window manager
 cask "omniwm"
 # Terminal multiplexer with persistent sessions

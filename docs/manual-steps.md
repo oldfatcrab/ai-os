@@ -16,9 +16,11 @@ Every install or setting change on the Mac, newest last. "Manual" = a person has
 | 2026-12-18 | ripgrep 16.0, fd 10.5, fzf 0.76, tree-sitter-cli 0.27, Meslo LG Nerd Font 3.5.1 | `brew install ripgrep fd fzf tree-sitter-cli` and `brew install --cask font-meslo-lg-nerd-font` | What LazyVim needs | no (Brewfile) |
 | 2026-12-18 | `~/.ssh/config` now managed (1Password SSH agent; GitHub over port 443); `~/.ssh` set to 700 | `home/private_dot_ssh/config.tmpl`, `chezmoi apply` | Same content as before; macOS branch only | no |
 | 2026-12-18 | Deleted the extra SSH key `gh auth login` made (`~/.ssh/id_ed25519`); GitHub login uses the "Github Auth Mac Mini" key in 1Password | `rm ~/.ssh/id_ed25519 ~/.ssh/id_ed25519.pub`; remove the "GitHub CLI" key at github.com/settings/keys | One key, kept in 1Password. Next time answer "no" when `gh auth login` offers to make an SSH key | **yes** (GitHub side) |
+| 2026-12-18 | Tailscale app 1.106.7 | `brew install --cask tailscale-app` (its .pkg installer asks for your Mac password) | Mesh VPN between my machines | **yes** (password, VPN approval, sign-in) |
 
 ## Still manual
 
+- **Tailscale**: `brew install --cask tailscale-app` asks for your Mac password. Then open Tailscale, allow the VPN configuration (and the system extension in System Settings > General > Login Items & Extensions if asked), and sign in.
 - **1Password**: sign in, then turn on Settings > Developer > "Use the SSH agent". The SSH keys live in 1Password, not in `~/.ssh`.
 - **Ponytail plugin**: run the two `claude plugin` commands above. Its optional settings (ledger, webhook) are left unset.
 - **GitHub CLI login**: `gh auth login`.
