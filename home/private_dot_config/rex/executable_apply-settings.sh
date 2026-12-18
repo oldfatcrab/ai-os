@@ -4,6 +4,8 @@
 set -e
 s() { rex do "client.setting.$1" "value=$2"; }
 rex do client.theme.import path="$HOME/.config/rex/themes/bicerin"
+# Always dark (Bicerin) until a light variant exists.
+s interface.appearance.scheme dark
 s terminal.typography.size 16
 s terminal.advanced_fonts.synthesize true
 s terminal.colors.bold_bright always

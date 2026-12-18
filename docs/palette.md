@@ -27,6 +27,9 @@ Current consumers:
 To add an app: write its config as a `.tmpl` that reads the palette like the
 one above, run `chezmoi diff`, then `chezmoi apply`.
 
+Bicerin is dark only, so Rex is set to always dark. A light variant, based on
+Catppuccin Latte (Catppuccin's only light flavor), is planned, not done yet.
+
 ## How the colors were derived
 
 Why: Catppuccin's dark accents are light pastels, so on a dark background
