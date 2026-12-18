@@ -1,0 +1,309 @@
+# Mimics the old powerlevel10k "classic" prompt.
+add_newline = true
+format = """\
+[ ](bg:#313244)$os\
+[ \uE0B1 ](fg:246 bg:#313244)\
+${env_var.STAR_DIR_ICON}${env_var.STAR_D1p}${env_var.STAR_D1a}${env_var.STAR_D1s}${env_var.STAR_D2p}${env_var.STAR_D2a}${env_var.STAR_D2s}${env_var.STAR_D3p}${env_var.STAR_D3a}${env_var.STAR_D3s}${env_var.STAR_D4p}${env_var.STAR_D4a}${env_var.STAR_D4s}${env_var.STAR_D5p}${env_var.STAR_D5a}${env_var.STAR_D5s}${env_var.STAR_D6p}${env_var.STAR_D6a}${env_var.STAR_D6s}${env_var.STAR_D7p}${env_var.STAR_D7a}${env_var.STAR_D7s}${env_var.STAR_D8p}${env_var.STAR_D8a}${env_var.STAR_D8s}${env_var.STAR_D9p}${env_var.STAR_D9a}${env_var.STAR_D9s}${env_var.STAR_D10p}${env_var.STAR_D10a}${env_var.STAR_D10s}${env_var.STAR_D11p}${env_var.STAR_D11a}${env_var.STAR_D11s}${env_var.STAR_D12p}${env_var.STAR_D12a}${env_var.STAR_D12s}${env_var.STAR_D13p}${env_var.STAR_D13a}${env_var.STAR_D13s}${env_var.STAR_D14p}${env_var.STAR_D14a}${env_var.STAR_D14s}${env_var.STAR_D15p}${env_var.STAR_D15a}${env_var.STAR_D15s}${env_var.STAR_D16p}${env_var.STAR_D16a}${env_var.STAR_D16s}${env_var.STAR_D17p}${env_var.STAR_D17a}${env_var.STAR_D17s}${env_var.STAR_D18p}${env_var.STAR_D18a}${env_var.STAR_D18s}${env_var.STAR_D19p}${env_var.STAR_D19a}${env_var.STAR_D19s}${env_var.STAR_D20p}${env_var.STAR_D20a}${env_var.STAR_D20s}${env_var.STAR_D21p}${env_var.STAR_D21a}${env_var.STAR_D21s}${env_var.STAR_D22p}${env_var.STAR_D22a}${env_var.STAR_D22s}${env_var.STAR_D23p}${env_var.STAR_D23a}${env_var.STAR_D23s}${env_var.STAR_D24p}${env_var.STAR_D24a}${env_var.STAR_D24s}\
+$git_branch${env_var.STAR_GIT_AT}${env_var.STAR_GIT_REF}${env_var.STAR_GIT_WIP}$git_state$git_status\
+[ ](bg:#313244)[\uE0B0](fg:#313244)\
+$fill\
+[\uE0B2](fg:#313244)[ ](bg:#313244)\
+${env_var.STAR_OK}${env_var.STAR_ERR}${env_var.STAR_DUR}$jobs$time[ ]()\
+$line_break$character"""
+
+[fill]
+symbol = "─"
+style = "fg:#313244"
+
+[os]
+disabled = false
+format = "[$symbol]($style)"
+style = "fg:#cdd6f4 bg:#313244"
+[os.symbols]
+Macos = "\uF179"
+
+[env_var.STAR_DIR_ICON]
+format = "[$env_value ]($style)"
+style = "fg:#41bdaf bg:#313244"
+[env_var.STAR_D1p]
+format = "[$env_value]($style)"
+style = "fg:#41bdaf bg:#313244"
+[env_var.STAR_D1a]
+format = "[$env_value]($style)"
+style = "bold fg:#6fc9d8 bg:#313244"
+[env_var.STAR_D1s]
+format = "[$env_value]($style)"
+style = "fg:#a6adc8 bg:#313244"
+[env_var.STAR_D2p]
+format = "[$env_value]($style)"
+style = "fg:#41bdaf bg:#313244"
+[env_var.STAR_D2a]
+format = "[$env_value]($style)"
+style = "bold fg:#6fc9d8 bg:#313244"
+[env_var.STAR_D2s]
+format = "[$env_value]($style)"
+style = "fg:#a6adc8 bg:#313244"
+[env_var.STAR_D3p]
+format = "[$env_value]($style)"
+style = "fg:#41bdaf bg:#313244"
+[env_var.STAR_D3a]
+format = "[$env_value]($style)"
+style = "bold fg:#6fc9d8 bg:#313244"
+[env_var.STAR_D3s]
+format = "[$env_value]($style)"
+style = "fg:#a6adc8 bg:#313244"
+[env_var.STAR_D4p]
+format = "[$env_value]($style)"
+style = "fg:#41bdaf bg:#313244"
+[env_var.STAR_D4a]
+format = "[$env_value]($style)"
+style = "bold fg:#6fc9d8 bg:#313244"
+[env_var.STAR_D4s]
+format = "[$env_value]($style)"
+style = "fg:#a6adc8 bg:#313244"
+[env_var.STAR_D5p]
+format = "[$env_value]($style)"
+style = "fg:#41bdaf bg:#313244"
+[env_var.STAR_D5a]
+format = "[$env_value]($style)"
+style = "bold fg:#6fc9d8 bg:#313244"
+[env_var.STAR_D5s]
+format = "[$env_value]($style)"
+style = "fg:#a6adc8 bg:#313244"
+[env_var.STAR_D6p]
+format = "[$env_value]($style)"
+style = "fg:#41bdaf bg:#313244"
+[env_var.STAR_D6a]
+format = "[$env_value]($style)"
+style = "bold fg:#6fc9d8 bg:#313244"
+[env_var.STAR_D6s]
+format = "[$env_value]($style)"
+style = "fg:#a6adc8 bg:#313244"
+[env_var.STAR_D7p]
+format = "[$env_value]($style)"
+style = "fg:#41bdaf bg:#313244"
+[env_var.STAR_D7a]
+format = "[$env_value]($style)"
+style = "bold fg:#6fc9d8 bg:#313244"
+[env_var.STAR_D7s]
+format = "[$env_value]($style)"
+style = "fg:#a6adc8 bg:#313244"
+[env_var.STAR_D8p]
+format = "[$env_value]($style)"
+style = "fg:#41bdaf bg:#313244"
+[env_var.STAR_D8a]
+format = "[$env_value]($style)"
+style = "bold fg:#6fc9d8 bg:#313244"
+[env_var.STAR_D8s]
+format = "[$env_value]($style)"
+style = "fg:#a6adc8 bg:#313244"
+[env_var.STAR_D9p]
+format = "[$env_value]($style)"
+style = "fg:#41bdaf bg:#313244"
+[env_var.STAR_D9a]
+format = "[$env_value]($style)"
+style = "bold fg:#6fc9d8 bg:#313244"
+[env_var.STAR_D9s]
+format = "[$env_value]($style)"
+style = "fg:#a6adc8 bg:#313244"
+[env_var.STAR_D10p]
+format = "[$env_value]($style)"
+style = "fg:#41bdaf bg:#313244"
+[env_var.STAR_D10a]
+format = "[$env_value]($style)"
+style = "bold fg:#6fc9d8 bg:#313244"
+[env_var.STAR_D10s]
+format = "[$env_value]($style)"
+style = "fg:#a6adc8 bg:#313244"
+[env_var.STAR_D11p]
+format = "[$env_value]($style)"
+style = "fg:#41bdaf bg:#313244"
+[env_var.STAR_D11a]
+format = "[$env_value]($style)"
+style = "bold fg:#6fc9d8 bg:#313244"
+[env_var.STAR_D11s]
+format = "[$env_value]($style)"
+style = "fg:#a6adc8 bg:#313244"
+[env_var.STAR_D12p]
+format = "[$env_value]($style)"
+style = "fg:#41bdaf bg:#313244"
+[env_var.STAR_D12a]
+format = "[$env_value]($style)"
+style = "bold fg:#6fc9d8 bg:#313244"
+[env_var.STAR_D12s]
+format = "[$env_value]($style)"
+style = "fg:#a6adc8 bg:#313244"
+[env_var.STAR_D13p]
+format = "[$env_value]($style)"
+style = "fg:#41bdaf bg:#313244"
+[env_var.STAR_D13a]
+format = "[$env_value]($style)"
+style = "bold fg:#6fc9d8 bg:#313244"
+[env_var.STAR_D13s]
+format = "[$env_value]($style)"
+style = "fg:#a6adc8 bg:#313244"
+[env_var.STAR_D14p]
+format = "[$env_value]($style)"
+style = "fg:#41bdaf bg:#313244"
+[env_var.STAR_D14a]
+format = "[$env_value]($style)"
+style = "bold fg:#6fc9d8 bg:#313244"
+[env_var.STAR_D14s]
+format = "[$env_value]($style)"
+style = "fg:#a6adc8 bg:#313244"
+[env_var.STAR_D15p]
+format = "[$env_value]($style)"
+style = "fg:#41bdaf bg:#313244"
+[env_var.STAR_D15a]
+format = "[$env_value]($style)"
+style = "bold fg:#6fc9d8 bg:#313244"
+[env_var.STAR_D15s]
+format = "[$env_value]($style)"
+style = "fg:#a6adc8 bg:#313244"
+[env_var.STAR_D16p]
+format = "[$env_value]($style)"
+style = "fg:#41bdaf bg:#313244"
+[env_var.STAR_D16a]
+format = "[$env_value]($style)"
+style = "bold fg:#6fc9d8 bg:#313244"
+[env_var.STAR_D16s]
+format = "[$env_value]($style)"
+style = "fg:#a6adc8 bg:#313244"
+[env_var.STAR_D17p]
+format = "[$env_value]($style)"
+style = "fg:#41bdaf bg:#313244"
+[env_var.STAR_D17a]
+format = "[$env_value]($style)"
+style = "bold fg:#6fc9d8 bg:#313244"
+[env_var.STAR_D17s]
+format = "[$env_value]($style)"
+style = "fg:#a6adc8 bg:#313244"
+[env_var.STAR_D18p]
+format = "[$env_value]($style)"
+style = "fg:#41bdaf bg:#313244"
+[env_var.STAR_D18a]
+format = "[$env_value]($style)"
+style = "bold fg:#6fc9d8 bg:#313244"
+[env_var.STAR_D18s]
+format = "[$env_value]($style)"
+style = "fg:#a6adc8 bg:#313244"
+[env_var.STAR_D19p]
+format = "[$env_value]($style)"
+style = "fg:#41bdaf bg:#313244"
+[env_var.STAR_D19a]
+format = "[$env_value]($style)"
+style = "bold fg:#6fc9d8 bg:#313244"
+[env_var.STAR_D19s]
+format = "[$env_value]($style)"
+style = "fg:#a6adc8 bg:#313244"
+[env_var.STAR_D20p]
+format = "[$env_value]($style)"
+style = "fg:#41bdaf bg:#313244"
+[env_var.STAR_D20a]
+format = "[$env_value]($style)"
+style = "bold fg:#6fc9d8 bg:#313244"
+[env_var.STAR_D20s]
+format = "[$env_value]($style)"
+style = "fg:#a6adc8 bg:#313244"
+[env_var.STAR_D21p]
+format = "[$env_value]($style)"
+style = "fg:#41bdaf bg:#313244"
+[env_var.STAR_D21a]
+format = "[$env_value]($style)"
+style = "bold fg:#6fc9d8 bg:#313244"
+[env_var.STAR_D21s]
+format = "[$env_value]($style)"
+style = "fg:#a6adc8 bg:#313244"
+[env_var.STAR_D22p]
+format = "[$env_value]($style)"
+style = "fg:#41bdaf bg:#313244"
+[env_var.STAR_D22a]
+format = "[$env_value]($style)"
+style = "bold fg:#6fc9d8 bg:#313244"
+[env_var.STAR_D22s]
+format = "[$env_value]($style)"
+style = "fg:#a6adc8 bg:#313244"
+[env_var.STAR_D23p]
+format = "[$env_value]($style)"
+style = "fg:#41bdaf bg:#313244"
+[env_var.STAR_D23a]
+format = "[$env_value]($style)"
+style = "bold fg:#6fc9d8 bg:#313244"
+[env_var.STAR_D23s]
+format = "[$env_value]($style)"
+style = "fg:#a6adc8 bg:#313244"
+[env_var.STAR_D24p]
+format = "[$env_value]($style)"
+style = "fg:#41bdaf bg:#313244"
+[env_var.STAR_D24a]
+format = "[$env_value]($style)"
+style = "bold fg:#6fc9d8 bg:#313244"
+[env_var.STAR_D24s]
+format = "[$env_value]($style)"
+style = "fg:#a6adc8 bg:#313244"
+
+[git_branch]
+format = "[ \uE0B1 ](fg:246 bg:#313244)[\uF1D3 ](fg:#89c857 bg:#313244)[\uF126 $branch(:$remote_branch)]($style)"
+style = "fg:76 bg:#313244"
+only_attached = true
+
+[env_var.STAR_GIT_AT]
+format = "[ \uE0B1 ](fg:246 bg:#313244)[\uF1D3 ](fg:#89c857 bg:#313244)[$env_value]($style)"
+style = "fg:248 bg:#313244"
+[env_var.STAR_GIT_REF]
+format = "[$env_value]($style)"
+style = "fg:76 bg:#313244"
+[env_var.STAR_GIT_WIP]
+format = "[ $env_value]($style)"
+style = "fg:178 bg:#313244"
+
+[git_state]
+format = "[ $state]($style)"
+style = "fg:196 bg:#313244"
+rebase = "rebase"
+merge = "merge"
+revert = "revert"
+cherry_pick = "cherry-pick"
+bisect = "bisect"
+am = "am"
+am_or_rebase = "am/rebase"
+
+[git_status]
+format = "$ahead_behind$stashed$conflicted$staged$modified$untracked"
+ahead = "[ ⇡${count}](fg:76 bg:#313244)"
+behind = "[ ⇣${count}](fg:76 bg:#313244)"
+diverged = "[ ⇣${behind_count}⇡${ahead_count}](fg:76 bg:#313244)"
+stashed = "[ *${count}](fg:76 bg:#313244)"
+conflicted = "[ ~${count}](fg:196 bg:#313244)"
+staged = "[ +${count}](fg:178 bg:#313244)"
+modified = "[ !${count}](fg:178 bg:#313244)"
+untracked = "[ ?${count}](fg:39 bg:#313244)"
+renamed = ""
+deleted = ""
+
+[env_var.STAR_OK]
+format = "[$env_value]($style)"
+style = "fg:#89c857 bg:#313244"
+[env_var.STAR_ERR]
+format = "[$env_value]($style)"
+style = "fg:#e64f5c bg:#313244"
+
+[env_var.STAR_DUR]
+format = "[ \uE0B3 ](fg:246 bg:#313244)[$env_value \uF252]($style)"
+style = "fg:#a6adc8 bg:#313244"
+
+[jobs]
+format = "[ \uE0B3 ](fg:246 bg:#313244)[$symbol]($style)"
+symbol = "\uF013"
+style = "fg:#41bdaf bg:#313244"
+
+[time]
+disabled = false
+time_format = "%H:%M:%S"
+format = "[ \uE0B3 ](fg:246 bg:#313244)[$time \uF017 ]($style)"
+style = "fg:#6790f5 bg:#313244"
+
+[character]
+success_symbol = "[❯](#89c857)"
+error_symbol = "[❯](#e64f5c)"
+vimcmd_symbol = "[❮](#89c857)"
