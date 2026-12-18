@@ -36,6 +36,7 @@ Then do the manual steps in [docs/manual-steps.md](docs/manual-steps.md).
 ## What's in it
 
 - zsh with [zinit](https://github.com/zdharma-continuum/zinit) (no plugins yet): `home/dot_zshrc`
+- Prompt: [starship](https://starship.rs) styled like my old powerlevel10k prompt, Bicerin colors: `home/.chezmoitemplates/starship.toml`, `home/private_dot_config/zsh` ([docs/starship.md](docs/starship.md))
 - Neovim with the stock [LazyVim starter](https://www.lazyvim.org/installation), no extras: `home/private_dot_config/nvim`
 - Rex terminal: key bindings, Bicerin theme, settings script: `home/private_dot_config/rex`
 - lazygit, gh, chezmoi, node

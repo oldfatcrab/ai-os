@@ -1,8 +1,9 @@
-# WIP: Starship prompt that mimics the old powerlevel10k prompt
+# Starship prompt that mimics the old powerlevel10k prompt
 
-Status (2026-12-19, project folders added): **done, waiting for approval to switch the live shell.**
-The files are in chezmoi and applied to `~/.config`, but `~/.zshrc` doesn't load
-them, so the live prompt is unchanged.
+In use since 2026-12-19: `~/.zshrc` sources `~/.config/zsh/starship-p10k.zsh`,
+and starship is in the Brewfile. powerlevel10k was uninstalled after the
+comparison below, so re-running it needs `brew install powerlevel10k` and the
+old `.p10k.zsh` from the old volume.
 
 ## Files
 
@@ -21,8 +22,6 @@ them, so the live prompt is unchanged.
   - `user@host` over SSH or as root.
   - Python venv / conda name, nodeenv, `nix-shell`, and the `chezmoi cd` icon.
   - The transient prompt.
-- To switch: replace the p10k lines in `home/dot_zshrc` with
-  `source ~/.config/zsh/starship-p10k.zsh`, then add `starship` to the Brewfile.
 
 ## Old config
 
@@ -64,14 +63,14 @@ Switching them to Bicerin would be a one-line change each.
 
 Two Rex panes side by side, each running an isolated zsh with `ZDOTDIR` set:
 
-- p10k pane: [`wip-starship/p10k.zshrc`](wip-starship/p10k.zshrc) plus a copy of the old `.p10k.zsh`.
-- starship pane: [`wip-starship/star.zshrc`](wip-starship/star.zshrc), which sources the
+- p10k pane: [`starship/p10k.zshrc`](starship/p10k.zshrc) plus a copy of the old `.p10k.zsh`.
+- starship pane: [`starship/star.zshrc`](starship/star.zshrc), which sources the
   applied helper.
 
 Scripts:
 
-- [`scen.sh`](wip-starship/scen.sh) runs the same command in both panes.
-- [`cmp.py`](wip-starship/cmp.py) diffs every cell (glyph, fg, bg, bold) from
+- [`scen.sh`](starship/scen.sh) runs the same command in both panes.
+- [`cmp.py`](starship/cmp.py) diffs every cell (glyph, fg, bg, bold) from
   `rex capture --format html`.
 - In `scen.sh` output, "DIFF CELLS: 1" means only the invisible last cell
   differs. With a background job, the job's PID line differs too.
@@ -91,7 +90,7 @@ build git fixtures with plain `git init/clone/commit`.
 - **Right side**: duration (4s, 1m 1s), background jobs, `user@host` over SSH,
   and the transient prompt.
 
-Screenshots (left p10k, right starship) are in [`wip-starship/shots/`](wip-starship/shots/):
+Screenshots (left p10k, right starship) are in [`starship/shots/`](starship/shots/):
 
 1. home
 2. git dirty + ahead
@@ -143,7 +142,7 @@ Can't compare without installing tools (I didn't install anything):
 
 Pictures 08, 11 and 12 in `shots/` show the node project, the narrow pane and
 the project types. Each is drawn from `rex capture` HTML by headless Chrome
-([`shot.sh`](wip-starship/shot.sh)), because the full-screen approval for a real
+([`shot.sh`](starship/shot.sh)), because the full-screen approval for a real
 screenshot got no answer. Chrome draws some Nerd Font icons cropped, and
 differently on each side, even where the cells are identical. So I left out
 the venv/conda/nix pictures, which would show differences that aren't in Rex.

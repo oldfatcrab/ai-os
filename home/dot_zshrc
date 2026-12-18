@@ -2,3 +2,6 @@
 
 # zinit, installed by Homebrew (see Brewfile). Add plugins with `zinit light <repo>`.
 source "${HOMEBREW_PREFIX:-/opt/homebrew}/opt/zinit/zinit.zsh"
+
+# Prompt: starship styled like my old powerlevel10k prompt (see docs/starship.md).
+source ~/.config/zsh/starship-p10k.zsh

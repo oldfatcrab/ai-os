@@ -14,6 +14,7 @@ brew "neovim"
 brew "node"
 # Search tool like grep and The Silver Searcher
 brew "ripgrep"
+brew "starship"
 # Parser generator tool
 brew "tree-sitter-cli"
 # Flexible and fast Zsh plugin manager

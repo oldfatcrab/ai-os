@@ -21,8 +21,9 @@ Every install or setting change on the Mac, newest last. "Manual" = a person has
 | 2026-12-18 | Rex config from the old Ghostty one: key bindings in `~/.config/rex/init.lua`, Bicerin colors in `~/.config/rex/themes/bicerin`, app settings (font, size, padding, cursor, theme) in `~/.config/rex/apply-settings.sh` | `home/private_dot_config/rex/`, `chezmoi apply`, `rex config reload`, then `~/.config/rex/apply-settings.sh` | Same terminal look and keys as before | partly (see Still manual) |
 | 2026-12-18 | Bicerin palette ported from the old dotfiles as the one color source; Rex theme now rendered from it | `themes/bicerin.toml`, `home/private_dot_config/rex/themes/bicerin.tmpl`, `chezmoi apply` | Every app uses the same colors ([palette.md](palette.md)) | no |
 | 2026-12-18 | Rex agent skill for Claude Code (was already installed and current) | `rex skill setup`, check with `rex skill status` | Claude can drive Rex panes and read their output | no |
-| 2026-12-18 | powerlevel10k 1.21.0 and starship 1.28.0, **trial, not in Brewfile** | `brew install powerlevel10k starship` | Rebuild the old p10k prompt in starship and compare ([wip-starship.md](wip-starship.md)) | no |
+| 2026-12-18 | powerlevel10k 1.21.0 and starship 1.28.0, **trial, not in Brewfile** | `brew install powerlevel10k starship` | Rebuild the old p10k prompt in starship and compare ([starship.md](starship.md)) | no |
 | 2026-12-18 | Starship config that mimics the old p10k prompt, **not loaded by the live shell** | `home/private_dot_config/starship.toml.tmpl`, `home/private_dot_config/zsh/starship-p10k.zsh.tmpl`, `chezmoi apply` | Waiting for approval to switch | no |
+| 2026-12-19 | Prompt switched to starship (p10k look); powerlevel10k uninstalled and its `~/.cache/p10k-*` files removed | `brew "starship"` in Brewfile, `home/dot_zshrc` sources `~/.config/zsh/starship-p10k.zsh`, `chezmoi apply`, `brew uninstall powerlevel10k` | One prompt, configured from the Bicerin palette ([starship.md](starship.md)) | no |
 
 ## Still manual
 
