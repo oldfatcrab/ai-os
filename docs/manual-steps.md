@@ -23,7 +23,8 @@ Every install or setting change on the Mac, newest last. "Manual" = a person has
 
 ## Still manual
 
-- **Rex appearance**: Rex keeps font/theme/padding in its app settings. Turn on Rex Settings > General > Remote Control, then run `~/.config/rex/apply-settings.sh`. Record the quick terminal shortcut (ctrl+`) in Settings > Interface > Quick Terminal, pinned to the top at 90% height.
+- **Rex appearance**: Rex keeps font/theme/padding in its app settings. Turn on Rex Settings > General > Remote Control, then run `~/.config/rex/apply-settings.sh`. If the font step fails, macOS has not registered the font yet: check Font Book or log out and in, then run the script again.
+- **Quick terminal (planned, not done)**: the drop-down terminal on ctrl+` will be set up in OmniWM later, not in Rex.
 - **Tailscale**: `brew install --cask tailscale-app` asks for your Mac password. Then open Tailscale, allow the VPN configuration (and the system extension in System Settings > General > Login Items & Extensions if asked), and sign in.
 - **1Password**: sign in, then turn on Settings > Developer > "Use the SSH agent". The SSH keys live in 1Password, not in `~/.ssh`.
 - **Ponytail plugin**: run the two `claude plugin` commands above. Its optional settings (ledger, webhook) are left unset.
