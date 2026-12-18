@@ -4,9 +4,8 @@ jobs:
   check:
     runs-on: macos-latest
     steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
+      # shortcut: plain clone because actions/checkout can't fetch SHA-256 repos; switch back when it can
+      - run: git clone "https://github.com/${{ github.repository }}" . && git checkout "${{ github.sha }}"
       - run: brew install gitleaks chezmoi
       - name: No secrets in history
         run: gitleaks git --redact --verbose .

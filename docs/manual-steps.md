@@ -13,10 +13,11 @@ Every install or setting change on the Mac, newest last. "Manual" = a person has
 | 2026-12-18 | zsh loads zinit | `home/dot_zshrc`, `chezmoi apply` | zinit was installed but not loaded | no |
 | 2026-12-18 | `~/.zprofile` (Homebrew shellenv) now managed | `home/dot_zprofile.tmpl` | Same content as before; macOS branch only | no |
 | 2026-12-18 | LazyVim starter, no extras (permission given for this non-brew install) | starter files copied to `home/private_dot_config/nvim`, `chezmoi apply`; first `nvim` run installs LazyVim's core plugins | Neovim distro | no |
+| 2026-12-18 | ripgrep 16.0, fd 10.5, fzf 0.76, tree-sitter-cli 0.27, Meslo LG Nerd Font 3.5.1 | `brew install ripgrep fd fzf tree-sitter-cli` and `brew install --cask font-meslo-lg-nerd-font` | What LazyVim needs | no (Brewfile) |
 
 ## Still manual
 
 - **Ponytail plugin**: run the two `claude plugin` commands above. Its optional settings (ledger, webhook) are left unset.
-- **GitHub CLI login**: `gh auth login` (not done yet).
-- **LazyVim extras it asks for, not installed yet**: a Nerd Font, `ripgrep`, `fd`, `fzf`, `tree-sitter-cli` (LazyVim's Mason could not install it). All are in Homebrew.
+- **GitHub CLI login**: `gh auth login`.
+- **Terminal font**: set your terminal's font to "MesloLGS Nerd Font" so LazyVim icons show.
 - **Not in Homebrew, installed some other way**: Hindsight, oMLX. Not reproduced by this repo yet.

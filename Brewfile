@@ -1,5 +1,9 @@
 # Manage your dotfiles across multiple diverse machines, securely
 brew "chezmoi"
+# Simple, fast and user-friendly alternative to find
+brew "fd"
+# Command-line fuzzy finder written in Go
+brew "fzf"
 # GitHub command-line tool
 brew "gh"
 # Simple terminal UI for git commands
@@ -8,6 +12,10 @@ brew "lazygit"
 brew "neovim"
 # Open-source, cross-platform JavaScript runtime environment
 brew "node"
+# Search tool like grep and The Silver Searcher
+brew "ripgrep"
+# Parser generator tool
+brew "tree-sitter-cli"
 # Flexible and fast Zsh plugin manager
 brew "zinit"
 # Password manager that keeps all passwords secure behind one password
@@ -18,6 +26,8 @@ cask "1password-cli"
 cask "claude"
 # Terminal-based AI coding assistant
 cask "claude-code"
+# Meslo LG patched with Nerd Fonts developer icons
+cask "font-meslo-lg-nerd-font"
 # Web browser
 cask "google-chrome"
 # Tiling window manager
