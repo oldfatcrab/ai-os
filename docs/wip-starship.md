@@ -1,76 +1,115 @@
 # WIP: Starship prompt that mimics the old powerlevel10k prompt
 
-Checkpoint so the work can resume in a fresh session. Not applied to the live
-shell; the user must approve before switching.
+Status (2026-12-19): **done, waiting for approval to switch the live shell.**
+The files are in chezmoi and applied to `~/.config`, but `~/.zshrc` doesn't load
+them, so the live prompt is unchanged.
 
-## Done
+## Files
 
-- Rex agent skill for Claude: already installed and current (`rex skill status`).
-- `brew install powerlevel10k starship` (p10k 1.21.0, starship 1.28.0). Trial only,
-  **not** in the Brewfile.
-- Old p10k config: `/Volumes/Macintosh HD/Users/oldfatcrab/.config/zsh/.p10k.zsh`
-  (rendered from the old chezmoi `home/dot_config/zsh/dot_p10k.zsh.tmpl`).
-  Style: classic, two lines, segments on `#313244` (Bicerin surface0) with
-  powerline separators, `─` gap on line 1, prompt char `❯` on line 2, transient
-  prompt, instant prompt.
-  - Left: os_icon, dir (truncate_to_unique, anchors bold), vcs (custom
-    `my_git_formatter` with 256-colors 76/178/39/196/248).
-  - Right (line 1): status, command_execution_time (≥3 s, "1m 5s"), background_jobs,
-    language/env segments (none active here), context (only root/SSH), time.
-- Starship draft in [`wip-starship/`](wip-starship/):
-  - `starship.toml`: the config (colors still literal hex, not yet a template).
-  - `prompt.zsh`: zsh helpers starship can't do alone, exporting env vars that
-    starship shows with `env_var` modules:
-    status text (`✔`, `1 ✘`, `INT ✘`, `0|1 ✘`), duration in p10k format, path split
-    into styled pieces (anchors / plain / shortened), p10k dir icons, git detached
-    `#tag`/`@hash` and `wip`, transient prompt.
+- [`home/private_dot_config/starship.toml.tmpl`](../home/private_dot_config/starship.toml.tmpl)
+  → `~/.config/starship.toml`.
+- [`home/private_dot_config/zsh/starship-p10k.zsh.tmpl`](../home/private_dot_config/zsh/starship-p10k.zsh.tmpl)
+  → `~/.config/zsh/starship-p10k.zsh`. This zsh helper works out what starship
+  can't, sends it to starship as `STAR_*` env vars, then runs `starship init zsh`.
+  - Status text: `✔`, `1 ✘`, `INT ✘`, `0|1|0 ✔`.
+  - Duration in p10k format (`1m 1s`).
+  - Path: p10k anchors, plus shortening to unique prefixes when the line won't fit.
+  - Directory icons, and the lock icon when the folder isn't writable.
+  - Git: detached `#tag` / `@hash`, and `wip`.
+  - `user@host` over SSH or as root.
+  - The transient prompt.
+- To switch: replace the p10k lines in `home/dot_zshrc` with
+  `source ~/.config/zsh/starship-p10k.zsh`, then add `starship` to the Brewfile.
 
-## How the comparison works
+## Old config
 
-Two Rex panes side by side, isolated shells (no user dotfiles):
+- Source: `/Volumes/Macintosh HD/Users/oldfatcrab/.config/zsh/.p10k.zsh`, rendered
+  from the old chezmoi `home/dot_config/zsh/dot_p10k.zsh.tmpl`.
+- Layout: classic style, two lines, segments on surface0, a `─` gap, `❯` on
+  line 2, a transient prompt and an instant prompt.
 
-```sh
-L=<any temp dir>; ln -sfn $L /tmp/pl            # short path, used in configs
-mkdir -p $L/p10k $L/star; touch $L/p10k/.zshenv $L/star/.zshenv
-cp "/Volumes/Macintosh HD/Users/oldfatcrab/.config/zsh/.p10k.zsh" $L/p10k/.p10k.zsh
-cp docs/wip-starship/p10k.zshrc $L/p10k/.zshrc   # edit its path to $L/p10k/.p10k.zsh
-cp docs/wip-starship/star.zshrc $L/star/.zshrc
-cp docs/wip-starship/{prompt.zsh} $L/star/; cp docs/wip-starship/{starship.toml,cmp.py,scen.sh,both.sh} $L/
-rex new promptlab --json -c $L --env ZDOTDIR=$L/p10k -- zsh -i      # pane A
-rex split -s <session> -b <A> --split=right --json -c $L --env ZDOTDIR=$L/star -- zsh -i   # pane B
-printf 'S=..\nA=..\nB=..\n' > /tmp/pl/ids.sh
-```
+## Colors (Bicerin)
 
-- `scen.sh "cmd" ...`: clears both panes, runs each command in both, then
-  `cmp.py` diffs them **cell by cell** (glyph, fg, bg, bold) from
-  `rex capture --format html`. "DIFF CELLS: 1" = only the invisible trailing
-  cell; a differing clock second is timing noise.
-- Git fixtures: `/tmp/pl/repo` (ahead 2, modified, untracked) and `/tmp/pl/g/*`
-  (clean, staged, stash, behind, diverged, detached at tag, detached hash,
-  merge conflict, wip commit) built with plain `git init/clone/commit`.
-- Screenshots: Rex terminal text only shows when Rex is in front, so use
-  computer-use full-screen control (approved by the user) and zoom.
+The p10k config already used Bicerin hex colors:
 
-## Matching cell for cell (2026-12-18)
+| Colors | Used for |
+| --- | --- |
+| surface0 | Background |
+| text | Apple icon |
+| teal | Path, job icon |
+| sky | Anchor folders |
+| subtext0 | Shortened folders, duration |
+| green, red | `✔`/`✘`, `❯` |
+| blue | Time |
+| yellow | `user@host` |
 
-home `~`, `/`, `/usr` (lock icon), `/tmp/pl/long/...` (fits), git repo
-dirty+ahead, clean, staged, stash, behind, diverged, detached tag, detached
-hash, merge conflict, wip, `false`, `(exit 200)`, signal (`INT ✘`), pipes
-(`0|1|0 ✔`, `0|1 ✘`, `1|1 ✘`), `sleep 4` (4s), `sleep 61` (1m 1s),
-background job icon, transient prompt lines.
+The git part used fixed 256-color numbers. I kept them as they are, so the look
+matches exactly. Their nearest Bicerin colors:
 
-## Open
+| 256-color | Used for | Near Bicerin color |
+| --- | --- | --- |
+| 76 | Branch | green |
+| 178 | Modified, wip | yellow |
+| 39 | Untracked | sapphire/blue |
+| 196 | Conflicts, merge | red |
+| 246 | Separators | overlay1/2 |
+| 248 | Separators | overlay1/2 |
 
-1. Long path that does not fit (`/tmp/pl/long/alpha/.../nu` in an 86-column
-   pane): p10k shortens middle folders to unique prefixes; the starship port of
-   that (`_star_dir` "need" calculation) still shortens too little, so the
-   line wraps. Debug `need` (measure of line 1 via `starship prompt`).
-2. Not ported yet: context `user@host` (root/SSH only), virtualenv and other
-   language segments (tools not installed here), vi-mode prompt chars
-   (`vimcmd_symbol` set, untested).
-3. p10k shows no git info in `~/workspaces/ai-os` (its gitstatusd can't read
-   SHA-256 repos); starship shows it. Intentional difference.
-4. Then: side-by-side screenshots per situation, convert to chezmoi
-   (`home/private_dot_config/starship.toml.tmpl` with Bicerin colors from
-   `themes/bicerin.toml`, helper as `~/.config/zsh/...`), measure prompt speed,
-   docs, commit, report. Do not switch the live shell without approval.
+Switching them to Bicerin would be a one-line change each.
+
+## How it was compared
+
+Two Rex panes side by side, each running an isolated zsh with `ZDOTDIR` set:
+
+- p10k pane: [`wip-starship/p10k.zshrc`](wip-starship/p10k.zshrc) plus a copy of the old `.p10k.zsh`.
+- starship pane: [`wip-starship/star.zshrc`](wip-starship/star.zshrc), which sources the
+  applied helper.
+
+Scripts:
+
+- [`scen.sh`](wip-starship/scen.sh) runs the same command in both panes.
+- [`cmp.py`](wip-starship/cmp.py) diffs every cell (glyph, fg, bg, bold) from
+  `rex capture --format html`.
+- In `scen.sh` output, "DIFF CELLS: 1" means only the invisible last cell
+  differs. With a background job, the job's PID line differs too.
+
+To recreate: symlink a temp dir to `/tmp/pl` and copy the files in. Then open the
+panes with `rex new … --env ZDOTDIR=…`, write their ids to `/tmp/pl/ids.sh`, and
+build git fixtures with plain `git init/clone/commit`.
+
+## Result: cell-identical
+
+- **Folders**: home, `/`, `/usr` (lock icon), a folder name with a space, and a
+  long path that gets shortened.
+- **Git repos**:
+  - clean, staged, stash, ahead + dirty + untracked, behind, diverged
+  - detached at a tag, detached at a commit, merge conflict, wip commit
+- **Exit codes**: `false`, `(exit 200)`, a signal, and pipelines.
+- **Right side**: duration (4s, 1m 1s), background jobs, `user@host` over SSH,
+  and the transient prompt.
+
+Screenshots (left p10k, right starship) are in [`wip-starship/shots/`](wip-starship/shots/):
+
+1. home
+2. git dirty + ahead
+3. git clean
+4. long path
+5. failed command
+6. slow command + job
+7. merge + pipeline + transient
+
+## Known differences
+
+- **No instant prompt.** Starship has nothing like it, so the first prompt waits
+  for zsh to start.
+- **Extra time per prompt.** The helper adds ~8 ms inside a git repo and ~1 ms
+  outside.
+- **SHA-256 repos.** p10k shows no git info in SHA-256 repos such as ai-os,
+  because gitstatusd can't read them. Starship does show it.
+- **Language and tool segments not tested.** p10k's right-side segments for
+  virtualenv, nvm, asdf, kubectl and so on weren't tried, because none of those
+  tools are set up here. Starship's own modules would show them in their own
+  style.
+- **Path budget.** The path shortener caps the folder at 80 columns, like
+  p10k's 40-column minimum for typing. A pane narrower than ~60 columns was not
+  tried.

@@ -1,3 +1,2 @@
 unset HISTFILE
-export STARSHIP_CONFIG=/tmp/pl/starship.toml
-source /tmp/pl/star/prompt.zsh
+source ~/.config/zsh/starship-p10k.zsh

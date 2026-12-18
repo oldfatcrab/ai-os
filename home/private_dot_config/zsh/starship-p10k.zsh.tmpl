@@ -1,4 +1,9 @@
+{{- $p := include "../themes/bicerin.toml" | fromToml -}}
+{{- $c := $p.colors -}}
 # Starship prompt with p10k-style extras that starship can't do alone.
+# Not loaded yet (trial). To switch from p10k: in ~/.zshrc drop the p10k lines and
+# add `source ~/.config/zsh/starship-p10k.zsh` (it runs `starship init zsh`).
+# Needs Nerd Font glyphs. Costs ~8 ms per prompt inside a git repo, ~1 ms outside.
 # 0. Exit status like p10k: "✔", "1 ✘", "INT ✘", or a pipeline "0|1|0 ✔" / "0|1 ✘".
 #    Must run first in precmd, while $? and $pipestatus still hold the command's.
 _star_status() {
@@ -51,7 +56,7 @@ _star_dir() {
   _star_dir_out
   # Shorten only when the path is long enough that it might not fit.
   if [[ $p != / ]] && (( ${#p} > 80 || ${#p} + 30 > COLUMNS )); then
-    local line=${${(f)"$(starship prompt --terminal-width=$COLUMNS 2>/dev/null)"}[2]}
+    local line=${${(@f)"$(starship prompt --terminal-width=$COLUMNS 2>/dev/null)"}[1]}
     line=${(S)line//\%\{*\%\}}
     local -i need=$(( ${#${line//─}} + 1 - COLUMNS )) j saved
     (( ${#p} - 80 > need )) && need=$(( ${#p} - 80 ))
@@ -59,7 +64,7 @@ _star_dir() {
       s=$parts[k]
       [[ -z $s || $anchor[k] == 1 ]] && continue
       for (( j = $s[(i)[^.]]; j < $#s; j++ )); do
-        hit=( ${reals[k-1]}/$s[1,j]*(N/) ); (( $#hit == 1 )) && break
+        hit=( ${reals[k-1]}/$s[1,j]*/(N) ); (( $#hit == 1 )) && break
       done
       saved=$(( $#s - j ))
       (( saved > 0 )) && short[k]=$s[1,j] && (( need -= saved ))
@@ -90,6 +95,8 @@ _star_dir_out() {
 #     when the last commit message says wip. One git call per prompt.
 _star_git() {
   unset STAR_GIT_AT STAR_GIT_REF STAR_GIT_WIP
+  local d=$PWD; while [[ ! -e $d/.git && -n $d ]]; do d=${d%/*}; done
+  [[ -e $d/.git ]] || return  # not in a repo: skip the git call
   local out; out=$(git log -1 --format='%h%x1f%s%x1f%D' --abbrev=8 2>/dev/null) || return
   local -a f=("${(@ps:\x1f:)out}")
   [[ $f[2] == (|*[^[:alnum:]])(wip|WIP)(|[^[:alnum:]]*) ]] && export STAR_GIT_WIP=wip
@@ -98,6 +105,11 @@ _star_git() {
   if [[ -n $tag ]]; then export STAR_GIT_AT='#' STAR_GIT_REF=$tag
   else export STAR_GIT_AT=@ STAR_GIT_REF=$f[1]; fi
 }
+
+# 1c. user@host like p10k: only over SSH (STAR_CTX) or as root (STAR_CTXB, bold).
+unset STAR_CTX STAR_CTXB
+if (( EUID == 0 )); then export STAR_CTXB=${(%):-%n@%m}
+elif [[ -n $SSH_CONNECTION$SSH_CLIENT$SSH_TTY ]]; then export STAR_CTX=${(%):-%n@%m}; fi
 
 precmd_functions=(_star_status _star_dur _star_dir _star_git $precmd_functions)
 eval "$(starship init zsh)"
@@ -113,7 +125,7 @@ _star_transient() {
     [[ -o ignore_eof ]] || exit 0
   done
   local p=$PROMPT r=$RPROMPT
-  PROMPT='%(?.%F{#89c857}.%F{#e64f5c})❯%f ' RPROMPT=
+  PROMPT='%(?.%F{{ "{" }}{{ $c.green }}}.%F{{ "{" }}{{ $c.red }}})❯%f ' RPROMPT=
   zle .reset-prompt
   PROMPT=$p RPROMPT=$r
   if (( ret )); then zle .send-break; else zle .accept-line; fi
