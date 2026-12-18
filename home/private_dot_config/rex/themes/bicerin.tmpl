@@ -1,0 +1,26 @@
+{{- $p := include "../themes/bicerin.toml" | fromToml -}}
+{{- $c := $p.colors -}}
+{{- $t := $p.terminal -}}
+# Bicerin, rendered from themes/bicerin.toml (Ghostty theme format, imported by apply-settings.sh).
+background = {{ index $c $t.background }}
+foreground = {{ index $c $t.foreground }}
+cursor-color = {{ index $c $t.cursor }}
+cursor-text = {{ index $c $t.cursor_text }}
+selection-foreground = {{ index $c $p.editor.highlight.text }}
+selection-background = {{ index $c $p.ui.selection_background }}
+palette = 0={{ index $c (index $t.ansi "color0") }}
+palette = 1={{ index $c (index $t.ansi "color1") }}
+palette = 2={{ index $c (index $t.ansi "color2") }}
+palette = 3={{ index $c (index $t.ansi "color3") }}
+palette = 4={{ index $c (index $t.ansi "color4") }}
+palette = 5={{ index $c (index $t.ansi "color5") }}
+palette = 6={{ index $c (index $t.ansi "color6") }}
+palette = 7={{ index $c (index $t.ansi "color7") }}
+palette = 8={{ index $c (index $t.ansi "color8") }}
+palette = 9={{ index $c (index $t.ansi "color9") }}
+palette = 10={{ index $c (index $t.ansi "color10") }}
+palette = 11={{ index $c (index $t.ansi "color11") }}
+palette = 12={{ index $c (index $t.ansi "color12") }}
+palette = 13={{ index $c (index $t.ansi "color13") }}
+palette = 14={{ index $c (index $t.ansi "color14") }}
+palette = 15={{ index $c (index $t.ansi "color15") }}

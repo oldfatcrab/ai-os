@@ -19,6 +19,7 @@ Every install or setting change on the Mac, newest last. "Manual" = a person has
 | 2026-12-18 | Tailscale app 1.106.7 | `brew install --cask tailscale-app` (its .pkg installer asks for your Mac password) | Mesh VPN between my machines | **yes** (password, VPN approval, sign-in) |
 | 2026-12-18 | Tailscale 1.106.7 installed, signed in, running | (by hand, see Still manual) | Mesh VPN | **yes** |
 | 2026-12-18 | Rex config from the old Ghostty one: key bindings in `~/.config/rex/init.lua`, Bicerin colors in `~/.config/rex/themes/bicerin`, app settings (font, size, padding, cursor, theme) in `~/.config/rex/apply-settings.sh` | `home/private_dot_config/rex/`, `chezmoi apply`, `rex config reload`, then `~/.config/rex/apply-settings.sh` | Same terminal look and keys as before | partly (see Still manual) |
+| 2026-12-18 | Bicerin palette ported from the old dotfiles as the one color source; Rex theme now rendered from it | `themes/bicerin.toml`, `home/private_dot_config/rex/themes/bicerin.tmpl`, `chezmoi apply` | Every app uses the same colors ([palette.md](palette.md)) | no |
 
 ## Still manual
 

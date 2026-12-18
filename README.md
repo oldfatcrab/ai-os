@@ -9,6 +9,7 @@ macOS only for now; Linux (VPS) gets its own branch in the templates later.
 | --- | --- |
 | `Brewfile` | Everything installed with Homebrew (`brew bundle`). |
 | `home/` | chezmoi source for files in `~` (picked by `.chezmoiroot`). |
+| `themes/bicerin.toml` | My color palette, the one source for every color ([docs/palette.md](docs/palette.md)). |
 | `docs/manual-steps.md` | Log of every install and setting, and what is still manual. |
 | `.github/workflows/ci.yml` | Secret scan + a chezmoi dry run on each push. |
 
@@ -36,6 +37,7 @@ Then do the manual steps in [docs/manual-steps.md](docs/manual-steps.md).
 
 - zsh with [zinit](https://github.com/zdharma-continuum/zinit) (no plugins yet): `home/dot_zshrc`
 - Neovim with the stock [LazyVim starter](https://www.lazyvim.org/installation), no extras: `home/private_dot_config/nvim`
+- Rex terminal: key bindings, Bicerin theme, settings script: `home/private_dot_config/rex`
 - lazygit, gh, chezmoi, node
 
 Private things live in the separate private repo `ai-os-private`, never here.
