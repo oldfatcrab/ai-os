@@ -1,0 +1,14 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  check:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: brew install gitleaks chezmoi
+      - name: No secrets in history
+        run: gitleaks git --redact --verbose .
+      - name: chezmoi source renders
+        run: chezmoi apply --dry-run --verbose --source . --destination "$(mktemp -d)"
