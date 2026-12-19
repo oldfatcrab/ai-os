@@ -39,6 +39,9 @@ Every install or setting change on the Mac, newest last. "Manual" = a person has
 - **Quick terminal (planned, not done)**: the drop-down terminal on ctrl+` will be set up in OmniWM later, not in Rex.
 - **Tailscale**: `brew install --cask tailscale-app` asks for your Mac password. Then open Tailscale, allow the VPN configuration (and the system extension in System Settings > General > Login Items & Extensions if asked), and sign in.
 - **1Password**: sign in, then turn on Settings > Developer > "Use the SSH agent". The SSH keys live in 1Password, not in `~/.ssh`.
+- **Approve 1Password with Apple Watch** (SSH key prompts too) instead of typing the password. Wording may differ by version:
+  1. System Settings > Touch ID & Password ("Login Password" on a Mac without Touch ID): turn on Apple Watch for unlocking applications and the Mac.
+  2. 1Password > Settings > Security: turn on "Unlock using Apple Watch".
 - **Ponytail plugin**: run the two `claude plugin` commands above. Its optional settings (ledger, webhook) are left unset.
 - **GitHub CLI login**: `gh auth login`.
 - **Terminal font**: set your terminal's font to "MesloLGS Nerd Font" so LazyVim icons show.
