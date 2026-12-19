@@ -1,0 +1,63 @@
+{{- $palette := include "../themes/bicerin.toml" | fromToml -}}
+{{- $colors := index $palette "colors" -}}
+{{- $surface2 := index $colors "surface2" -}}
+{{- $green := index $colors "green" -}}
+{{- $peach := index $colors "peach" -}}
+{{- $mauve := index $colors "mauve" -}}
+{{- $red := index $colors "red" -}}
+{{- $text := index $colors "text" -}}
+{{- $yellow := index $colors "yellow" -}}
+{{- $maroon := index $colors "maroon" -}}
+# Catppuccin Frappé role mapping rendered from themes/bicerin.toml.
+ZSH_HIGHLIGHT_HIGHLIGHTERS=(main cursor)
+typeset -gA ZSH_HIGHLIGHT_STYLES
+
+# Main highlighter styling: https://github.com/zsh-users/zsh-syntax-highlighting/blob/master/docs/highlighters/main.md
+ZSH_HIGHLIGHT_STYLES[comment]='fg={{ $surface2 }}'
+ZSH_HIGHLIGHT_STYLES[alias]='fg={{ $green }}'
+ZSH_HIGHLIGHT_STYLES[suffix-alias]='fg={{ $green }}'
+ZSH_HIGHLIGHT_STYLES[global-alias]='fg={{ $green }}'
+ZSH_HIGHLIGHT_STYLES[function]='fg={{ $green }}'
+ZSH_HIGHLIGHT_STYLES[command]='fg={{ $green }}'
+ZSH_HIGHLIGHT_STYLES[precommand]='fg={{ $green }},italic'
+ZSH_HIGHLIGHT_STYLES[autodirectory]='fg={{ $peach }},italic'
+ZSH_HIGHLIGHT_STYLES[single-hyphen-option]='fg={{ $peach }}'
+ZSH_HIGHLIGHT_STYLES[double-hyphen-option]='fg={{ $peach }}'
+ZSH_HIGHLIGHT_STYLES[back-quoted-argument]='fg={{ $mauve }}'
+ZSH_HIGHLIGHT_STYLES[builtin]='fg={{ $green }}'
+ZSH_HIGHLIGHT_STYLES[reserved-word]='fg={{ $green }}'
+ZSH_HIGHLIGHT_STYLES[hashed-command]='fg={{ $green }}'
+ZSH_HIGHLIGHT_STYLES[commandseparator]='fg={{ $red }}'
+ZSH_HIGHLIGHT_STYLES[command-substitution-delimiter]='fg={{ $text }}'
+ZSH_HIGHLIGHT_STYLES[command-substitution-delimiter-unquoted]='fg={{ $text }}'
+ZSH_HIGHLIGHT_STYLES[process-substitution-delimiter]='fg={{ $text }}'
+ZSH_HIGHLIGHT_STYLES[back-quoted-argument-delimiter]='fg={{ $red }}'
+ZSH_HIGHLIGHT_STYLES[back-double-quoted-argument]='fg={{ $red }}'
+ZSH_HIGHLIGHT_STYLES[back-dollar-quoted-argument]='fg={{ $red }}'
+ZSH_HIGHLIGHT_STYLES[command-substitution-quoted]='fg={{ $yellow }}'
+ZSH_HIGHLIGHT_STYLES[command-substitution-delimiter-quoted]='fg={{ $yellow }}'
+ZSH_HIGHLIGHT_STYLES[single-quoted-argument]='fg={{ $yellow }}'
+ZSH_HIGHLIGHT_STYLES[single-quoted-argument-unclosed]='fg={{ $maroon }}'
+ZSH_HIGHLIGHT_STYLES[double-quoted-argument]='fg={{ $yellow }}'
+ZSH_HIGHLIGHT_STYLES[double-quoted-argument-unclosed]='fg={{ $maroon }}'
+ZSH_HIGHLIGHT_STYLES[rc-quote]='fg={{ $yellow }}'
+ZSH_HIGHLIGHT_STYLES[dollar-quoted-argument]='fg={{ $text }}'
+ZSH_HIGHLIGHT_STYLES[dollar-quoted-argument-unclosed]='fg={{ $maroon }}'
+ZSH_HIGHLIGHT_STYLES[dollar-double-quoted-argument]='fg={{ $text }}'
+ZSH_HIGHLIGHT_STYLES[assign]='fg={{ $text }}'
+ZSH_HIGHLIGHT_STYLES[named-fd]='fg={{ $text }}'
+ZSH_HIGHLIGHT_STYLES[numeric-fd]='fg={{ $text }}'
+ZSH_HIGHLIGHT_STYLES[unknown-token]='fg={{ $maroon }}'
+ZSH_HIGHLIGHT_STYLES[path]='fg={{ $text }},underline'
+ZSH_HIGHLIGHT_STYLES[path_pathseparator]='fg={{ $red }},underline'
+ZSH_HIGHLIGHT_STYLES[path_prefix]='fg={{ $text }},underline'
+ZSH_HIGHLIGHT_STYLES[path_prefix_pathseparator]='fg={{ $red }},underline'
+ZSH_HIGHLIGHT_STYLES[globbing]='fg={{ $text }}'
+ZSH_HIGHLIGHT_STYLES[history-expansion]='fg={{ $mauve }}'
+ZSH_HIGHLIGHT_STYLES[back-quoted-argument-unclosed]='fg={{ $maroon }}'
+ZSH_HIGHLIGHT_STYLES[redirection]='fg={{ $text }}'
+ZSH_HIGHLIGHT_STYLES[arg0]='fg={{ $text }}'
+ZSH_HIGHLIGHT_STYLES[default]='fg={{ $text }}'
+ZSH_HIGHLIGHT_STYLES[cursor]='fg={{ $text }}'
+
+source "$HOMEBREW_PREFIX/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"

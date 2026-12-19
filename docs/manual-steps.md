@@ -25,6 +25,8 @@ Every install or setting change on the Mac, newest last. "Manual" = a person has
 | 2026-12-18 | Starship config that mimics the old p10k prompt, **not loaded by the live shell** | `home/private_dot_config/starship.toml.tmpl`, `home/private_dot_config/zsh/starship-p10k.zsh.tmpl`, `chezmoi apply` | Waiting for approval to switch | no |
 | 2026-12-19 | Prompt switched to starship (p10k look); powerlevel10k uninstalled and its `~/.cache/p10k-*` files removed | `brew "starship"` in Brewfile, `home/dot_zshrc` sources `~/.config/zsh/starship-p10k.zsh`, `chezmoi apply`, `brew uninstall powerlevel10k` | One prompt, configured from the Bicerin palette ([starship.md](starship.md)) | no |
 | 2026-12-19 | eza 0.23.5, bat 0.27.0, bat-extras 2024.08.24 (fd and fzf were already installed); no aliases or config yet | `brew install eza bat bat-extras` | Modern `ls` and `cat`, plus batgrep, batman and friends | no (Brewfile) |
+| 2026-12-19 | Shell tools: zoxide 0.11, git-delta 0.25, vivid 0.11, btop 1.4, yazi 26.9, dua-cli 3.2, carapace 1.8, fastfetch 2.73, duf 0.9, procs 0.14, tealdeer 1.9, zsh-autosuggestions, zsh-syntax-highlighting, zsh-vi-mode | `brew install zoxide git-delta vivid btop yazi dua-cli carapace fastfetch duf procs tealdeer zsh-autosuggestions zsh-syntax-highlighting zsh-vi-mode` | Faster or easier to read than the stock tools ([shell.md](shell.md)) | no (Brewfile) |
+| 2026-12-19 | Old zsh setup restored: aliases, plugins, completion, Bicerin colors; agents keep plain commands | `home/dot_zshrc`, `home/private_dot_config/`, `chezmoi apply`; first new shell clones zsh-eza, Oh My Zsh and fzf-tab with zinit | Colors for me, unchanged commands for agents ([shell.md](shell.md)) | no |
 
 ## Still manual
 
@@ -35,4 +37,5 @@ Every install or setting change on the Mac, newest last. "Manual" = a person has
 - **Ponytail plugin**: run the two `claude plugin` commands above. Its optional settings (ledger, webhook) are left unset.
 - **GitHub CLI login**: `gh auth login`.
 - **Terminal font**: set your terminal's font to "MesloLGS Nerd Font" so LazyVim icons show.
+- **tldr pages**: run `tldr --update` once after installing, and again when pages feel old.
 - **Not in Homebrew, installed some other way**: Hindsight, oMLX. Not reproduced by this repo yet.

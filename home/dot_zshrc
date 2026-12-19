@@ -1,7 +1,47 @@
 # Managed by chezmoi from ai-os (home/dot_zshrc). Edit there, then `chezmoi apply`.
+# See docs/shell.md.
 
-# zinit, installed by Homebrew (see Brewfile). Add plugins with `zinit light <repo>`.
-source "${HOMEBREW_PREFIX:-/opt/homebrew}/opt/zinit/zinit.zsh"
+# Everything below is for a person at a terminal. Agents get plain zsh: some of
+# them (Claude Code) copy this shell's aliases and functions into their own.
+[[ -o interactive && -t 0 && -t 1 && -z $AI_AGENT && -z $CLAUDECODE ]] || return 0
+
+: ${HOMEBREW_PREFIX:=/opt/homebrew}
+export XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
+export EDITOR=nvim VISUAL=nvim
+ZCONF=$XDG_CONFIG_HOME/zsh
+
+# System info in Rex and over SSH, once per terminal (not again in subshells or tmux).
+# Its box is 110 columns wide and breaks apart in anything narrower.
+if [[ $COLUMNS -ge 110 && -z $FASTFETCH_SHOWN && -z $TMUX && ( $TERM_PROGRAM == rex || -n $SSH_CONNECTION ) ]] && (( $+commands[fastfetch] )); then
+  export FASTFETCH_SHOWN=1
+  fastfetch
+fi
+
+# Plugins, installed by Homebrew or loaded with zinit.
+source "$HOMEBREW_PREFIX/opt/zinit/zinit.zsh"
+zinit light z-shell/zsh-eza
+mkdir -p ~/.cache/zsh
+autoload -Uz compinit && compinit -d ~/.cache/zsh/zcompdump
+# Oh My Zsh's git aliases and clipboard helpers. A git clone, not `zinit snippet`:
+# that needs raw.githubusercontent.com, and leaves an empty file when it's blocked.
+zinit ice depth1 nocompile nocompletions pick/dev/null \
+  multisrc'lib/git.zsh lib/clipboard.zsh plugins/git/git.plugin.zsh'
+zinit light ohmyzsh/ohmyzsh
+
+# Completion. Order matters: compinit, carapace, fzf-tab, fzf, then autosuggestions.
+export LS_COLORS="$(vivid generate "$XDG_CONFIG_HOME/vivid/themes/bicerin.yml")"
+zstyle ':completion:*' list-colors ${(s.:.)LS_COLORS}
+zstyle ':completion:*' format $'\e[2;37mCompleting %d\e[m'
+zstyle ':completion:*' matcher-list 'm:{a-z}={A-Z}' 'l:|=* r:|=*'
+source <(carapace _carapace zsh)
+source "$ZCONF/fzf-tab.zsh"
+source "$ZCONF/fzf.zsh"
+eval "$(zoxide init --cmd cd zsh)"
+source "$HOMEBREW_PREFIX/share/zsh-autosuggestions/zsh-autosuggestions.zsh"
 
 # Prompt: starship styled like my old powerlevel10k prompt (see docs/starship.md).
-source ~/.config/zsh/starship-p10k.zsh
+source "$ZCONF/starship-p10k.zsh"
+source "$ZCONF/aliases.zsh"
+source "$ZCONF/syntax-highlighting.zsh"
+source "$ZCONF/vi-mode.zsh"
+source "$HOMEBREW_PREFIX/opt/zsh-vi-mode/share/zsh-vi-mode/zsh-vi-mode.plugin.zsh"

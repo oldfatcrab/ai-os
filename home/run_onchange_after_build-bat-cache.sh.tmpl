@@ -1,0 +1,4 @@
+#!/bin/bash
+# bat only sees a theme after its cache is rebuilt. Runs again when this hash changes:
+# {{ print (include "private_dot_config/bat/themes/Bicerin.tmTheme.tmpl") (include "../themes/bicerin.toml") | sha256sum }}
+PATH="/opt/homebrew/bin:$PATH" bat cache --build
