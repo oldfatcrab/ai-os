@@ -10,6 +10,10 @@ export XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
 export EDITOR=nvim VISUAL=nvim
 ZCONF=$XDG_CONFIG_HOME/zsh
 
+# History: a million lines, shared live between windows. Start a line with a space to keep it out.
+HISTFILE=~/.zsh_history HISTSIZE=1024000 SAVEHIST=1024000
+setopt SHARE_HISTORY HIST_IGNORE_DUPS HIST_EXPIRE_DUPS_FIRST HIST_FIND_NO_DUPS HIST_IGNORE_SPACE
+
 # System info in Rex and over SSH, once per terminal (not again in subshells or tmux).
 # Its box is 110 columns wide and breaks apart in anything narrower.
 if [[ $COLUMNS -ge 110 && -z $FASTFETCH_SHOWN && -z $TMUX && ( $TERM_PROGRAM == rex || -n $SSH_CONNECTION ) ]] && (( $+commands[fastfetch] )); then
@@ -36,7 +40,8 @@ zstyle ':completion:*' matcher-list 'm:{a-z}={A-Z}' 'l:|=* r:|=*'
 source <(carapace _carapace zsh)
 source "$ZCONF/fzf-tab.zsh"
 source "$ZCONF/fzf.zsh"
-eval "$(zoxide init --cmd cd zsh)"
+unalias zi 2>/dev/null  # zinit takes this name too
+eval "$(zoxide init zsh)"  # z foo jumps, zi picks; cd stays plain
 source "$HOMEBREW_PREFIX/share/zsh-autosuggestions/zsh-autosuggestions.zsh"
 
 # Prompt: starship styled like my old powerlevel10k prompt (see docs/starship.md).

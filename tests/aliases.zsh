@@ -1,7 +1,8 @@
 #!/bin/zsh -f
 # Checks which searches go to batgrep, and that everything else is byte-identical
 # to the real command. Run: zsh -f tests/aliases.zsh
-source ${0:A:h}/../home/private_dot_config/zsh/aliases.zsh
+aliases_file=${0:A:h}/../home/private_dot_config/zsh/aliases.zsh
+source $aliases_file
 d=$(mktemp -d); trap 'rm -rf $d' EXIT; cd $d
 print -l 'foo bar' 'Foo' 'a|b' 'x+y' > a; print 'foo' > b; mkdir sub; print 'foo' > sub/c
 integer fails=0
@@ -73,5 +74,37 @@ for cmd in 'grep foo a b' 'grep -rn foo .' 'grep nomatch a' 'grep foo missing' '
 done
 rm -f $d/../{got,real}.$$
 got=$(print 'foo' | _pretty_grep grep foo); [[ $got == foo ]] || bad "piped input: $got"
+
+# Only a bare `<command> -h` gets colored help.
+setopt extended_glob
+while IFS= read -r line; do
+  want=${line%% *} cmd=${line#* } CONTEXT=start BUFFER=$cmd
+  _help_alias; (( $+galiases[-h] )) && got=help || got=plain
+  [[ $got == $want ]] || bad "$cmd: expected $want, got $got"
+done <<'CASES'
+help rg -h
+help git -h
+help docker-compose -h
+plain psql -h localhost
+plain psql -h
+plain ls -h
+plain du -h
+plain rg -h foo
+plain rg -h | head
+plain rg -h > out
+plain rg -h; ls
+plain git commit -h
+plain FOO=1 rg -h
+plain rg --help
+plain -h
+CASES
+
+# On a terminal (a pty from `script`), rg gets its color file; nothing is exported for agents.
+export XDG_CONFIG_HOME=$d/cfg; mkdir -p $XDG_CONFIG_HOME/ripgrep
+print -- '--colors=match:fg:1,2,3' > $XDG_CONFIG_HOME/ripgrep/config
+got=$(TERM=xterm-256color script -q /dev/null zsh -fc "source ${(q)aliases_file}; _pretty_grep rg -o foo b; print env=\$RIPGREP_CONFIG_PATH." </dev/null)
+[[ $got == *'38;2;1;2;3'*'env=.'* ]] || bad "rg color config on a terminal: ${(V)got}"
+got=$(_pretty_grep rg --color=always -o foo b); [[ $got != *'38;2;1;2;3'* ]] || bad "rg config used in a pipe"
+
 (( fails )) && exit 1
 print "all alias checks passed"

@@ -1,0 +1,8 @@
+{{- $palette := include "../themes/bicerin.toml" | fromToml -}}
+{{- $c := index $palette "colors" -}}
+# Colors only. The rg alias uses this file only when printing to a terminal, so options
+# that change the results (--hidden, --smart-case) would make rg differ from what agents see.
+{{- range $part, $color := dict "path" $c.blue "line" $c.overlay1 "match" $c.red }}
+--colors={{ $part }}:fg:0x{{ substr 1 3 $color }},0x{{ substr 3 5 $color }},0x{{ substr 5 7 $color }}
+{{- end }}
+--colors=match:style:bold

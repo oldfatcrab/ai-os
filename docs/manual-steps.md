@@ -27,6 +27,8 @@ Every install or setting change on the Mac, newest last. "Manual" = a person has
 | 2026-12-19 | eza 0.23.5, bat 0.27.0, bat-extras 2024.08.24 (fd and fzf were already installed); no aliases or config yet | `brew install eza bat bat-extras` | Modern `ls` and `cat`, plus batgrep, batman and friends | no (Brewfile) |
 | 2026-12-19 | Shell tools: zoxide 0.11, git-delta 0.25, vivid 0.11, btop 1.4, yazi 26.9, dua-cli 3.2, carapace 1.8, fastfetch 2.73, duf 0.9, procs 0.14, tealdeer 1.9, zsh-autosuggestions, zsh-syntax-highlighting, zsh-vi-mode | `brew install zoxide git-delta vivid btop yazi dua-cli carapace fastfetch duf procs tealdeer zsh-autosuggestions zsh-syntax-highlighting zsh-vi-mode` | Faster or easier to read than the stock tools ([shell.md](shell.md)) | no (Brewfile) |
 | 2026-12-19 | Old zsh setup restored: aliases, plugins, completion, Bicerin colors; agents keep plain commands | `home/dot_zshrc`, `home/private_dot_config/`, `chezmoi apply`; first new shell clones zsh-eza, Oh My Zsh and fzf-tab with zinit | Colors for me, unchanged commands for agents ([shell.md](shell.md)) | no |
+| 2026-12-19 | `cd` plain again and `z` jumps; old history settings; ripgrep and delta in Bicerin; `-h` colored only when it means help | `home/dot_zshrc`, `home/private_dot_config/{zsh,git,ripgrep}`, `chezmoi apply` | Pasted commands behave as written ([shell.md](shell.md)) | no |
+| 2026-12-19 | Git name and email moved to `ai-os-private`; this repo's history rewritten to GitHub's noreply address | files in `ai-os-private/git/`, `[user]` removed from `~/.gitconfig` | No real email in a public repo | partly (see Still manual) |
 
 ## Still manual
 
@@ -37,5 +39,6 @@ Every install or setting change on the Mac, newest last. "Manual" = a person has
 - **Ponytail plugin**: run the two `claude plugin` commands above. Its optional settings (ledger, webhook) are left unset.
 - **GitHub CLI login**: `gh auth login`.
 - **Terminal font**: set your terminal's font to "MesloLGS Nerd Font" so LazyVim icons show.
+- **Git name and email**: clone `ai-os-private` to `~/workspaces/ai-os-private`, and remove any `[user]` section from `~/.gitconfig`.
 - **tldr pages**: run `tldr --update` once after installing, and again when pages feel old.
 - **Not in Homebrew, installed some other way**: Hindsight, oMLX. Not reproduced by this repo yet.

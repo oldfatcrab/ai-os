@@ -73,6 +73,11 @@ _pretty_grep() {
     batgrep --color --paging=never "${reply[@]}" 2>/dev/null && return 0
   fi
   # Nothing found also lands here, for the real exit status and messages.
+  if [[ $tool == rg && -t 1 ]]; then
+    # Set for this one call, not exported: an agent started from here would inherit it.
+    RIPGREP_CONFIG_PATH=${XDG_CONFIG_HOME:-~/.config}/ripgrep/config command rg "$@"
+    return
+  fi
   [[ $tool == rg ]] || color=(--color=auto)
   command $tool $color "$@"
 }
@@ -111,9 +116,36 @@ batfind() { command find "$@" -exec bat {} + }
 batlog() { command tail -f "$@" | command bat --paging=never --language=log }
 export BATDIFF_USE_DELTA=true
 
-# Color any command's help text.
-alias -g -- -h='-h 2>&1 | bat --language=help --style=plain'
+# Color any command's help text. A global alias replaces the word anywhere in a line, so
+# `-h` is one only while the whole line is `<command> -h`; `psql -h localhost` never sees it.
 alias -g -- --help='--help 2>&1 | bat --language=help --style=plain'
+
+# Commands where -h alone is not help: host, human-readable sizes, headers, halt.
+_h_is_not_help=(
+  psql pg_dump pg_dumpall pg_restore pg_isready createdb dropdb pgcli
+  mysql mysqldump mysqladmin mariadb mycli mongo mongosh redis-cli valkey-cli clickhouse-client
+  ssh scp sftp nc ncat telnet hostname
+  ls l la ll llm lt lx tree eza df duf du dua sort free ps procs top btop head tail cat less diff
+  chown chgrp chmod touch shutdown halt reboot poweroff
+  echo print printf cd test export history
+)
+_is_help_line() {
+  local -a w=(${(z)1})
+  [[ $1 != *$'\n'* && $#w -eq 2 && $w[1] == [[:alnum:]_.+-]## && $w[2] == -h ]] &&
+    (( ! ${_h_is_not_help[(Ie)$w[1]]} ))
+}
+_help_alias() {  # runs when Enter is pressed, before zsh reads the line
+  emulate -L zsh -o extended_glob
+  if [[ $CONTEXT == start ]] && _is_help_line "$BUFFER"; then
+    alias -g -- -h='-h 2>&1 | bat --language=help --style=plain'
+  else
+    unalias -- -h 2>/dev/null
+  fi
+  return 0
+}
+if [[ -o zle ]]; then
+  autoload -Uz add-zle-hook-widget && add-zle-hook-widget line-finish _help_alias
+fi
 
 # Tab-complete them as the commands they stand for.
 _pretty_complete() {
