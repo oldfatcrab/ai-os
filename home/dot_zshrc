@@ -8,6 +8,8 @@
 : ${HOMEBREW_PREFIX:=/opt/homebrew}
 export XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
 export EDITOR=nvim VISUAL=nvim
+export GPG_TTY=$TTY  # lets gpg ask for a passphrase in this terminal
+setopt NO_BEEP NUMERIC_GLOB_SORT  # file2 before file10
 ZCONF=$XDG_CONFIG_HOME/zsh
 
 # History: a million lines, shared live between windows. Start a line with a space to keep it out.

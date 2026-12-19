@@ -1,0 +1,15 @@
+{{ if eq .chezmoi.os "darwin" -}}
+#!/bin/bash
+# macOS settings. Runs again whenever this file changes; safe to repeat.
+set -euo pipefail
+
+# Ctrl+Left/Right (hotkeys 79 and 81) jump a word in the terminal instead of switching Spaces.
+off='<dict><key>enabled</key><false/></dict>'
+defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add 79 "$off" 81 "$off"
+/System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u
+
+# Hide the Dock and the menu bar until the pointer reaches the edge.
+defaults write com.apple.dock autohide -bool true
+defaults write -g _HIHideMenuBar -bool true
+killall Dock
+{{ end -}}

@@ -1,0 +1,18 @@
+{{- $palette := include "../themes/bicerin.toml" | fromToml -}}
+-- Catppuccin Mocha (comes with LazyVim) recolored with Bicerin, from themes/bicerin.toml.
+return {
+  {
+    "catppuccin/nvim",
+    name = "catppuccin",
+    opts = {
+      color_overrides = {
+        mocha = {
+{{- range $name, $hex := $palette.colors }}
+          {{ $name }} = "{{ $hex }}",
+{{- end }}
+        },
+      },
+    },
+  },
+  { "LazyVim/LazyVim", opts = { colorscheme = "catppuccin-mocha" } },
+}

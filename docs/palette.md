@@ -23,6 +23,8 @@ Current consumers:
 | Rendered file | Template |
 | --- | --- |
 | `~/.config/rex/themes/bicerin` (Ghostty theme format, imported into Rex) | `home/private_dot_config/rex/themes/bicerin.tmpl` |
+| `~/.config/nvim/lua/plugins/bicerin.lua` (recolors Catppuccin Mocha) | `home/private_dot_config/nvim/lua/plugins/bicerin.lua.tmpl` |
+| bat, btop, carapace, delta, ripgrep, vivid, zsh | the other `.tmpl` files in `home/private_dot_config/` |
 
 To add an app: write its config as a `.tmpl` that reads the palette like the
 one above, run `chezmoi diff`, then `chezmoi apply`.

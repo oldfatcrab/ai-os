@@ -29,6 +29,9 @@ Every install or setting change on the Mac, newest last. "Manual" = a person has
 | 2026-12-19 | Old zsh setup restored: aliases, plugins, completion, Bicerin colors; agents keep plain commands | `home/dot_zshrc`, `home/private_dot_config/`, `chezmoi apply`; first new shell clones zsh-eza, Oh My Zsh and fzf-tab with zinit | Colors for me, unchanged commands for agents ([shell.md](shell.md)) | no |
 | 2026-12-19 | `cd` plain again and `z` jumps; old history settings; ripgrep and delta in Bicerin; `-h` colored only when it means help | `home/dot_zshrc`, `home/private_dot_config/{zsh,git,ripgrep}`, `chezmoi apply` | Pasted commands behave as written ([shell.md](shell.md)) | no |
 | 2026-12-19 | Git name and email moved to `ai-os-private`; this repo's history rewritten to GitHub's noreply address | files in `ai-os-private/git/`, `[user]` removed from `~/.gitconfig` | No real email in a public repo | partly (see Still manual) |
+| 2026-12-19 | Small settings from the old dotfiles: `~/.local/bin` in PATH, no beep, number-aware file sorting, `GPG_TTY`; git whitespace rule and global ignore | `home/dot_zprofile.tmpl`, `home/dot_zshrc`, `home/private_dot_config/git/`, `chezmoi apply` | Same habits as before | no |
+| 2026-12-19 | macOS: Ctrl+Left/Right no longer switch Spaces; Dock and menu bar hide by themselves | `home/run_onchange_after_macos-defaults.sh.tmpl`, run by `chezmoi apply` | Ctrl+arrows move by word in the terminal; more screen space | no |
+| 2026-12-19 | Neovim uses Bicerin | `home/private_dot_config/nvim/lua/plugins/bicerin.lua.tmpl`, `chezmoi apply` | Same colors everywhere ([palette.md](palette.md)) | no |
 
 ## Still manual
 
@@ -41,4 +44,4 @@ Every install or setting change on the Mac, newest last. "Manual" = a person has
 - **Terminal font**: set your terminal's font to "MesloLGS Nerd Font" so LazyVim icons show.
 - **Git name and email**: clone `ai-os-private` to `~/workspaces/ai-os-private`, and remove any `[user]` section from `~/.gitconfig`.
 - **tldr pages**: run `tldr --update` once after installing, and again when pages feel old.
-- **Not in Homebrew, installed some other way**: Hindsight, oMLX. Not reproduced by this repo yet.
+- **Not installed on this Mac yet**: Hindsight and oMLX. Neither was found in Homebrew.
