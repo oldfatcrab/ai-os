@@ -1,5 +1,8 @@
 # Manage your dotfiles across multiple diverse machines, securely
+brew "bat"
+brew "bat-extras"
 brew "chezmoi"
+brew "eza"
 # Simple, fast and user-friendly alternative to find
 brew "fd"
 # Command-line fuzzy finder written in Go
