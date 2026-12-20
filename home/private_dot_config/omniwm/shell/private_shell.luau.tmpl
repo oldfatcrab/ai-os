@@ -6,12 +6,8 @@ return {
         default = {
             theme = "bicerin",
             leading = { "apple-menu", "app-menu", "workspaces", "scratchpads", "active-window" },
-            center = { "clock", "weather" },
-            trailing = { "media", "status-item@1", "stats", "volume", "wifi", "bluetooth", "battery-details", "control-center", "omniwm" },
-            widgets = {
-                -- AI quota: CodexBar's own menu bar item; a click opens CodexBar.
-                ["status-item@1"] = { bundleID = "com.steipete.codexbar", display = "themed", clickMode = "native" },
-            },
+            center = { "clock", "weather", "ai-quota" },
+            trailing = { "media", "stats", "volume", "wifi", "bluetooth", "battery-details", "control-center", "omniwm" },
             workspaceBar = {
                 height = 40,
                 barFill = "background",

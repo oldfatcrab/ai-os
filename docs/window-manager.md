@@ -44,5 +44,6 @@ No app-launch shortcuts. Every other OmniWM default is unassigned, except Opt+Cm
 - **CAC+8**: the same script turns off macOS "invert colors", which uses that key. CAC+comma, CAC+period, Hyper+comma and Hyper+period stay free because macOS uses them for contrast and diagnostics.
 - **Rex quick terminal**: Rex has its own, so OmniWM only runs `rex do client.quick_terminal.toggle`. No scratchpad slot or window rule to lose on restart. Needs Rex open with Remote Control on.
 - **Weather city** is personal: put `{ city = "…", units = "celsius" }` in `ai-os-private/omniwm/weather.luau`. Without it the widget stays hidden.
+- **AI quota** in the middle of the bar is `shell/widgets/ai-quota`: what is left of the 5-hour window, then of the week. `provider.py` asks the `codexbar` command every 5 minutes; to use another tool, change only that file. OmniWM asks once to trust the program, and again after each change to it.
 - **IPC is on** so `omniwmctl` works. It is a local socket, not a network port.
 - **To replace OmniWM**: remove the cask and `omniwm/`. Nothing else in the repo depends on it.
