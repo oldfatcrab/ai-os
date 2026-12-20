@@ -64,6 +64,8 @@ cask "claude"
 cask "claude-code"
 # AI quota (Claude, Codex) in the menu bar
 cask "codexbar"
+# One-color app icons for the OmniWM bar
+cask "font-sketchybar-app-font"
 # Meslo LG patched with Nerd Fonts developer icons
 cask "font-meslo-lg-nerd-font"
 # Web browser

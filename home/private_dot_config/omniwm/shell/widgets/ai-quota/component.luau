@@ -1,6 +1,8 @@
 -- My old SketchyBar look: one pill per tool, 5-hour row above 7-day row. Each row has a bar for what
 -- is left, a tick for how much of the window has passed, then "69%, 3h 45min" until the reset.
-local APPS = { Claude = "com.anthropic.claudefordesktop", Codex = "com.openai.codex" }
+local look = require("../lib/look")
+
+local APPS = { Claude = "Claude", Codex = "ChatGPT" }
 local BAR, ROW, LABEL = 80, 6, 104
 
 local function color(left: number, stale: boolean): string
@@ -51,7 +53,8 @@ local function bar(ctx: Context)
             h = 26, pad = 4, gap = 6, radius = 7, fill = "surface", border = "elevatedSurface", borderWidth = 1,
             help = table.concat(help, "\n"),
             onClick = "status-item activate com.steipete.codexbar#0 native 1",
-            ui.icon{ app = APPS[quota.name], w = 20, h = 20, placeholder = "gauge.with.needle" },
+            ui.stack{ w = 22, h = 22, radius = 5, fill = "secondaryForeground",
+                look.appIcon(APPS[quota.name] or quota.name, 16, "surface") },
             ui.column(rows),
         }
     end
