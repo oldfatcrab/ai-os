@@ -1,14 +1,22 @@
+{{- $c := index (include "../themes/bicerin.toml" | fromToml) "colors" -}}
 -- My old SketchyBar look: one pill per tool, 5-hour row above 7-day row. Each row has a bar for what
 -- is left, a tick for how much time is left (it moves from right to left), then "69%, 3h 45min" until the reset.
 local look = require("../lib/look")
 
 local APPS = { Claude = "Claude", Codex = "ChatGPT" }
 local BAR, ROW, LABEL = 80, 6, 104
-local STALE = "#6c7086" -- Bicerin overlay0, which has no OmniWM role
+local GREEN, YELLOW, RED, STALE = "{{ $c.green }}", "{{ $c.yellow }}", "{{ $c.red }}", "{{ $c.overlay0 }}"
 
 local function color(left: number, stale: boolean): string
     if stale then return STALE end
-    return if left >= 40 then "green" elseif left >= 15 then "yellow" else "red"
+    return if left >= 40 then GREEN elseif left >= 15 then YELLOW else RED
+end
+
+-- The 7-day bar is the same color at 55% brightness.
+local function dim(hex: string): string
+    return (string.gsub(hex, "%x%x", function(part)
+        return string.format("%02x", math.floor((tonumber(part, 16) or 0) * 0.55))
+    end))
 end
 
 local function duration(seconds: number): string
@@ -25,11 +33,7 @@ local function row(window, stale: boolean, now: number)
         ui.box{ w = BAR, h = ROW, radius = ROW / 2, fill = "elevatedSurface", align = "leading" },
     }
     if width > 0 then
-        -- The 7-day bar is the same color at 55% brightness: 55% opaque over black.
-        if not short and not stale then
-            track[#track + 1] = ui.box{ w = width, h = ROW, radius = ROW / 2, fill = "#000000", align = "leading" }
-            fill ..= "/0.55"
-        end
+        if not short and not stale then fill = dim(fill) end
         track[#track + 1] = ui.box{ w = width, h = ROW, radius = ROW / 2, fill = fill, align = "leading" }
     end
     local wait = if window.reset then window.reset - now else -1
