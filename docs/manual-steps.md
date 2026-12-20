@@ -57,4 +57,4 @@ Every install or setting change on the Mac, newest last. "Manual" = a person has
 - **Git name and email**: clone `ai-os-private` to `~/workspaces/ai-os-private`, and remove any `[user]` section from `~/.gitconfig`.
 - **tldr pages**: run `tldr --update` once after installing, and again when pages feel old.
 - **Docker Desktop**: `brew install --cask docker-desktop` asks for your Mac password. Open it once and accept its terms.
-- **oMLX on a new Mac**: its installer asks whether to go on without the custom kernels. From a script: `echo y | brew install jundot/omlx/omlx`.
+- **oMLX on a new Mac**: its installer asks whether to go on without the custom kernels. It cancels after 30 seconds without an answer. From a script: `brew install python@3.11`, then `echo y | brew install jundot/omlx/omlx`.

@@ -81,8 +81,17 @@ local settings: OmniWMSettings = {
                 },
                 denied = false,
                 name = "ai-quota",
-                sha256 = "4faab6bf9030a7bca20a29bdfa2512f0d20f502ed364850b71d1de6501cdb984",
+                sha256 = "7ba4407a274e2830eea9f5bc32448a3e30ed9322e137a1f58adf65aa15b6c947",
                 source = "{{ .chezmoi.homeDir }}/.config/omniwm/shell/widgets/ai-quota",
+            },
+            {
+                command = {
+                    "provider.py",
+                },
+                denied = false,
+                name = "vpn",
+                sha256 = "649f792703850017463d818fa36b8360b88c5d66cccfbe5619ea5ac5b069793f",
+                source = "{{ .chezmoi.homeDir }}/.config/omniwm/shell/widgets/vpn",
             },
         },
     },

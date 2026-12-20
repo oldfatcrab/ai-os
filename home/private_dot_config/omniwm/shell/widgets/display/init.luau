@@ -2,8 +2,5 @@
 local look = require("../lib/look")
 
 function render(ctx: Context)
-    local name = ctx.data.bar.monitor
-    local pill = look.pill("display", name)
-    pill.help = name
-    return pill
+    return look.symbolText(ctx, "display", ctx.data.bar.monitor)
 end
