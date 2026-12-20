@@ -1,11 +1,11 @@
 {{- if eq .chezmoi.os "darwin" }}
-# rime-ice (雾凇拼音): pinyin scheme and dictionaries for Squirrel. To update, change the version and the checksum together.
+# rime-frost (白霜拼音): pinyin scheme and dictionaries for Squirrel. To update, change the version and the checksum together.
 ["Library/Rime"]
     type = "archive"
-    url = "https://github.com/iDvel/rime-ice/releases/download/2026.06.30/full.zip"
-    checksum.sha256 = "675d23b070be00e1b800f9a6db033ef98f4493cd5b568ed8aa3b3541769c46ac"
+    url = "https://github.com/gaboolic/rime-frost/releases/download/1.0.6/rime-frost-schemas.zip"
+    checksum.sha256 = "ef588b6ed789e07125869cc6612961de849b1947dc352e6a8364e91d67ce0a4a"
 
-# Grammar model for whole sentences (384 MB). Its author replaces this file in place, so a checksum error here means
+# 万象 grammar model (RIME-LMDG) for whole sentences (384 MB). Its author replaces this file in place, so a checksum error here means
 # a newer one is out: copy the new sha256 from the LTS release page.
 ["Library/Rime/wanxiang-lts-zh-hans.gram"]
     type = "file"

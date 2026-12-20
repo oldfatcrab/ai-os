@@ -1,15 +1,14 @@
-# My changes to rime-ice, to make it work like Sogou.
+# My changes to rime-frost, to make it work like Sogou.
 patch:
   schema_list:
-    - schema: rime_ice # full pinyin
+    - schema: rime_frost # full pinyin
   switcher/hotkeys:
     - F4 # leaves Ctrl+` to other apps
   menu/page_size: 7
   ascii_composer/switch_key/Shift_R: commit_code # either Shift switches Chinese and English
-  # - and = already turn pages in rime-ice. A comma still types a comma until a page has been turned.
+  # - and = already turn pages in rime-frost. A comma still types a comma until a page has been turned.
   key_binder/bindings/+:
     - { when: paging, accept: comma, send: Page_Up }
     - { when: has_menu, accept: period, send: Page_Down }
-  # ` types ` instead of ·. Looking up characters by their parts (` after some pinyin) still works.
-  punctuator/half_shape/`: "`"
+  # ` types ` in full-width mode too.
   punctuator/full_shape/`: "`"
