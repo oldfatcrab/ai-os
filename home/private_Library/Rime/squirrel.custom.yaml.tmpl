@@ -1,0 +1,28 @@
+{{- $c := index (include "../themes/bicerin.toml" | fromToml) "colors" -}}
+{{- /* Squirrel wants 0xBBGGRR, so each #RRGGBB is turned around. */ -}}
+{{- define "bgr" }}0x{{ substr 5 7 . }}{{ substr 3 5 . }}{{ substr 1 3 . }}{{ end -}}
+# Candidate window: one horizontal row, Bicerin colors (themes/bicerin.toml).
+patch:
+  style/color_scheme: bicerin
+  style/color_scheme_dark: bicerin
+  style/candidate_list_layout: linear
+  style/candidate_format: "[label] [candidate] [comment]"
+  preset_color_schemes/bicerin:
+    name: Bicerin
+    font_face: "" # the system font; naming PingFang breaks some emoji
+    font_point: 18
+    label_font_point: 13
+    comment_font_point: 13
+    corner_radius: 10
+    hilited_corner_radius: 6
+    border_height: 4
+    border_width: 4
+    color_space: srgb
+    back_color: {{ template "bgr" $c.base }}
+    candidate_text_color: {{ template "bgr" $c.text }}
+    label_color: {{ template "bgr" $c.subtext0 }}
+    comment_text_color: {{ template "bgr" $c.subtext0 }}
+    hilited_candidate_back_color: {{ template "bgr" $c.lavender }}
+    hilited_candidate_text_color: {{ template "bgr" $c.base }}
+    hilited_candidate_label_color: {{ template "bgr" $c.base }}
+    hilited_comment_text_color: {{ template "bgr" $c.base }}

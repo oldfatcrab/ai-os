@@ -1,0 +1,7 @@
+{{- if eq .chezmoi.os "darwin" }}
+# rime-ice (雾凇拼音): pinyin scheme and dictionaries for Squirrel. To update, change the version and the checksum together.
+["Library/Rime"]
+    type = "archive"
+    url = "https://github.com/iDvel/rime-ice/releases/download/2026.06.30/full.zip"
+    checksum.sha256 = "675d23b070be00e1b800f9a6db033ef98f4493cd5b568ed8aa3b3541769c46ac"
+{{- end }}

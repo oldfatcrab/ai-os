@@ -1,0 +1,10 @@
+{{ if eq .chezmoi.os "darwin" -}}
+#!/bin/sh
+# Make Squirrel rebuild after its settings or rime-ice change:
+# {{ include ".chezmoiexternal.toml" | sha256sum }}
+# {{ include "private_Library/Rime/default.custom.yaml" | sha256sum }}
+# {{ includeTemplate "../private_Library/Rime/squirrel.custom.yaml.tmpl" . | sha256sum }}
+app="/Library/Input Methods/Squirrel.app/Contents/MacOS/Squirrel"
+# Not installed or not running yet: it builds by itself when it first starts.
+if [ -x "$app" ]; then "$app" --reload; fi
+{{ end -}}

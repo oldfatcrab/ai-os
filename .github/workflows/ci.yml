@@ -10,7 +10,7 @@ jobs:
       - name: No secrets in history
         run: gitleaks git --redact --verbose .
       - name: chezmoi source renders
-        run: chezmoi apply --dry-run --verbose --source . --destination "$(mktemp -d)"
+        run: chezmoi apply --dry-run --verbose --exclude externals --source . --destination "$(mktemp -d)"
       - name: Shell aliases fall back to the real commands
         run: zsh -f tests/aliases.zsh
       - name: AI quota widget parses codexbar output
