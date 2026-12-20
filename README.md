@@ -30,7 +30,7 @@ Then do the manual steps in [docs/manual-steps.md](docs/manual-steps.md).
 
 ## Day to day
 
-- Installed something with brew: `brew bundle dump --force --taps --brews --casks --file Brewfile`, commit.
+- Installed something with brew: `brew bundle dump --force --taps --brews --casks --file Brewfile`, commit. Leave `codex` and `chatgpt` out of it: they are installed only for now.
 - Changed a dotfile: edit it under `home/`, run `chezmoi diff`, then `chezmoi apply`, commit.
 
 ## What's in it
