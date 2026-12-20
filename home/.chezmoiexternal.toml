@@ -4,4 +4,11 @@
     type = "archive"
     url = "https://github.com/iDvel/rime-ice/releases/download/2026.06.30/full.zip"
     checksum.sha256 = "675d23b070be00e1b800f9a6db033ef98f4493cd5b568ed8aa3b3541769c46ac"
+
+# Grammar model for whole sentences (384 MB). Its author replaces this file in place, so a checksum error here means
+# a newer one is out: copy the new sha256 from the LTS release page.
+["Library/Rime/wanxiang-lts-zh-hans.gram"]
+    type = "file"
+    url = "https://github.com/amzxyz/RIME-LMDG/releases/download/LTS/wanxiang-lts-zh-hans.gram"
+    checksum.sha256 = "8faf066988a00fdd31e0d80f231e0b8db8ea78f3412b3214c700fd3ebb53af0e"
 {{- end }}

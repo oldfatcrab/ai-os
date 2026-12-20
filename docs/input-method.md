@@ -6,6 +6,7 @@ Full pinyin, set up to work like Sogou. macOS only.
 |---|---|
 | `home/.chezmoiexternal.toml` | Downloads [rime-ice](https://github.com/iDvel/rime-ice) at a fixed version and checks its checksum |
 | `home/private_Library/Rime/default.custom.yaml` | Keys, page size, rime-ice full pinyin only |
+| `home/private_Library/Rime/rime_ice.custom.yaml` | Grammar model |
 | `home/private_Library/Rime/squirrel.custom.yaml.tmpl` | Horizontal window in Bicerin colors |
 | `home/run_onchange_after_rime.sh.tmpl` | Tells Squirrel to rebuild after any of these change |
 
@@ -13,4 +14,5 @@ Full pinyin, set up to work like Sogou. macOS only.
 - **Update rime-ice**: put the new version and the checksum from its GitHub release in `.chezmoiexternal.toml`, then `chezmoi apply`.
 - **Another scheme**: change the download and `schema_list`.
 - **Personal data** (`*.userdb`, `sync/`, `build/`, `user.yaml`, `installation.yaml`) stays in `~/Library/Rime` and never goes in this repo. So do not add words to `custom_phrase.txt` there: it belongs to rime-ice.
-- **Moving an old Luna Pinyin dictionary** (done 2026-12-20): `rime_dict_manager -b luna_pinyin`, turn the words into simplified characters, rename it to `rime_ice` in the header, then `rime_dict_manager -r`. Quit Squirrel first.
+- **Grammar model**: [RIME-LMDG](https://github.com/amzxyz/RIME-LMDG) (384 MB, downloaded by `.chezmoiexternal.toml`, not in git), switched on in `rime_ice.custom.yaml`. Its author replaces the file in place, so a checksum error in `chezmoi apply` means a newer one is out: copy the new sha256. In my test of 30 everyday sentences (2026-12-20) it got 26 right, and 28 without it. To turn it off, delete `rime_ice.custom.yaml` from the repo and from `~/Library/Rime`.
+- **Nothing happens when typing**: macOS did not start Squirrel. Run `open "/Library/Input Methods/Squirrel.app"`, or log out and back in (needed once after installing).
