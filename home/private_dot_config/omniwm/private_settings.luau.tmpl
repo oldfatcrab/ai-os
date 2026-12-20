@@ -1,0 +1,75 @@
+{{- $palette := include "../themes/bicerin.toml" | fromToml -}}
+{{- $colors := index $palette "colors" -}}
+--!strict
+-- Managed by chezmoi. Keys left out use OmniWM's defaults; shortcuts left out are unassigned.
+-- Keymap and reasons: docs/window-manager.md in ai-os.
+
+local function rgb(hex: string)
+    local function part(from: number): number
+        return (tonumber(string.sub(hex, from, from + 1), 16) or 0) / 255
+    end
+    return { red = part(2), green = part(4), blue = part(6), alpha = 1 }
+end
+
+local settings: OmniWMSettings = {
+    general = {
+        defaultLayoutType = "niri",
+        hyperKeyModifiers = "Control+Option+Shift+Command",
+        systemHyperTrigger = "None", -- the keyboard sends Ctrl+Opt+Cmd itself
+        ipcEnabled = true, -- omniwmctl
+    },
+    niri = {
+        centerFocusedColumn = "onOverflow",
+        edgeGaps = false, -- gaps.outer already covers the screen edges
+    },
+    gaps = {
+        size = 18,
+        outer = { top = 18, bottom = 18, left = 18, right = 18 },
+    },
+    borders = {
+        enabled = true,
+        width = 8,
+        color = rgb("{{ index $colors (index $palette "terminal" "active_border") }}"),
+    },
+    clipboard = { historyEnabled = true },
+    scratchpads = { labels = { ["1"] = "S" } },
+    workspaceBar = { enabled = true },
+    hotkeys = {
+{{- range $i := until 9 }}
+        { id = "switchWorkspace.{{ $i }}", binding = "Control+Option+Command+{{ add $i 1 }}" },
+        { id = "moveToWorkspace.{{ $i }}", binding = "Hyper+{{ add $i 1 }}" },
+{{- end }}
+        { id = "focus.left", binding = "Control+Option+Command+H" },
+        { id = "focus.down", binding = "Control+Option+Command+J" },
+        { id = "focus.up", binding = "Control+Option+Command+K" },
+        { id = "focus.right", binding = "Control+Option+Command+L" },
+        { id = "move.left", binding = "Hyper+H" },
+        { id = "move.down", binding = "Hyper+J" },
+        { id = "move.up", binding = "Hyper+K" },
+        { id = "move.right", binding = "Hyper+L" },
+        { id = "focusPrevious", binding = "Control+Option+Command+Tab" },
+        { id = "workspaceBackAndForth", binding = "Hyper+Tab" },
+        { id = "toggleWorkspaceLayout", binding = "Hyper+Space" },
+        { id = "toggleFullscreen", binding = "Control+Option+Command+F" },
+        { id = "toggleContainerFullPrimarySpan", binding = "Hyper+F" },
+        { id = "toggleFocusedWindowFloating", binding = "Control+Option+Command+T" },
+        { id = "toggleColumnTabbed", binding = "Control+Option+Command+G" },
+        { id = "toggleScratchpad.1", binding = "Control+Option+Command+S" },
+        { id = "assignFocusedWindowToScratchpad.1", binding = "Hyper+S" },
+        { id = "openCommandPalette.clipboard", binding = "Control+Option+Command+V" },
+        { id = "toggleOverview", binding = "Control+Option+Command+O" },
+        { id = "resizeContainerPrimarySpan.shrink", binding = "Control+Option+Command+Minus" },
+        { id = "resizeContainerPrimarySpan.grow", binding = "Control+Option+Command+Equal" },
+        { id = "resizeWindowSecondarySpan.shrink", binding = "Hyper+Minus" },
+        { id = "resizeWindowSecondarySpan.grow", binding = "Hyper+Equal" },
+        { id = "balanceSizes", binding = "Hyper+B" },
+        { id = "openCommandPalette", binding = "Command+Space" },
+        { id = "toggleQuakeTerminal", binding = "Option+Grave" },
+    },
+    workspaces = {
+{{- range $i, $id := list "AD36F001-C57E-41A5-AC1D-DF5249D007F0" "454CECD4-5E9D-4ED1-95D7-979D48817F5F" "BEB842B5-E894-4791-9FD1-397C3CDD3538" "248AA883-2261-4D45-943C-79C0E46A232B" "8B8C45D6-CE9E-41D9-BD50-BE4989D5E3DE" "5953F2BF-A378-4266-91B2-287174C4FA4D" "A7D5E104-6985-4516-8ED5-07F144F2A33D" "0E18F6B0-345A-4078-8B21-33641F07A861" "8D4D711C-2B2F-4FEC-86BF-FA952037738A" }}
+        { id = "{{ $id }}", name = "{{ add $i 1 }}", layoutType = "niri", monitorAssignment = { type = "main" } },
+{{- end }}
+    },
+}
+return settings

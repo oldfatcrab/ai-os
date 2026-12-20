@@ -1,0 +1,48 @@
+# Window manager (OmniWM)
+
+OmniWM tiles windows and also draws the bar, the focus border and the command palette, and keeps clipboard history. macOS only.
+
+## Files
+
+| File in `home/private_dot_config/` | What |
+| --- | --- |
+| `omniwm/private_settings.luau.tmpl` | Layout, gaps, border, shortcuts, workspaces |
+| `omniwm/init.luau` | Shortcuts that run a program (the Rex quick terminal) |
+| `omniwm/shell/private_shell.luau.tmpl` | Bar: widgets and height |
+| `omniwm/shell/themes/bicerin.luau.tmpl` | Bar and palette colors, from `themes/bicerin.toml` |
+| `ghostty/config.tmpl` | Look and keys of OmniWM's built-in Ghostty terminal |
+
+OmniWM reloads these on save. Its Settings window writes to the same files, so copy anything worth keeping back into the repo; `chezmoi diff` shows it.
+
+## Shortcuts
+
+**CAC** = Ctrl+Opt+Cmd (one key on the keyboard). **Hyper** = CAC+Shift.
+
+| Keys | Does |
+| --- | --- |
+| CAC+1…9 / Hyper+1…9 | Switch to workspace / move window there |
+| CAC+H J K L / Hyper+H J K L | Focus left, down, up, right / move window |
+| CAC+Tab / Hyper+Tab | Previous window / previous workspace |
+| Hyper+Space | Switch workspace between Niri and Dwindle |
+| CAC+F / Hyper+F | Fullscreen / column full width |
+| CAC+T | Float or tile the window |
+| CAC+G | Tabbed column |
+| CAC+S / Hyper+S | Show or hide the scratchpad / send window to it (again: take it out) |
+| CAC+- = / Hyper+- = | Column width / window height |
+| Hyper+B | Balance sizes |
+| CAC+O | Overview |
+| CAC+V | Clipboard history |
+| Cmd+Space | Command palette (apps, windows, commands, files) |
+| CAC+` | Rex quick terminal |
+| Opt+` | Ghostty quick terminal |
+
+No app-launch shortcuts. Every other OmniWM default is unassigned, except Opt+Cmd+Z / Opt+Shift+Cmd+Z (undo / redo a layout change).
+
+## Choices
+
+- **Cmd+Space**: `run_onchange_after_macos-defaults.sh.tmpl` puts Spotlight on Opt+Space.
+- **CAC+8**: the same script turns off macOS "invert colors", which uses that key. CAC+comma, CAC+period, Hyper+comma and Hyper+period stay free because macOS uses them for contrast and diagnostics.
+- **Rex quick terminal**: Rex has its own, so OmniWM only runs `rex do client.quick_terminal.toggle`. No scratchpad slot or window rule to lose on restart. Needs Rex open with Remote Control on.
+- **Weather city** is personal: put `{ city = "…", units = "celsius" }` in `ai-os-private/omniwm/weather.luau`. Without it the widget stays hidden.
+- **IPC is on** so `omniwmctl` works. It is a local socket, not a network port.
+- **To replace OmniWM**: remove the cask and `omniwm/`. Nothing else in the repo depends on it.

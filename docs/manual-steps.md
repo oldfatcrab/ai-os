@@ -32,11 +32,13 @@ Every install or setting change on the Mac, newest last. "Manual" = a person has
 | 2026-12-19 | Small settings from the old dotfiles: `~/.local/bin` in PATH, no beep, number-aware file sorting, `GPG_TTY`; git whitespace rule and global ignore | `home/dot_zprofile.tmpl`, `home/dot_zshrc`, `home/private_dot_config/git/`, `chezmoi apply` | Same habits as before | no |
 | 2026-12-19 | macOS: Ctrl+Left/Right no longer switch Spaces; Dock and menu bar hide by themselves | `home/run_onchange_after_macos-defaults.sh.tmpl`, run by `chezmoi apply` | Ctrl+arrows move by word in the terminal; more screen space | no |
 | 2026-12-19 | Neovim uses Bicerin | `home/private_dot_config/nvim/lua/plugins/bicerin.lua.tmpl`, `chezmoi apply` | Same colors everywhere ([palette.md](palette.md)) | no |
+| 2026-12-20 | OmniWM 0.9.5 configured: Ctrl+Opt+Cmd shortcuts, Niri layout, Bicerin bar and border, clipboard history; Ghostty config for its built-in terminal | `home/private_dot_config/{omniwm,ghostty}/`, `chezmoi apply` | One app for tiling, bar, border and palette ([window-manager.md](window-manager.md)) | partly (see Still manual) |
+| 2026-12-20 | macOS: Spotlight on Opt+Space, "invert colors" shortcut off | `home/run_onchange_after_macos-defaults.sh.tmpl`, run by `chezmoi apply` | Frees Cmd+Space and Ctrl+Opt+Cmd+8 for OmniWM | no |
 
 ## Still manual
 
 - **Rex appearance**: Rex keeps font/theme/padding in its app settings. Turn on Rex Settings > General > Remote Control, then run `~/.config/rex/apply-settings.sh`. If the font step fails, macOS has not registered the font yet: check Font Book or log out and in, then run the script again.
-- **Quick terminal (planned, not done)**: the drop-down terminal on ctrl+` will be set up in OmniWM later, not in Rex.
+- **OmniWM**: open it, allow Accessibility and Input Monitoring in System Settings > Privacy & Security, then click **Start OmniWM** in its Welcome window. For the weather, add your city in `ai-os-private` ([window-manager.md](window-manager.md)).
 - **Tailscale**: `brew install --cask tailscale-app` asks for your Mac password. Then open Tailscale, allow the VPN configuration (and the system extension in System Settings > General > Login Items & Extensions if asked), and sign in.
 - **1Password**: sign in, then turn on Settings > Developer > "Use the SSH agent". The SSH keys live in 1Password, not in `~/.ssh`.
 - **Approve 1Password with Apple Watch** (SSH key prompts too) instead of typing the password. Wording may differ by version:

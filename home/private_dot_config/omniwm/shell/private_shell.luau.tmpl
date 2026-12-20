@@ -1,0 +1,21 @@
+{{- /* The city is personal, so it lives in ai-os-private: { city = "…", units = "celsius" } */ -}}
+{{- $weather := joinPath .chezmoi.homeDir "workspaces/ai-os-private/omniwm/weather.luau" -}}
+-- Managed by chezmoi. The bar: which widgets, how tall, which palette (themes/bicerin.luau).
+return {
+    profiles = {
+        default = {
+            theme = "bicerin",
+            leading = { "apple-menu", "app-menu", "workspaces", "scratchpads", "active-window" },
+            center = { "clock", "weather" },
+            trailing = { "media", "stats", "volume", "wifi", "bluetooth", "battery-details", "control-center", "omniwm" },
+            workspaceBar = {
+                height = 40,
+                barFill = "background",
+                barBorder = "border",
+            },
+        },
+    },
+{{- if stat $weather }}
+    weather = {{ include $weather | trim }},
+{{- end }}
+}

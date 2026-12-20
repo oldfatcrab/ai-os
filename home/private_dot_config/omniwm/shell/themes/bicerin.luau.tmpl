@@ -1,0 +1,34 @@
+{{- $c := index (include "../themes/bicerin.toml" | fromToml) "colors" -}}
+-- Bicerin for OmniWM's bar, palette and menus. Rendered from themes/bicerin.toml.
+local bicerin = {
+    background = "{{ $c.base }}",
+    surface = "{{ $c.surface0 }}",
+    elevatedSurface = "{{ $c.surface1 }}",
+    foreground = "{{ $c.text }}",
+    secondaryForeground = "{{ $c.subtext1 }}",
+    mutedForeground = "{{ $c.subtext0 }}",
+    border = "{{ $c.crust }}",
+    accent = "{{ $c.lavender }}",
+    accentForeground = "{{ $c.base }}",
+    success = "{{ $c.green }}",
+    warning = "{{ $c.yellow }}",
+    error = "{{ $c.red }}",
+    focus = "{{ $c.lavender }}",
+    shadow = "{{ $c.crust }}",
+    badge = "{{ $c.red }}",
+    red = "{{ $c.red }}",
+    orange = "{{ $c.peach }}",
+    yellow = "{{ $c.yellow }}",
+    green = "{{ $c.green }}",
+    mint = "{{ $c.teal }}",
+    teal = "{{ $c.teal }}",
+    cyan = "{{ $c.sky }}",
+    blue = "{{ $c.blue }}",
+    indigo = "{{ $c.lavender }}",
+    purple = "{{ $c.mauve }}",
+    pink = "{{ $c.pink }}",
+    brown = "{{ $c.flamingo }}",
+    gray = "{{ $c.overlay1 }}",
+}
+-- Dark only until a light Bicerin exists.
+return { light = bicerin, dark = bicerin }

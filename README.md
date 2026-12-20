@@ -37,6 +37,7 @@ Then do the manual steps in [docs/manual-steps.md](docs/manual-steps.md).
 
 - zsh with [zinit](https://github.com/zdharma-continuum/zinit), colorful replacements for everyday commands, and plain commands for agents: `home/dot_zshrc`, `home/private_dot_config/zsh` ([docs/shell.md](docs/shell.md))
 - Prompt: [starship](https://starship.rs) styled like my old powerlevel10k prompt, Bicerin colors: `home/.chezmoitemplates/starship.toml`, `home/private_dot_config/zsh` ([docs/starship.md](docs/starship.md))
+- Window manager: [OmniWM](https://omniwm.app) for tiling, bar, border, palette and clipboard history: `home/private_dot_config/omniwm` ([docs/window-manager.md](docs/window-manager.md))
 - Neovim with the stock [LazyVim starter](https://www.lazyvim.org/installation), no extras, Bicerin colors: `home/private_dot_config/nvim`
 - Rex terminal: key bindings, Bicerin theme, settings script: `home/private_dot_config/rex`
 - lazygit, gh, chezmoi, node

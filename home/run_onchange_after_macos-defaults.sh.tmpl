@@ -5,7 +5,10 @@ set -euo pipefail
 
 # Ctrl+Left/Right (hotkeys 79 and 81) jump a word in the terminal instead of switching Spaces.
 off='<dict><key>enabled</key><false/></dict>'
-defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add 79 "$off" 81 "$off"
+# OmniWM uses Cmd+Space for its palette, so Spotlight (64) goes to Option+Space,
+# and Ctrl+Opt+Cmd+8 for workspace 8, so "invert colors" (21) goes off.
+spotlight='<dict><key>enabled</key><true/><key>value</key><dict><key>type</key><string>standard</string><key>parameters</key><array><integer>32</integer><integer>49</integer><integer>524288</integer></array></dict></dict>'
+defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add 79 "$off" 81 "$off" 21 "$off" 64 "$spotlight"
 /System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u
 
 # Hide the Dock and the menu bar until the pointer reaches the edge.
