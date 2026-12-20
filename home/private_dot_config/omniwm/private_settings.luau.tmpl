@@ -25,11 +25,12 @@ local settings: OmniWMSettings = {
     },
     gaps = {
         size = 18,
-        outer = { top = 18, bottom = 18, left = 18, right = 18 },
+        outer = { top = 8, bottom = 18, left = 18, right = 18 }, -- top is below the 40-point bar
+        fullscreenUsesOuterGaps = true,
     },
     borders = {
         enabled = true,
-        width = 8,
+        width = 6,
         color = rgb("{{ index $colors (index $palette "terminal" "active_border") }}"),
     },
     clipboard = { historyEnabled = true },

@@ -12,7 +12,8 @@ local look = {
 }
 
 function look.appIcon(name: string, size: number, color: string)
-    return ui.text{ text = glyph(name), font = "sketchybar-app-font", size = size, color = color }
+    -- Each glyph has blank space on its right, a third of its size; half of that centers it.
+    return ui.text{ text = glyph(name), font = "sketchybar-app-font", size = size, color = color, dx = size / 6 }
 end
 
 -- OmniWM always adds its own icon after these two run, so that one is shrunk to nothing.
