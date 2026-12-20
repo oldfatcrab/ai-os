@@ -62,6 +62,8 @@ cask "1password-cli"
 cask "claude"
 # Terminal-based AI coding assistant
 cask "claude-code"
+# AI quota (Claude, Codex) in the menu bar
+cask "codexbar"
 # Meslo LG patched with Nerd Fonts developer icons
 cask "font-meslo-lg-nerd-font"
 # Web browser

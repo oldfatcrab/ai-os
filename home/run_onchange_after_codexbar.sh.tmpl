@@ -1,0 +1,13 @@
+{{ if eq .chezmoi.os "darwin" -}}
+#!/bin/bash
+# CodexBar preferences (its provider list is ~/.config/codexbar/config.json). Safe to repeat.
+# Reads quota through the claude and codex commands only: no Keychain, no browser cookies.
+set -euo pipefail
+d=com.steipete.codexbar
+defaults write $d launchAtLogin -bool true
+defaults write $d debugDisableKeychainAccess -bool true
+defaults write $d claudeOAuthKeychainPromptMode never
+defaults write $d openAIWebAccessEnabled -bool false
+defaults write $d agentSessionsEnabled -bool false
+defaults write $d menuBarShowsBrandIconWithPercent -bool true
+{{ end -}}
