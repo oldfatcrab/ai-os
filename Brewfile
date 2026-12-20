@@ -74,5 +74,7 @@ cask "google-chrome"
 cask "omniwm"
 # Terminal multiplexer with persistent sessions
 cask "rex-app"
+# Rime Chinese input method
+cask "squirrel-app"
 # Mesh VPN based on WireGuard
 cask "tailscale-app"
