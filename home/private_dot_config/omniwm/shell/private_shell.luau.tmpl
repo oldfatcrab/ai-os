@@ -10,6 +10,8 @@ return {
             trailing = { "media", "stats", "volume", "wifi", "bluetooth", "battery-details", "control-center", "omniwm" },
             workspaceBar = {
                 height = 40,
+                -- Below the macOS menu bar, so the menu bar covers this bar while it slides down.
+                windowLevel = "floating",
                 barFill = "background",
                 barBorder = "border",
             },

@@ -71,5 +71,18 @@ local settings: OmniWMSettings = {
         { id = "{{ $id }}", name = "{{ add $i 1 }}", layoutType = "niri", monitorAssignment = { type = "main" } },
 {{- end }}
     },
+    shellPermissions = {
+        programs = {
+            {
+                command = {
+                    "provider.py",
+                },
+                denied = false,
+                name = "ai-quota",
+                sha256 = "d3511f13b02c757c3c61510b7dab717b16c599e3a439acab27805849af69c10a",
+                source = "{{ .chezmoi.homeDir }}/.config/omniwm/shell/widgets/ai-quota",
+            },
+        },
+    },
 }
 return settings
