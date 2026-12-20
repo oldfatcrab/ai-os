@@ -24,14 +24,22 @@ brew "fzf"
 brew "gh"
 # Syntax-highlighting pager for git and diff output
 brew "git-delta"
+# Git extension for large files
+brew "git-lfs"
+# Terminal UI for Docker
+brew "lazydocker"
 # Simple terminal UI for git commands
 brew "lazygit"
+# Tool versions per project (node, python and so on)
+brew "mise"
 # Ambitious Vim-fork focused on extensibility and agility
 brew "neovim"
 # Open-source, cross-platform JavaScript runtime environment
 brew "node"
 # Modern replacement for ps written in Rust
 brew "procs"
+# Encrypted backups
+brew "restic"
 # Search tool like grep and The Silver Searcher
 brew "ripgrep"
 # Cross-shell prompt for astronauts
@@ -40,10 +48,16 @@ brew "starship"
 brew "tealdeer"
 # Parser generator tool
 brew "tree-sitter-cli"
+# Python packages and versions, very fast
+brew "uv"
 # Generator for LS_COLORS with support for multiple color themes
 brew "vivid"
 # Blazing fast terminal file manager written in Rust, based on async I/O
 brew "yazi"
+# jq for YAML, XML and TOML
+brew "yq"
+# Video and audio downloader
+brew "yt-dlp"
 # Flexible and fast Zsh plugin manager
 brew "zinit"
 # Shell extension to navigate your filesystem faster
@@ -54,6 +68,15 @@ brew "zsh-autosuggestions"
 brew "zsh-syntax-highlighting"
 # Better and friendly vi(vim) mode plugin for ZSH
 brew "zsh-vi-mode"
+# Infrastructure as code (HashiCorp's own tap; Homebrew dropped it)
+tap "hashicorp/tap"
+brew "hashicorp/tap/terraform", trusted: true
+# Local model server for Apple Silicon
+tap "jundot/omlx", "https://github.com/jundot/omlx"
+brew "jundot/omlx/omlx", trusted: true
+# Model gateway: picks the model each coding agent uses
+tap "yetone/magpie-releases", "https://github.com/yetone/magpie-releases"
+brew "yetone/magpie-releases/magpie", trusted: true
 # Password manager that keeps all passwords secure behind one password
 cask "1password"
 # Command-line interface for 1Password
@@ -64,14 +87,21 @@ cask "claude"
 cask "claude-code"
 # AI quota (Claude, Codex) in the menu bar
 cask "codexbar"
+# Docker Desktop (asks for your Mac password)
+cask "docker-desktop"
 # One-color app icons for the OmniWM bar
 cask "font-sketchybar-app-font"
 # Meslo LG patched with Nerd Fonts developer icons
 cask "font-meslo-lg-nerd-font"
 # Web browser
 cask "google-chrome"
+# Notes in plain Markdown files
+cask "obsidian"
 # Tiling window manager
 cask "omniwm"
+# Runs several coding agents side by side (stablyai's app, not Homebrew's own "orca")
+tap "stablyai/orca"
+cask "stablyai/orca/orca", trusted: true
 # Terminal multiplexer with persistent sessions
 cask "rex-app"
 # Rime Chinese input method

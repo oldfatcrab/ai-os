@@ -30,7 +30,7 @@ Then do the manual steps in [docs/manual-steps.md](docs/manual-steps.md).
 
 ## Day to day
 
-- Installed something with brew: `brew bundle dump --force --taps --brews --casks --file Brewfile`, commit. Leave `codex` and `chatgpt` out of it: they are installed only for now.
+- Installed something with brew: `add it to `Brewfile` by hand (personal apps: the one in `ai-os-private`), commit. Leave `codex` and `chatgpt` out of it: they are installed only for now.
 - Changed a dotfile: edit it under `home/`, run `chezmoi diff`, then `chezmoi apply`, commit.
 
 ## What's in it
@@ -41,6 +41,7 @@ Then do the manual steps in [docs/manual-steps.md](docs/manual-steps.md).
 - Chinese input: [Squirrel](https://rime.im) with rime-frost (白霜) full pinyin and the 万象 grammar model, Sogou-like keys, Bicerin colors: `home/private_Library/Rime` ([docs/input-method.md](docs/input-method.md))
 - Neovim with the stock [LazyVim starter](https://www.lazyvim.org/installation), no extras, Bicerin colors: `home/private_dot_config/nvim`
 - Rex terminal: key bindings, Bicerin theme, settings script: `home/private_dot_config/rex`
+- For agents, software only so far: Hindsight (memory), oMLX (local models), Magpie (model gateway) ([docs/agent-services.md](docs/agent-services.md))
 - lazygit, gh, chezmoi, node
 
 Private things live in the separate private repo `ai-os-private`, never here.

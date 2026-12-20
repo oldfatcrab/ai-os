@@ -36,6 +36,9 @@ Every install or setting change on the Mac, newest last. "Manual" = a person has
 | 2026-12-20 | macOS: Spotlight on Opt+Space, "invert colors" shortcut off | `home/run_onchange_after_macos-defaults.sh.tmpl`, run by `chezmoi apply` | Frees Cmd+Space and Ctrl+Opt+Cmd+8 for OmniWM | no |
 | 2026-12-20 | CodexBar 0.87.0: Claude and Codex quota, shown in the middle of the OmniWM bar; Keychain and browser cookies off | `brew install --cask codexbar`; `home/private_dot_config/codexbar/`, `home/run_onchange_after_codexbar.sh.tmpl` | See AI quota and reset times | **yes** (see Still manual) |
 | 2026-12-20 | Codex CLI and ChatGPT app, temporary, so deliberately not in the Brewfile | `brew install --cask codex chatgpt` | Use them until they are retired; then `brew uninstall --cask codex chatgpt` | no |
+| 2026-12-21 | uv, restic, yq, lazydocker, mise, git-lfs, yt-dlp, terraform; Obsidian, Orca, Docker Desktop | `brew bundle --file Brewfile` | Tools and apps from the old Mac | **yes** (Docker asks for your password) |
+| 2026-12-21 | Hindsight 1.3.3, oMLX 0.8.7, Magpie 0.1.6948: software only, nothing runs at login | Brewfile; `home/run_onchange_after_hindsight.sh.tmpl` | Parts of the agent setup ([agent-services.md](agent-services.md)) | no |
+| 2026-12-21 | GPU, display and VPN in the bar; AI quota survives a restart | `home/private_dot_config/omniwm/shell/widgets/`, `chezmoi apply` | As in my old SketchyBar ([window-manager.md](window-manager.md)) | **yes** (allow both `provider.py`) |
 
 ## Still manual
 
@@ -53,4 +56,5 @@ Every install or setting change on the Mac, newest last. "Manual" = a person has
 - **Terminal font**: set your terminal's font to "MesloLGS Nerd Font" so LazyVim icons show.
 - **Git name and email**: clone `ai-os-private` to `~/workspaces/ai-os-private`, and remove any `[user]` section from `~/.gitconfig`.
 - **tldr pages**: run `tldr --update` once after installing, and again when pages feel old.
-- **Not installed on this Mac yet**: Hindsight and oMLX. Neither was found in Homebrew.
+- **Docker Desktop**: `brew install --cask docker-desktop` asks for your Mac password. Open it once and accept its terms.
+- **oMLX on a new Mac**: its installer asks whether to go on without the custom kernels. From a script: `echo y | brew install jundot/omlx/omlx`.

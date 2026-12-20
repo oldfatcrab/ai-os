@@ -11,6 +11,11 @@
   pager = delta
 [interactive]
   diffFilter = delta --color-only
+[filter "lfs"]  # what `git lfs install` writes
+  clean = git-lfs clean -- %f
+  smudge = git-lfs smudge -- %f
+  process = git-lfs filter-process
+  required = true
 [merge]
   conflictstyle = diff3
 [diff]
