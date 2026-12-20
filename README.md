@@ -3,6 +3,8 @@
 My Mac setup as code, so a person or an agent can rebuild it from scratch.
 macOS only for now; Linux (VPS) gets its own branch in the templates later.
 
+**Start here** to continue the work: [HANDOFF.md](HANDOFF.md).
+
 ## Layout
 
 | Path | What |
