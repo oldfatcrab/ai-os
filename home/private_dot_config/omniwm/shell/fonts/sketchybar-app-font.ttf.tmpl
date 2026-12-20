@@ -1,0 +1,3 @@
+{{- /* OmniWM only reads fonts from this folder, so copy the one Homebrew installed. */ -}}
+{{- $font := joinPath .chezmoi.homeDir "Library/Fonts/sketchybar-app-font.ttf" -}}
+{{- if stat $font }}{{ include $font }}{{ end -}}

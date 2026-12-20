@@ -1,5 +1,5 @@
 -- My old SketchyBar look: one pill per tool, 5-hour row above 7-day row. Each row has a bar for what
--- is left, a tick for how much of the window has passed, then "69%, 3h 45min" until the reset.
+-- is left, a tick for how much time is left (it moves from right to left), then "69%, 3h 45min" until the reset.
 local look = require("../lib/look")
 
 local APPS = { Claude = "Claude", Codex = "ChatGPT" }
@@ -26,8 +26,11 @@ local function row(window, stale: boolean, now: number)
     local wait = if window.reset then window.reset - now else -1
     if wait >= 0 then
         text ..= ", " .. duration(wait)
-        local passed = math.clamp(1 - wait / window.length, 0, 1)
-        track[#track + 1] = ui.box{ w = 2, h = ROW, dx = (BAR - 2) * passed, fill = "purple", align = "leading" }
+        if not stale then
+            local timeLeft = math.clamp(wait / window.length, 0, 1)
+            track[#track + 1] = ui.box{ w = 2, h = ROW, dx = (BAR - 2) * timeLeft,
+                fill = if window.label == "5h" then "purple" else "teal", align = "leading" }
+        end
     end
     return ui.row{ h = 11, gap = 6,
         ui.stack(track),
