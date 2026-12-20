@@ -10,7 +10,7 @@ Full pinyin, set up to work like Sogou. macOS only.
 | `home/private_Library/Rime/squirrel.custom.yaml.tmpl` | Horizontal window in Bicerin colors |
 | `home/run_onchange_after_rime.sh.tmpl` | Tells Squirrel to rebuild after any of these change |
 
-- **Keys**: Shift switches Chinese and English (letters already typed go in as they are). `-` `=` and `,` `.` turn pages. `[` `]` pick the first or last character of a word. F4 opens the menu.
+- **Keys**: Shift switches Chinese and English (letters already typed go in as they are). `-` `=` and `,` `.` turn pages. `[` `]` pick the first or last character of a word. F4 opens the menu. `` ` `` types a plain backtick; after some pinyin it looks characters up by their parts, as in rime-ice.
 - **Update rime-ice**: put the new version and the checksum from its GitHub release in `.chezmoiexternal.toml`, then `chezmoi apply`.
 - **Another scheme**: change the download and `schema_list`.
 - **Personal data** (`*.userdb`, `sync/`, `build/`, `user.yaml`, `installation.yaml`) stays in `~/Library/Rime` and never goes in this repo. So do not add words to `custom_phrase.txt` there: it belongs to rime-ice.

@@ -10,3 +10,6 @@ patch:
   key_binder/bindings/+:
     - { when: paging, accept: comma, send: Page_Up }
     - { when: has_menu, accept: period, send: Page_Down }
+  # ` types ` instead of ·. Looking up characters by their parts (` after some pinyin) still works.
+  punctuator/half_shape/`: "`"
+  punctuator/full_shape/`: "`"
