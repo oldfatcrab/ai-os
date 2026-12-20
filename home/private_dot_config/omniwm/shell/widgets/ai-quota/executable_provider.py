@@ -6,10 +6,12 @@ print the same ["state", "quotas", [...]] line from another tool.
 """
 import json, select, subprocess, sys
 from datetime import datetime
+from pathlib import Path
 
 CODEXBAR = "/opt/homebrew/bin/codexbar"
 PROVIDERS = {"claude": "Claude", "codex": "Codex"}
 EVERY = 300
+CACHE = Path.home() / ".cache/ai-quota.json"  # last good numbers, so a restart does not hide them
 
 
 def window(label, minutes, w):
@@ -43,8 +45,21 @@ def fetch(provider):
         return ""
 
 
+def load():
+    try:
+        return {p: dict(q, stale=True) for p, q in json.loads(CACHE.read_text()).items() if p in PROVIDERS}
+    except (OSError, ValueError, AttributeError, TypeError):
+        return {}
+
+
+def show(last):
+    print(json.dumps(["state", "quotas", [last[p] for p in PROVIDERS if p in last]]), flush=True)
+
+
 def main():
-    last = {}
+    last = load()
+    if last:
+        show(last)
     while True:
         for provider, name in PROVIDERS.items():
             new = quota(name, fetch(provider))
@@ -52,7 +67,12 @@ def main():
                 last[provider] = new
             elif provider in last:
                 last[provider]["stale"] = True  # keep the old numbers, dimmed
-        print(json.dumps(["state", "quotas", [last[p] for p in PROVIDERS if p in last]]), flush=True)
+        show(last)
+        try:
+            CACHE.parent.mkdir(exist_ok=True)
+            CACHE.write_text(json.dumps(last))
+        except OSError:
+            pass
         # OmniWM closes stdin to stop this program.
         if select.select([sys.stdin], [], [], EVERY)[0] and not sys.stdin.readline():
             return

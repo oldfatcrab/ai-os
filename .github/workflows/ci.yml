@@ -15,3 +15,5 @@ jobs:
         run: zsh -f tests/aliases.zsh
       - name: AI quota widget parses codexbar output
         run: /usr/bin/python3 -I home/private_dot_config/omniwm/shell/widgets/ai-quota/executable_provider.py --check
+      - name: VPN widget parses scutil output
+        run: /usr/bin/python3 -I home/private_dot_config/omniwm/shell/widgets/vpn/executable_provider.py --check

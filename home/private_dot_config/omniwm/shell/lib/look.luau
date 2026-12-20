@@ -37,14 +37,18 @@ function look.activeWindowBar(ctx, m)
     return look.bar(ctx, props)
 end
 
--- Like my old SketchyBar item: a keyboard in a light box, then the input source's name.
-function look.inputSourceBar(_ctx, state)
+-- Like my old SketchyBar items: a symbol in a light box, then a text.
+function look.pill(symbol: string, text: string, textWidth: number?)
     return ui.row{ h = 26, gap = 4, radius = 7, fill = "surface", border = "elevatedSurface", borderWidth = 1,
         ui.stack{ w = 32, h = 24,
             ui.stack{ w = 26, h = 22, radius = 5, fill = "secondaryForeground",
-                ui.symbol{ name = "keyboard", size = 14, color = "surface" } } },
-        ui.text{ text = state.name, size = 15, weight = "semibold", color = "foreground", maxWidth = 180 },
+                ui.symbol{ name = symbol, size = 14, color = "surface" } } },
+        ui.text{ text = text, size = 15, weight = "semibold", color = "foreground", maxWidth = 180, w = textWidth },
         ui.box{ w = 2, h = 1 } }
+end
+
+function look.inputSourceBar(_ctx, state)
+    return look.pill("keyboard", state.name)
 end
 
 return require("../lib/skin")(look)
