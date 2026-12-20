@@ -5,10 +5,20 @@ Only percentages and reset times leave this script (no account email). To replac
 print the same ["state", "quotas", [...]] line from another tool.
 """
 import json, select, subprocess, sys
+from datetime import datetime
 
 CODEXBAR = "/opt/homebrew/bin/codexbar"
 PROVIDERS = {"claude": "Claude", "codex": "Codex"}
 EVERY = 300
+
+
+def window(label, minutes, w):
+    """Percent left, reset time (Unix seconds or None) and window length for one limit."""
+    reset = w.get("resetsAt")
+    if reset:
+        reset = int(datetime.fromisoformat(reset.replace("Z", "+00:00")).timestamp())
+    return {"label": label, "left": round(min(100, max(0, 100 - w["usedPercent"]))),
+            "reset": reset or None, "length": 60 * (w.get("windowMinutes") or minutes)}
 
 
 def quota(name, text):
@@ -16,8 +26,8 @@ def quota(name, text):
     try:
         usage = json.loads(text)[0]["usage"]
         windows = [
-            {"label": label, "left": round(max(0, 100 - w["usedPercent"])), "resets": w.get("resetDescription") or ""}
-            for label, w in (("5h", usage.get("primary")), ("week", usage.get("secondary")))
+            window(label, minutes, w)
+            for label, minutes, w in (("5h", 300, usage.get("primary")), ("7d", 10080, usage.get("secondary")))
             if w
         ]
     except (ValueError, LookupError, TypeError):
@@ -49,8 +59,9 @@ def main():
 
 
 def check():
-    ok = '[{"usage":{"primary":{"usedPercent":31,"resetDescription":"r"},"secondary":{"usedPercent":4}}}]'
-    assert [w["left"] for w in quota("C", ok)["windows"]] == [69, 96]
+    ok = '[{"usage":{"primary":{"usedPercent":31,"resetsAt":"1970-01-01T01:00:00Z"},"secondary":{"usedPercent":4}}}]'
+    assert [(w["left"], w["reset"], w["length"]) for w in quota("C", ok)["windows"]] == [
+        (69, 3600, 18000), (96, None, 604800)]
     for bad in ("", '[{"error":{}}]', '[{"usage":{"primary":null}}]'):
         assert quota("C", bad) is None
     print("ok")

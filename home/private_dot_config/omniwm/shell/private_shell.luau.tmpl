@@ -9,7 +9,8 @@ return {
             center = { "clock", "weather", "ai-quota" },
             trailing = { "media", "stats", "volume", "wifi", "bluetooth", "battery-details", "control-center", "omniwm" },
             workspaceBar = {
-                height = 40,
+                height = 30, -- same as the macOS menu bar, so it covers this bar completely
+                backgroundOpacity = 1,
                 -- Below the macOS menu bar, so the menu bar covers this bar while it slides down.
                 windowLevel = "floating",
                 barFill = "background",

@@ -14,5 +14,7 @@ defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add 79 "$off
 # Hide the Dock and the menu bar until the pointer reaches the edge.
 defaults write com.apple.dock autohide -bool true
 defaults write -g _HIHideMenuBar -bool true
+# Give the menu bar a background, so the OmniWM bar does not show through it.
+defaults write -g SLSMenuBarUseBlurredAppearance -bool true
 killall Dock
 {{ end -}}

@@ -17,6 +17,7 @@ local settings: OmniWMSettings = {
         hyperKeyModifiers = "Control+Option+Shift+Command",
         systemHyperTrigger = "None", -- the keyboard sends Ctrl+Opt+Cmd itself
         ipcEnabled = true, -- omniwmctl
+        preventSleepEnabled = false,
     },
     niri = {
         centerFocusedColumn = "onOverflow",
@@ -79,10 +80,13 @@ local settings: OmniWMSettings = {
                 },
                 denied = false,
                 name = "ai-quota",
-                sha256 = "d3511f13b02c757c3c61510b7dab717b16c599e3a439acab27805849af69c10a",
+                sha256 = "4faab6bf9030a7bca20a29bdfa2512f0d20f502ed364850b71d1de6501cdb984",
                 source = "{{ .chezmoi.homeDir }}/.config/omniwm/shell/widgets/ai-quota",
             },
         },
+    },
+    focus = {
+        followsMouse = false,
     },
 }
 return settings

@@ -1,40 +1,61 @@
-local look = require("../lib/look")
+-- My old SketchyBar look: one pill per tool, 5-hour row above 7-day row. Each row has a bar for what
+-- is left, a tick for how much of the window has passed, then "69%, 3h 45min" until the reset.
+local APPS = { Claude = "com.anthropic.claudefordesktop", Codex = "com.openai.codex" }
+local BAR, ROW, LABEL = 80, 6, 104
 
 local function color(left: number, stale: boolean): string
     if stale then return "mutedForeground" end
-    return if left <= 10 then "error" elseif left <= 25 then "warning" else "foreground"
+    return if left >= 40 then "green" elseif left >= 15 then "yellow" else "red"
 end
 
--- "Claude 69% · 96%": left of the 5-hour window, then of the week. A click opens CodexBar.
+local function duration(seconds: number): string
+    local minutes = math.floor(seconds / 60)
+    local days, hours = minutes // 1440, minutes % 1440 // 60
+    return (if days > 0 then days .. "d " else "") .. (if hours > 0 then hours .. "h " else "") .. minutes % 60 .. "min"
+end
+
+local function row(window, stale: boolean, now: number)
+    local text = window.left .. "%"
+    local track = { w = BAR, h = ROW, align = "leading",
+        ui.box{ w = BAR, h = ROW, radius = ROW / 2, fill = "elevatedSurface", align = "leading" },
+        ui.box{ w = math.max(1, BAR * window.left / 100), h = ROW, radius = ROW / 2,
+            fill = color(window.left, stale), align = "leading" },
+    }
+    local wait = if window.reset then window.reset - now else -1
+    if wait >= 0 then
+        text ..= ", " .. duration(wait)
+        local passed = math.clamp(1 - wait / window.length, 0, 1)
+        track[#track + 1] = ui.box{ w = 2, h = ROW, dx = (BAR - 2) * passed, fill = "purple", align = "leading" }
+    end
+    return ui.row{ h = 11, gap = 6,
+        ui.stack(track),
+        ui.stack{ w = LABEL, h = 11, align = "leading",
+            ui.text{ text = text, size = 10, color = if stale then "mutedForeground" else "foreground", align = "leading" } },
+    }, window.label .. ": " .. text .. " to reset"
+end
+
 local function bar(ctx: Context)
     local provider = ctx.instance.provider
     local quotas = provider.state.quotas
-    local scale = look.scale(ctx)
-    local props: { [any]: any } = {
-        onClick = "status-item activate com.steipete.codexbar#0 native 1",
-        help = "AI quota: " .. provider.status,
-        gap = 5 * scale,
-    }
     if not quotas or #quotas == 0 then
-        props[1] = look.text{ text = "AI —", size = 13 * scale, color = "mutedForeground" }
-        return look.bar(ctx, props)
+        return ui.text{ text = "AI —", size = 12, color = "mutedForeground", help = "AI quota: " .. provider.status }
     end
-    local help = {}
+    local pills: { [any]: any } = { gap = 8 }
     for _, quota in ipairs(quotas) do
-        props[#props + 1] = look.text{ text = quota.name, size = 13 * scale, color = "accent" }
-        for index, window in ipairs(quota.windows) do
-            if index > 1 then
-                props[#props + 1] = look.text{ text = "·", size = 13 * scale, color = "mutedForeground" }
-            end
-            props[#props + 1] = look.text{
-                text = window.left .. "%", size = 13 * scale, weight = "medium",
-                color = color(window.left, quota.stale),
-            }
-            help[#help + 1] = string.format("%s %s: %d%% left. %s", quota.name, window.label, window.left, window.resets)
+        local rows: { [any]: any } = { gap = 0 }
+        local help = { quota.name }
+        for _, window in ipairs(quota.windows) do
+            rows[#rows + 1], help[#help + 1] = row(window, quota.stale, ctx.data.seconds)
         end
+        pills[#pills + 1] = ui.row{
+            h = 26, pad = 4, gap = 6, radius = 7, fill = "surface", border = "elevatedSurface", borderWidth = 1,
+            help = table.concat(help, "\n"),
+            onClick = "status-item activate com.steipete.codexbar#0 native 1",
+            ui.icon{ app = APPS[quota.name], w = 20, h = 20, placeholder = "gauge.with.needle" },
+            ui.column(rows),
+        }
     end
-    props.help = table.concat(help, "\n")
-    return look.bar(ctx, props)
+    return ui.row(pills)
 end
 
 return { views = { bar = bar } }
