@@ -39,6 +39,7 @@ Every install or setting change on the Mac, newest last. "Manual" = a person has
 | 2026-12-21 | uv, restic, yq, lazydocker, mise, git-lfs, yt-dlp, terraform; Obsidian, Orca, Docker Desktop | `brew bundle --file Brewfile` | Tools and apps from the old Mac | **yes** (Docker asks for your password) |
 | 2026-12-21 | Hindsight 1.3.3, oMLX 0.8.7, Magpie 0.1.6948: software only, nothing runs at login | Brewfile; `home/run_onchange_after_hindsight.sh.tmpl` | Parts of the agent setup ([agent-services.md](agent-services.md)) | no |
 | 2026-12-21 | GPU, display and VPN in the bar; AI quota survives a restart | `home/private_dot_config/omniwm/shell/widgets/`, `chezmoi apply` | As in my old SketchyBar ([window-manager.md](window-manager.md)) | **yes** (allow both `provider.py`) |
+| 2026-12-21 | gitleaks 8.30.1 | `brew install gitleaks` | Stops commits with secrets in `ai-os-private` | no (Brewfile) |
 
 ## Still manual
 

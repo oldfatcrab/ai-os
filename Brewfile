@@ -26,6 +26,8 @@ brew "gh"
 brew "git-delta"
 # Git extension for large files
 brew "git-lfs"
+# Stops commits that contain secrets
+brew "gitleaks"
 # Terminal UI for Docker
 brew "lazydocker"
 # Simple terminal UI for git commands

@@ -9,8 +9,8 @@ The Mac itself: shell, prompt, window manager and bar, Chinese input, Neovim, Re
 
 ## Next
 
-1. **AI part.** Nothing is wired up yet.
-   - Shared instructions (`AGENTS.md`) and skills for all agents.
+1. **AI part.**
+   - Done: shared `AGENTS.md` and skills for all agents, in `ai-os-private/agents`.
    - Hindsight (memory), oMLX (local models) and Magpie (model gateway) are installed as software only: no data, no keys, no autostart ([docs/agent-services.md](docs/agent-services.md)).
    - Memory is not designed yet.
    - Main rule: every part (model, agent, memory, skills, knowledge) can be swapped by changing one adapter or one line of config, with no feature that only one vendor has. Keep it simple.
