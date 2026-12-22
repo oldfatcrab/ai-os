@@ -12,7 +12,7 @@ Installed 2026-12-21, no data from the old Mac, no agent uses them yet. oMLX (tw
   - Embeddings come from bge-m3 in oMLX, so oMLX has to run. Changing that model means rebuilding the index. About 530 MB of memory with its own PostgreSQL.
   - No LLM yet: text is stored as it is. To add one, set `HINDSIGHT_API_LLM_PROVIDER`, `_MODEL` and `_API_KEY`.
   - `NO_PROXY` is needed: without it, calls to oMLX went through the macOS system proxy and failed with 502.
-  - Search always returns something, also for an unrelated question. Pass `min_scores` (`{"semantic": 0.55}` separated four made-up facts correctly; too small a test to be final).
+  - Search always returns something, also for an unrelated question. Pass `min_scores` (`{"semantic": 0.55}` found all 18 of 18 in a test with 50 made-up memories). The graph and time searches ignore this limit, so both are off in `server.env`. Test again once there are many real memories: is anything missed without them?
   - Python is pinned to 3.13 because onnxruntime has no 3.15 build yet.
 - **oMLX** is the app, not the Homebrew build: only the app has the native kernels, which read a prompt about twice as fast. It brings the `omlx` command too (`~/.omlx/bin`). Models and settings are in `~/.omlx`; requests need the API key from its settings.
 - **Magpie** here is the command-line version, as on the old Mac. Run only one gateway: do not also start its desktop app.
