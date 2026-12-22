@@ -47,6 +47,7 @@ No app-launch shortcuts. Every other OmniWM default is unassigned, except Opt+Cm
 - **Window border** copies my JankyBorders setup: rounded, behind the window, Lavender. `width = 6` is what its 12 showed, since half of it was hidden by the window. OmniWM only draws a border on the focused window, so the old Surface1 border on the others is gone. I chose that over running JankyBorders as well (2026-12-20).
 - **Colors** all come from `themes/bicerin.toml`; no hex values in the OmniWM files.
 - **Input source** in the middle of the bar is OmniWM's own widget with my old look (`look.inputSourceBar` in `shell/lib/look.luau`). Click it to switch. It cannot show whether Squirrel is in Chinese or English mode: Squirrel 1.1.2 does not tell other apps.
+- **Trackpad**: `gestures.scrollEnabled = false`, because three fingers are macOS three-finger drag and OmniWM scrolled its columns at the same time. This also turns off its modifier + mouse wheel scrolling. Its other gestures are off by default.
 - **GPU** sits between CPU and memory in OmniWM's own stats widget, which only shows those two by itself (`look.statsBar` in `shell/lib/look.luau`).
 - **Icon color**: every icon in the bar has the app icons' color, `secondaryForeground` (`barSymbolProps`, `wifiBar` and `bluetoothBar` in `shell/lib/look.luau`, and `shell/widgets/apple-menu`). Only OmniWM's own logo keeps its orange.
 - **Wi-Fi name** shows only after I allow OmniWM in System Settings > Privacy & Security > Location Services. macOS hides it otherwise.

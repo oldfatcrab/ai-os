@@ -33,6 +33,7 @@ local settings: OmniWMSettings = {
         width = 6,
         color = rgb("{{ index $colors (index $palette "terminal" "active_border") }}"),
     },
+    gestures = { scrollEnabled = false }, -- three fingers belong to macOS three-finger drag
     clipboard = { historyEnabled = true },
     scratchpads = { labels = { ["1"] = "S" } },
     workspaceBar = { enabled = true },
