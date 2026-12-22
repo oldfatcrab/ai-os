@@ -2,13 +2,18 @@
 #!/bin/bash
 # oMLX menu bar app. No Homebrew cask exists, so: the signed dmg from the GitHub release, checked against its sha256.
 # Unlike the Homebrew build it has the native kernels. Only installs when missing: after that the app updates itself.
+# The app has no "open at login" setting, so this adds the login item too.
 set -euo pipefail
-[ -d /Applications/oMLX.app ] && exit 0
+login_item() {
+  osascript -e 'tell application "System Events" to if not (exists login item "oMLX") then make login item at end with properties {name:"oMLX", path:"/Applications/oMLX.app"}' >/dev/null ||
+    echo "Add oMLX by hand: System Settings > General > Login Items" >&2
+}
+if [ -d /Applications/oMLX.app ]; then login_item; exit 0; fi
 v=0.8.8 sum=cfe85a3fd7f022ed467a80c406fa28447befdd90d72889a1d761f0ef5e4614de # the macos26-27 dmg
 t=$(mktemp -d); trap 'hdiutil detach -quiet "$t/m" 2>/dev/null || true; rm -rf "$t"' EXIT
 if curl -fsSL -o "$t/omlx.dmg" "https://github.com/jundot/omlx/releases/download/v$v/oMLX-$v-macos26-27.dmg" &&
    echo "$sum  $t/omlx.dmg" | shasum -a 256 -c --quiet &&
    hdiutil attach -quiet -nobrowse -readonly -mountpoint "$t/m" "$t/omlx.dmg" &&
-   ditto "$t/m/oMLX.app" /Applications/oMLX.app; then echo "oMLX.app $v installed"
+   ditto "$t/m/oMLX.app" /Applications/oMLX.app; then echo "oMLX.app $v installed"; login_item
 else echo "oMLX.app not installed; the rest of the setup goes on" >&2; fi
 {{ end -}}

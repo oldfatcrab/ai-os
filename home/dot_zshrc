@@ -52,3 +52,9 @@ source "$ZCONF/aliases.zsh"
 source "$ZCONF/syntax-highlighting.zsh"
 source "$ZCONF/vi-mode.zsh"
 source "$HOMEBREW_PREFIX/opt/zsh-vi-mode/share/zsh-vi-mode/zsh-vi-mode.plugin.zsh"
+# oMLX: CLI shim path begin
+case ":$PATH:" in
+  *":$HOME/.omlx/bin:"*) ;;
+  *) export PATH="$HOME/.omlx/bin:$PATH" ;;
+esac
+# oMLX: CLI shim path end

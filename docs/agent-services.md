@@ -1,11 +1,11 @@
 # Agent services
 
-Installed 2026-12-21, software only: no keys, no models, no data from the old Mac, nothing starts at login, no agent uses them yet. Each one speaks a standard HTTP API, so it can be swapped without touching the others.
+Installed 2026-12-21, no data from the old Mac, no agent uses them yet. oMLX starts at login with two models loaded; Hindsight and Magpie are software only, with no keys and no autostart. Each one speaks a standard HTTP API, so it can be swapped without touching the others.
 
 | Service | What | Installed by | Start it | Address |
 | --- | --- | --- | --- | --- |
 | [Hindsight](https://github.com/hindsightai/hindsight) | Agent memory | `home/run_onchange_after_hindsight.sh.tmpl` (uv, Python 3.13) | below | `127.0.0.1:8888` |
-| [oMLX](https://github.com/jundot/omlx) | Runs models on this Mac, OpenAI-style API | app: `home/run_onchange_after_omlx-app.sh.tmpl`; command line: Brewfile | open `oMLX.app` | `127.0.0.1:8000` |
+| [oMLX](https://github.com/jundot/omlx) | Runs models on this Mac, OpenAI-style API | `home/run_onchange_after_omlx-app.sh.tmpl` | at login (`oMLX.app`) | `127.0.0.1:8000` |
 | [Magpie](https://usemagpie.ai) | Gateway that picks a model for each agent | Brewfile | `magpie daemon install` | `127.0.0.1:3425` |
 
 - **Hindsight** listens on every network interface unless told otherwise, so always pass `--host 127.0.0.1`. This starts it with local search models (about 800 MB, downloaded on first start) and no LLM:
@@ -15,16 +15,18 @@ Installed 2026-12-21, software only: no keys, no models, no data from the old Ma
   ```
 
   Saving memories properly needs an LLM: set `HINDSIGHT_API_LLM_PROVIDER`, `_BASE_URL`, `_MODEL` and `_API_KEY`. Python is pinned to 3.13 because onnxruntime has no 3.15 build yet.
-- **oMLX** is installed twice, on purpose. `/Applications/oMLX.app` is the one to run: it has a menu bar icon and the native kernels, which read a prompt about twice as fast. The Homebrew command is for scripts; building its kernels needs full Xcode. Both use `~/.omlx` (models, settings) and port 8000, so run only one at a time: do not also start the `brew services` one.
+- **oMLX** is the app, not the Homebrew build: only the app has the native kernels, which read a prompt about twice as fast. It brings the `omlx` command too (`~/.omlx/bin`). Models and settings are in `~/.omlx`; requests need the API key from its settings.
 - **Magpie** here is the command-line version, as on the old Mac. Run only one gateway: do not also start its desktop app.
 
-## Local model (tested 2026-12-22, Mac mini M4, 32 GB)
+## Local models (tested 2026-12-22, Mac mini M4, 32 GB)
 
-Model: `mlx-community/Swift-Qwen4-35B-A3B-oQ4e-mtp`, UkisAI's fine-tune of Qwen4-35B-A3B, 35 GB on disk. On a new Mac:
+Text model: `mlx-community/Swift-Qwen4-35B-A3B-oQ4e-mtp`, UkisAI's fine-tune of Qwen4-35B-A3B, 35 GB on disk. On a new Mac:
 
 1. Download it into `~/.omlx/models` (the app can do it, or `uvx --from huggingface_hub hf download <model> --local-dir ~/.omlx/models/<model>`), and `mlx-community/bge-m3-mlx-fp16` for embeddings.
-2. In the model's settings turn on: trust remote code, Qwen4 PLE SSD offload, MoE expert offload with **12.5%** resident, thinking.
-3. In the memory settings: custom ceiling, **12 GB**, for everything the server has loaded. oMLX then reads long prompts in smaller pieces.
+2. In the model's settings turn on: trust remote code, Qwen4 PLE SSD offload, MoE expert offload with **12.5%** resident, thinking, MTP. Context 65536, default model.
+   For bge-m3: type embedding, context 8192 (its real limit). Its old settings were chat options that an embedding model ignores.
+   **Pin both**: pinned models load when oMLX starts and are never unloaded.
+3. In the memory settings: custom ceiling, **16 GB**, for everything the server has loaded. oMLX then reads long prompts in smaller pieces. Scheduler: 2 requests at once, 16 texts per embedding batch. SSD cache: 20 GB, because "auto" may take half of the free disk.
 
 Experts that are not in memory are read from SSD when needed, so the share kept in memory changes speed, not accuracy. oMLX.app 0.8.8, 6,200-token prompt, one run each, no swap in any of them:
 
@@ -37,7 +39,16 @@ Experts that are not in memory are read from SSD when needed, so the share kept 
 | 12.5%, 12 GB ceiling, with bge-m3 | 7.1 GB | 11 GB | 343 tok/s | 8 tok/s |
 | the same, 25,300-token prompt | 7.7 GB | 11 GB | 335 tok/s | 9 tok/s |
 
+- Both models pinned, 12.5%, one run each, no swap:
+
+  | Setup, 16 GB ceiling | Idle | Peak, 53,000 tokens | Reads 6,200 / 53,000 tokens | Writes |
+  | --- | --- | --- | --- | --- |
+  | plain | 7.6 GB | 13 GB | 333 / 350 tok/s | 8.8 tok/s |
+  | **MTP (used)** | 8.1 GB | 13 GB | 327 / 318 tok/s | 13.5 tok/s |
+  | MTP + Neural Engine prefill | 8.8 GB | 16 GB | 330 / 272 tok/s | 14.4 tok/s |
+
+  MTP gave exactly the same text as plain. Neural Engine prefill is off: it was no faster on 6,200 tokens, slower on 53,000, reached the ceiling, and computes part of the prompt in INT8, which changed the text.
+- 12 GB is enough for both without MTP: embedding calls during a 53,000-token prompt were all answered within a second.
 - A 10 GB ceiling is too low with bge-m3 loaded: the request was aborted. Without bge-m3 even 9 GB works.
-- Not worth it here: MTP (1 GB more, about 8% faster writing) and Neural Engine prefill (4 GB more at the peak, 5% faster reading).
 - With thinking on, allow at least 20,000 output tokens: an article audit needed 13,200 and was cut off at 12,000.
 - The context setting only rejects prompts that are longer; 32K, 64K and 128K gave the same text for the same prompt. Give the model one chapter, not the book: notes on chapter 1 got slightly worse with 53,000 or 111,000 tokens of the book in front of it. Memory held (peak 10 GB, no swap), reading took 3 and 6.6 minutes.

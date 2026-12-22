@@ -73,9 +73,6 @@ brew "zsh-vi-mode"
 # Infrastructure as code (HashiCorp's own tap; Homebrew dropped it)
 tap "hashicorp/tap"
 brew "hashicorp/tap/terraform", trusted: true
-# Local model server for Apple Silicon
-tap "jundot/omlx", "https://github.com/jundot/omlx"
-brew "jundot/omlx/omlx", trusted: true
 # Model gateway: picks the model each coding agent uses
 tap "yetone/magpie-releases", "https://github.com/yetone/magpie-releases"
 brew "yetone/magpie-releases/magpie", trusted: true
