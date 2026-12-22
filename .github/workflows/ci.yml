@@ -17,3 +17,8 @@ jobs:
         run: /usr/bin/python3 -I home/private_dot_config/omniwm/shell/widgets/ai-quota/executable_provider.py --check
       - name: VPN widget parses scutil output
         run: /usr/bin/python3 -I home/private_dot_config/omniwm/shell/widgets/vpn/executable_provider.py --check
+      - name: Saved OmniWM approvals match the widget scripts
+        run: |
+          for f in home/private_dot_config/omniwm/shell/widgets/*/executable_provider.py; do
+            grep -q "$(shasum -a 256 "$f" | cut -c1-64)" home/private_dot_config/omniwm/private_settings.luau.tmpl || { echo "approve $f in OmniWM, then copy its hash into private_settings.luau.tmpl"; exit 1; }
+          done
