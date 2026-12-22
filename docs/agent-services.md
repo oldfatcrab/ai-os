@@ -5,7 +5,7 @@ Installed 2026-12-21, software only: no keys, no models, no data from the old Ma
 | Service | What | Installed by | Start it | Address |
 | --- | --- | --- | --- | --- |
 | [Hindsight](https://github.com/hindsightai/hindsight) | Agent memory | `home/run_onchange_after_hindsight.sh.tmpl` (uv, Python 3.13) | below | `127.0.0.1:8888` |
-| [oMLX](https://github.com/jundot/omlx) | Runs models on this Mac, OpenAI-style API | Brewfile | `brew services start jundot/omlx/omlx` | `127.0.0.1:8000` |
+| [oMLX](https://github.com/jundot/omlx) | Runs models on this Mac, OpenAI-style API | app: `home/run_onchange_after_omlx-app.sh.tmpl`; command line: Brewfile | open `oMLX.app` | `127.0.0.1:8000` |
 | [Magpie](https://usemagpie.ai) | Gateway that picks a model for each agent | Brewfile | `magpie daemon install` | `127.0.0.1:3425` |
 
 - **Hindsight** listens on every network interface unless told otherwise, so always pass `--host 127.0.0.1`. This starts it with local search models (about 800 MB, downloaded on first start) and no LLM:
@@ -15,20 +15,28 @@ Installed 2026-12-21, software only: no keys, no models, no data from the old Ma
   ```
 
   Saving memories properly needs an LLM: set `HINDSIGHT_API_LLM_PROVIDER`, `_BASE_URL`, `_MODEL` and `_API_KEY`. Python is pinned to 3.13 because onnxruntime has no 3.15 build yet.
-- **oMLX** is the Homebrew build, without the optional custom kernels: those need full Xcode, and some large models (Qwen3.5 and later, GLM-5.2) are much slower without them.
+- **oMLX** is installed twice, on purpose. `/Applications/oMLX.app` is the one to run: it has a menu bar icon and the native kernels, which read a prompt about twice as fast. The Homebrew command is for scripts; building its kernels needs full Xcode. Both use `~/.omlx` (models, settings) and port 8000, so run only one at a time: do not also start the `brew services` one.
 - **Magpie** here is the command-line version, as on the old Mac. Run only one gateway: do not also start its desktop app.
 
-## Local model test (2026-12-22, Mac mini M4, 32 GB)
+## Local model (tested 2026-12-22, Mac mini M4, 32 GB)
 
-Model `mlx-community/Swift-Qwen4-35B-A3B-oQ4e-mtp` (UkisAI's fine-tune of Qwen4-35B-A3B, 35 GB on disk), in oMLX with
-`trust_remote_code`, `qwen4_ple_ssd_offload` (n-gram table on SSD) and `moe_expert_offload_enabled`. The rest of each
-layer's experts are read from SSD when needed. One run each, temperature 0:
+Model: `mlx-community/Swift-Qwen4-35B-A3B-oQ4e-mtp`, UkisAI's fine-tune of Qwen4-35B-A3B, 35 GB on disk. On a new Mac:
 
-| Experts kept in memory | Model weights (oMLX) | Process, idle | Peak, 4k-token prompt | Speed | First token, 4k prompt |
-| --- | --- | --- | --- | --- | --- |
-| 12.5% | 5.6 GB | 6.8 GB | 11 GB | 8 to 10 tok/s | 21 s |
-| 25% (default) | 7.8 GB | 9.0 GB | 13 GB | 10 to 12 tok/s | 23 s |
-| 40% | 10.3 GB | 11 GB | 16 GB | 11 to 14 tok/s | 21 s |
+1. Download it into `~/.omlx/models` (the app can do it, or `uvx --from huggingface_hub hf download <model> --local-dir ~/.omlx/models/<model>`), and `mlx-community/bge-m3-mlx-fp16` for embeddings.
+2. In the model's settings turn on: trust remote code, Qwen4 PLE SSD offload, MoE expert offload with **12.5%** resident, thinking.
+3. In the memory settings: custom ceiling, **12 GB**, for everything the server has loaded. oMLX then reads long prompts in smaller pieces.
 
-- bge-m3 (`bge-m3-mlx-fp16`) in the same server adds about 1.1 GB; 10 embeddings took 2.3 s. No swap in any run.
-- The peak is the prompt being processed; it drops back afterwards. Longer prompts need more.
+Experts that are not in memory are read from SSD when needed, so the share kept in memory changes speed, not accuracy. oMLX.app 0.8.8, 6,200-token prompt, one run each, no swap in any of them:
+
+| Setup | Memory, idle | Peak | Reads prompt | Writes |
+| --- | --- | --- | --- | --- |
+| Homebrew 0.8.7 (no native kernels), 25% | 9.4 GB | 14 GB (8,400 tokens) | 156 tok/s | 9 tok/s |
+| 40% | 11 GB | 15 GB | 339 tok/s | 13 tok/s |
+| 25% | 9.1 GB | 12 GB | 328 tok/s | 9 tok/s |
+| 12.5% | 6.8 GB | 10 GB | 346 tok/s | 8 tok/s |
+| 12.5%, 12 GB ceiling, with bge-m3 | 7.1 GB | 11 GB | 343 tok/s | 8 tok/s |
+| the same, 25,300-token prompt | 7.7 GB | 11 GB | 335 tok/s | 9 tok/s |
+
+- A 10 GB ceiling is too low with bge-m3 loaded: the request was aborted. Without bge-m3 even 9 GB works.
+- Not worth it here: MTP (1 GB more, about 8% faster writing) and Neural Engine prefill (4 GB more at the peak, 5% faster reading).
+- With thinking on, allow at least 20,000 output tokens: an article audit used 12,000 and was cut off.

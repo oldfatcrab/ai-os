@@ -1,0 +1,14 @@
+{{ if eq .chezmoi.os "darwin" -}}
+#!/bin/bash
+# oMLX menu bar app. No Homebrew cask exists, so: the signed dmg from the GitHub release, checked against its sha256.
+# Unlike the Homebrew build it has the native kernels. Only installs when missing: after that the app updates itself.
+set -euo pipefail
+[ -d /Applications/oMLX.app ] && exit 0
+v=0.8.8 sum=cfe85a3fd7f022ed467a80c406fa28447befdd90d72889a1d761f0ef5e4614de # the macos26-27 dmg
+t=$(mktemp -d); trap 'hdiutil detach -quiet "$t/m" 2>/dev/null || true; rm -rf "$t"' EXIT
+if curl -fsSL -o "$t/omlx.dmg" "https://github.com/jundot/omlx/releases/download/v$v/oMLX-$v-macos26-27.dmg" &&
+   echo "$sum  $t/omlx.dmg" | shasum -a 256 -c --quiet &&
+   hdiutil attach -quiet -nobrowse -readonly -mountpoint "$t/m" "$t/omlx.dmg" &&
+   ditto "$t/m/oMLX.app" /Applications/oMLX.app; then echo "oMLX.app $v installed"
+else echo "oMLX.app not installed; the rest of the setup goes on" >&2; fi
+{{ end -}}
