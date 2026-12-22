@@ -1,6 +1,7 @@
 {{- $c := index (include "../themes/bicerin.toml" | fromToml) "colors" -}}
 -- My old SketchyBar look: one pill per tool, 5-hour row above 7-day row. Each row has a bar for what
 -- is left, a tick for how much time is left (it moves from right to left), then "69%, 3h 45min" until the reset.
+-- "not started": the 5-hour window begins with the first message, so there is no reset time before that.
 local look = require("../lib/look")
 
 local APPS = { Claude = "Claude", Codex = "ChatGPT" }
@@ -43,12 +44,14 @@ local function row(window, stale: boolean, now: number)
             local timeLeft = math.clamp(wait / window.length, 0, 1)
             track[#track + 1] = ui.box{ w = 1, h = ROW, dx = (BAR - 1) * timeLeft, fill = "purple", align = "leading" }
         end
+    else
+        text ..= if window.reset then ", updating" else ", not started"
     end
     return ui.row{ h = 11, gap = 6,
         ui.stack(track),
         ui.stack{ w = LABEL, h = 11, align = "leading",
             ui.text{ text = text, size = 10, color = if not short then "foreground" elseif stale then STALE else "mutedForeground", align = "leading" } },
-    }, window.label .. ": " .. text .. " to reset"
+    }, window.label .. ": " .. text .. (if wait >= 0 then " to reset" else "")
 end
 
 local function bar(ctx: Context)

@@ -1,5 +1,5 @@
 #!/usr/bin/python3 -I
-"""Quota source for the bar: asks `codexbar` every 5 minutes, prints OmniWM provider lines.
+"""Quota source for the bar: asks `codexbar` every 5 minutes (sooner after a failure), prints OmniWM provider lines.
 
 Only percentages and reset times leave this script (no account email). To replace CodexBar,
 print the same ["state", "quotas", [...]] line from another tool.
@@ -11,6 +11,7 @@ from pathlib import Path
 CODEXBAR = "/opt/homebrew/bin/codexbar"
 PROVIDERS = {"claude": "Claude", "codex": "Codex"}
 EVERY = 300
+RETRY = 30  # first retry after a failure (right after login the VPN is not up yet); doubles up to EVERY
 CACHE = Path.home() / ".cache/ai-quota.json"  # last good numbers, so a restart does not hide them
 
 
@@ -56,17 +57,26 @@ def show(last):
     print(json.dumps(["state", "quotas", [last[p] for p in PROVIDERS if p in last]]), flush=True)
 
 
+def next_wait(failures):
+    """Seconds until the next reading, after this many failed readings in a row."""
+    return min(EVERY, RETRY * 2 ** min(failures - 1, 9)) if failures else EVERY
+
+
 def main():
     last = load()
+    failures = 0
     if last:
         show(last)
     while True:
+        failed = False
         for provider, name in PROVIDERS.items():
             new = quota(name, fetch(provider))
             if new:
                 last[provider] = new
-            elif provider in last:
-                last[provider]["stale"] = True  # keep the old numbers, dimmed
+            else:
+                failed = True
+                if provider in last:
+                    last[provider]["stale"] = True  # keep the old numbers, dimmed
         show(last)
         try:
             CACHE.parent.mkdir(exist_ok=True)
@@ -74,7 +84,8 @@ def main():
         except OSError:
             pass
         # OmniWM closes stdin to stop this program.
-        if select.select([sys.stdin], [], [], EVERY)[0] and not sys.stdin.readline():
+        failures = failures + 1 if failed else 0
+        if select.select([sys.stdin], [], [], next_wait(failures))[0] and not sys.stdin.readline():
             return
 
 
@@ -84,6 +95,7 @@ def check():
         (69, 3600, 18000), (96, None, 604800)]
     for bad in ("", '[{"error":{}}]', '[{"usage":{"primary":null}}]', '[{"usage":null}]'):
         assert quota("C", bad) is None
+    assert [next_wait(n) for n in (0, 1, 2, 3, 4, 5, 5000)] == [300, 30, 60, 120, 240, 300, 300]
     print("ok")
 
 
