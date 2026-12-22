@@ -48,6 +48,7 @@ Experts that are not in memory are read from SSD when needed, so the share kept 
   | MTP + Neural Engine prefill | 8.8 GB | 16 GB | 330 / 272 tok/s | 14.4 tok/s |
 
   MTP gave exactly the same text as plain. Neural Engine prefill is off: it was no faster on 6,200 tokens, slower on 53,000, reached the ceiling, and computes part of the prompt in INT8, which changed the text.
+- Stress test with these settings, 18 minutes, embedding calls all the time: a 62,000-token prompt (240 s; 18 s when sent again, from the cache), two of 32,000 at once, six chapters at once, five short ones. Nothing failed except the prompt over 64K, which was refused as it should be. Peak 15 GB, no swap, both models stayed loaded, 8.8 GB afterwards.
 - 12 GB is enough for both without MTP: embedding calls during a 53,000-token prompt were all answered within a second.
 - A 10 GB ceiling is too low with bge-m3 loaded: the request was aborted. Without bge-m3 even 9 GB works.
 - With thinking on, allow at least 20,000 output tokens: an article audit needed 13,200 and was cut off at 12,000.
