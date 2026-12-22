@@ -32,7 +32,7 @@ OmniWM reloads these on save. Its Settings window writes to the same files, so c
 | Hyper+B | Balance sizes |
 | CAC+O | Overview |
 | CAC+V | Clipboard history |
-| Cmd+Space | Command palette (apps, windows, commands, files) |
+| Cmd+Space | Command palette: apps and files in one list |
 | CAC+` | Rex quick terminal |
 | Opt+` | Ghostty quick terminal |
 
@@ -40,7 +40,7 @@ No app-launch shortcuts. Every other OmniWM default is unassigned, except Opt+Cm
 
 ## Choices
 
-- **Cmd+Space**: `run_onchange_after_macos-defaults.sh.tmpl` puts Spotlight on Opt+Space.
+- **Cmd+Space**: `run_onchange_after_macos-defaults.sh.tmpl` puts Spotlight on Opt+Space. `commandPalette` in the settings turns on unified search and picks what it searches (`searchedModes`).
 - **CAC+8**: the same script turns off macOS "invert colors", which uses that key. CAC+comma, CAC+period, Hyper+comma and Hyper+period stay free because macOS uses them for contrast and diagnostics.
 - **Rex quick terminal**: Rex has its own, so OmniWM only runs `rex do client.quick_terminal.toggle`. No scratchpad slot or window rule to lose on restart. Needs Rex open with Remote Control on.
 - **Weather city** is personal: put `{ city = "…", units = "celsius" }` in `ai-os-private/omniwm/weather.luau`. Without it the widget stays hidden.

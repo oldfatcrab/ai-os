@@ -35,6 +35,8 @@ local settings: OmniWMSettings = {
     },
     gestures = { scrollEnabled = false }, -- three fingers belong to macOS three-finger drag
     clipboard = { historyEnabled = true },
+    -- Cmd+Space: one result list instead of a tab per kind
+    commandPalette = { unifiedSearch = true, searchedModes = { "applications", "files" } },
     scratchpads = { labels = { ["1"] = "S" } },
     workspaceBar = { enabled = true },
     hotkeys = {
