@@ -39,4 +39,5 @@ Experts that are not in memory are read from SSD when needed, so the share kept 
 
 - A 10 GB ceiling is too low with bge-m3 loaded: the request was aborted. Without bge-m3 even 9 GB works.
 - Not worth it here: MTP (1 GB more, about 8% faster writing) and Neural Engine prefill (4 GB more at the peak, 5% faster reading).
-- With thinking on, allow at least 20,000 output tokens: an article audit used 12,000 and was cut off.
+- With thinking on, allow at least 20,000 output tokens: an article audit needed 13,200 and was cut off at 12,000.
+- The context setting only rejects prompts that are longer; 32K, 64K and 128K gave the same text for the same prompt. Give the model one chapter, not the book: notes on chapter 1 got slightly worse with 53,000 or 111,000 tokens of the book in front of it. Memory held (peak 10 GB, no swap), reading took 3 and 6.6 minutes.
