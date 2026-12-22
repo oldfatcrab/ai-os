@@ -32,7 +32,7 @@ def quota(name, text):
             for label, minutes, w in (("5h", 300, usage.get("primary")), ("7d", 10080, usage.get("secondary")))
             if w
         ]
-    except (ValueError, LookupError, TypeError):
+    except (ValueError, LookupError, TypeError, AttributeError):
         return None
     return {"name": name, "windows": windows, "stale": False} if windows else None
 
@@ -82,7 +82,7 @@ def check():
     ok = '[{"usage":{"primary":{"usedPercent":31,"resetsAt":"1970-01-01T01:00:00Z"},"secondary":{"usedPercent":4}}}]'
     assert [(w["left"], w["reset"], w["length"]) for w in quota("C", ok)["windows"]] == [
         (69, 3600, 18000), (96, None, 604800)]
-    for bad in ("", '[{"error":{}}]', '[{"usage":{"primary":null}}]'):
+    for bad in ("", '[{"error":{}}]', '[{"usage":{"primary":null}}]', '[{"usage":null}]'):
         assert quota("C", bad) is None
     print("ok")
 

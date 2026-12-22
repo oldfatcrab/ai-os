@@ -20,19 +20,23 @@ macOS only for now; Linux (VPS) gets its own branch in the templates later.
 ```bash
 # 1. Homebrew: https://brew.sh
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-# 2. Get this repo
-git clone git@github.com:oldfatcrab/ai-os.git ~/workspaces/ai-os
+eval "$(/opt/homebrew/bin/brew shellenv)"
+# 2. Get this repo (https: no SSH key on a new Mac yet)
+git clone https://github.com/oldfatcrab/ai-os.git ~/workspaces/ai-os
 # 3. Install apps and tools
 brew bundle --file ~/workspaces/ai-os/Brewfile
 # 4. Put dotfiles in place (chezmoi keeps using this clone as its source)
 chezmoi init --source ~/workspaces/ai-os --apply
 ```
 
+If step 4 stops on a checksum error for `wanxiang-lts-zh-hans.gram`, its author has replaced the file: run
+`chezmoi apply --exclude externals` to finish everything else, then update the checksum in `home/.chezmoiexternal.toml`.
+
 Then do the manual steps in [docs/manual-steps.md](docs/manual-steps.md).
 
 ## Day to day
 
-- Installed something with brew: `add it to `Brewfile` by hand (personal apps: the one in `ai-os-private`), commit. Leave `codex` and `chatgpt` out of it: they are installed only for now.
+- Installed something with brew: add it to `Brewfile` by hand (personal apps: the one in `ai-os-private`), commit. Leave `codex` and `chatgpt` out of it: they are installed only for now.
 - Changed a dotfile: edit it under `home/`, run `chezmoi diff`, then `chezmoi apply`, commit.
 
 ## What's in it

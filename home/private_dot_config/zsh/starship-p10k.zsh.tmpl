@@ -1,8 +1,7 @@
 {{- $p := include "../themes/bicerin.toml" | fromToml -}}
 {{- $c := $p.colors -}}
 # Starship prompt with p10k-style extras that starship can't do alone.
-# Not loaded yet (trial). To switch from p10k: in ~/.zshrc drop the p10k lines and
-# add `source ~/.config/zsh/starship-p10k.zsh` (it runs `starship init zsh`).
+# Loaded from ~/.zshrc; it runs `starship init zsh`.
 # Needs Nerd Font glyphs. Costs ~8 ms per prompt inside a git repo, ~1 ms outside.
 # 0. Exit status like p10k: "✔", "1 ✘", "INT ✘", or a pipeline "0|1|0 ✔" / "0|1 ✘".
 #    Must run first in precmd, while $? and $pipestatus still hold the command's.

@@ -4,7 +4,7 @@ import json, re, select, subprocess, sys
 
 
 def connected(text):
-    names = re.findall(r'^\*?\s*\(Connected\).*"([^"]+)"\s*\[VPN:', text, re.M)
+    names = re.findall(r'^\*?\s*\(Connected\).*"([^"]+)"\s*\[', text, re.M)
     return ", ".join(names) or "off"
 
 
@@ -25,6 +25,8 @@ def check():
     row = '* (%s)   7F08 VPN (x) "Home"   [VPN:x]\n'
     assert connected(row % "Connected") == "Home"
     assert connected(row % "Disconnected") == connected("") == "off"
+    assert connected('* (Connected)   7F09 IPSec   "Office"   [IPSec]\n') == "Office"
+    assert connected('* (Connected)   7F0A PPP --> L2TP "Lab"   [PPP:L2TP]\n') == "Lab"
     print("ok")
 
 
