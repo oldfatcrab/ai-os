@@ -1,6 +1,6 @@
 # Agent services
 
-Installed 2026-12-21, no data from the old Mac, no agent uses them yet. oMLX (two models loaded) and Hindsight start at login; Magpie is software only, with no keys and no autostart. Each one speaks a standard HTTP API, so it can be swapped without touching the others.
+Installed 2026-12-21. Hindsight holds 10 memories chosen from the old Mac; no agent uses them yet. oMLX (two models loaded) and Hindsight start at login; Magpie is software only, with no keys and no autostart. Each one speaks a standard HTTP API, so it can be swapped without touching the others.
 
 | Service | What | Installed by | Start it | Address |
 | --- | --- | --- | --- | --- |
@@ -25,7 +25,7 @@ Text model: `mlx-community/Swift-Qwen4-35B-A3B-oQ4e-mtp`, UkisAI's fine-tune of 
 2. In the model's settings turn on: trust remote code, Qwen4 PLE SSD offload, MoE expert offload with **12.5%** resident, thinking, MTP. Context 65536, default model.
    For bge-m3: type embedding, context 8192 (its real limit). Its old settings were chat options that an embedding model ignores.
    **Pin both**: pinned models load when oMLX starts and are never unloaded.
-3. In the memory settings: custom ceiling, **16 GB**, for everything the server has loaded. oMLX then reads long prompts in smaller pieces. Scheduler: 2 requests at once, 16 texts per embedding batch. SSD cache: 20 GB, because "auto" may take half of the free disk.
+3. In the memory settings: custom ceiling, **16 GB**, for everything the server has loaded. oMLX then reads long prompts in smaller pieces. Scheduler: **1 request at a time** (three chapters sent together: all done in 198 s, with 2 at once 303 s; each expert change means reading from SSD), 16 texts per embedding batch. SSD cache: 20 GB, because "auto" may take half of the free disk.
 
 Experts that are not in memory are read from SSD when needed, so the share kept in memory changes speed, not accuracy. oMLX.app 0.8.8, 6,200-token prompt, one run each, no swap in any of them:
 
@@ -47,7 +47,8 @@ Experts that are not in memory are read from SSD when needed, so the share kept 
   | MTP + Neural Engine prefill | 8.8 GB | 16 GB | 330 / 272 tok/s | 14.4 tok/s |
 
   MTP gave exactly the same text as plain. Neural Engine prefill is off: it was no faster on 6,200 tokens, slower on 53,000, reached the ceiling, and computes part of the prompt in INT8, which changed the text.
-- Stress test with these settings, 18 minutes, embedding calls all the time: a 62,000-token prompt (240 s; 18 s when sent again, from the cache), two of 32,000 at once, six chapters at once, five short ones. Nothing failed except the prompt over 64K, which was refused as it should be. Peak 15 GB, no swap, both models stayed loaded, 8.8 GB afterwards.
+- The rest waits in oMLX's queue. Its length is fixed at 32 in the code, then callers get a 503 with Retry-After. The setting counts per model: bge-m3 still answered in 0.02 s (0.3 s at most) while Qwen4 was busy. Give callers a long timeout, an hour for chapters.
+- Stress test with 2 requests at once, 18 minutes, embedding calls all the time: a 62,000-token prompt (240 s; 18 s when sent again, from the cache), two of 32,000 at once, six chapters at once, five short ones. Nothing failed except the prompt over 64K, which was refused as it should be. Peak 15 GB, no swap, both models stayed loaded, 8.8 GB afterwards.
 - 12 GB is enough for both without MTP: embedding calls during a 53,000-token prompt were all answered within a second.
 - A 10 GB ceiling is too low with bge-m3 loaded: the request was aborted. Without bge-m3 even 9 GB works.
 - With thinking on, allow at least 20,000 output tokens: an article audit needed 13,200 and was cut off at 12,000.
