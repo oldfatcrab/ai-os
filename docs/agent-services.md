@@ -1,12 +1,11 @@
 # Agent services
 
-Installed 2026-12-21. Hindsight holds 10 memories chosen from the old Mac; Claude Code, Codex and Pi use Hindsight, in the `ai-os` folder only. oMLX (two models loaded) and Hindsight start at login; Magpie is software only, with no keys and no autostart. Each one speaks a standard HTTP API, so it can be swapped without touching the others.
+Installed 2026-12-21. Hindsight holds 10 memories chosen from the old Mac; Claude Code, Codex and Pi use Hindsight, in the `ai-os` folder only. oMLX (two models loaded) and Hindsight start at login. Each one speaks a standard HTTP API, so it can be swapped without touching the others.
 
 | Service | What | Installed by | Start it | Address |
 | --- | --- | --- | --- | --- |
 | [Hindsight](https://github.com/hindsightai/hindsight) | Agent memory | `home/run_onchange_after_hindsight.sh.tmpl` (uv, Python 3.13), then `hindsight/setup.sh` | at login | `127.0.0.1:8888` |
 | [oMLX](https://github.com/jundot/omlx) | Runs models on this Mac, OpenAI-style API | `home/run_onchange_after_omlx-app.sh.tmpl` | at login (`oMLX.app`) | `127.0.0.1:8000` |
-| [Magpie](https://usemagpie.ai) | Gateway that picks a model for each agent | Brewfile | `magpie daemon install` | `127.0.0.1:3425` |
 
 - **Hindsight** starts at login. Settings are in `hindsight/server.env`; after a change, run `hindsight/setup.sh` again. It adds oMLX's API key and writes `~/.hindsight/server/.env`. The log is `~/Library/Logs/com.golsonxie.hindsight.log`. To stop it: `launchctl bootout gui/$UID/com.golsonxie.hindsight`.
   - Embeddings come from bge-m3 in oMLX, so oMLX has to run. Changing that model means rebuilding the index. About 530 MB of memory with its own PostgreSQL.
@@ -23,7 +22,6 @@ Installed 2026-12-21. Hindsight holds 10 memories chosen from the old Mac; Claud
   - Search always returns something, also for an unrelated question. Pass `min_scores` (`{"semantic": 0.55}` found all 18 of 18 in a test with 50 made-up memories). The graph and time searches ignore this limit, so both are off in `server.env`. Test again once there are many real memories: is anything missed without them?
   - Python is pinned to 3.13 because onnxruntime has no 3.15 build yet.
 - **oMLX** is the app, not the Homebrew build: only the app has the native kernels, which read a prompt about twice as fast. It brings the `omlx` command too (`~/.omlx/bin`). Models and settings are in `~/.omlx`; requests need the API key from its settings.
-- **Magpie** is not used: tasks get their model when they start ([ai-os.toml](../ai-os.toml)), so nothing has to choose per request. Any `magpie` command, even `--help`, copies the Claude and Codex sign-ins into `~/.config/magpie` unless `magpie accounts discovery off` was run first (done on this Mac).
 
 ## Local models (tested 2026-12-22, Mac mini M4, 32 GB)
 

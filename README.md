@@ -49,7 +49,7 @@ Then do the manual steps in [docs/manual-steps.md](docs/manual-steps.md).
 - Neovim with the stock [LazyVim starter](https://www.lazyvim.org/installation), no extras, Bicerin colors: `home/private_dot_config/nvim`
 - Rex terminal: key bindings, Bicerin theme, settings script: `home/private_dot_config/rex`
 - Models for agent tasks: one table, `ai-os.toml`; switch vendor by changing `use`
-- For agents: oMLX (local models) and Hindsight (memory) start at login; software only so far: Magpie (model gateway) ([docs/agent-services.md](docs/agent-services.md))
+- For agents: oMLX (local models) and Hindsight (memory) start at login ([docs/agent-services.md](docs/agent-services.md))
 - lazygit, gh, chezmoi, node
 
 Private things live in the separate private repo `ai-os-private`, never here.

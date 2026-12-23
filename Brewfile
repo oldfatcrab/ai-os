@@ -81,9 +81,6 @@ tap "hashicorp/tap"
 brew "hashicorp/tap/terraform", trusted: true
 # Coding agent that works with any model
 brew "pi-coding-agent"
-# Model gateway: picks the model each coding agent uses
-tap "yetone/magpie-releases", "https://github.com/yetone/magpie-releases"
-brew "yetone/magpie-releases/magpie", trusted: true
 # Password manager that keeps all passwords secure behind one password
 cask "1password"
 # Command-line interface for 1Password
