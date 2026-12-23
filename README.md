@@ -38,6 +38,7 @@ Then do the manual steps in [docs/manual-steps.md](docs/manual-steps.md).
 
 - Installed something with brew: add it to `Brewfile` by hand (personal apps: the one in `ai-os-private`), commit. Leave `codex` and `chatgpt` out of it: they are installed only for now.
 - Changed a dotfile: edit it under `home/`, run `chezmoi diff`, then `chezmoi apply`, commit.
+- Added a background job: its LaunchAgent starts a program or an executable script (with a `#!` line) named after what it does, such as `hindsight-api`, directly. Never `sh`, `bash`, `python` or `node` with a script as argument: macOS lists the job under the name of the first program.
 
 ## What's in it
 
