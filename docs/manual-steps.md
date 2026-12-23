@@ -42,7 +42,7 @@ Every install or setting change on the Mac, newest last. "Manual" = a person has
 | 2026-12-21 | GPU, display and VPN in the bar; AI quota survives a restart | `home/private_dot_config/omniwm/shell/widgets/`, `chezmoi apply` | As in my old SketchyBar ([window-manager.md](window-manager.md)) | **yes** (allow both `provider.py`) |
 | 2026-12-21 | gitleaks 8.30.1 | `brew install gitleaks` | Stops commits with secrets in `ai-os-private` | no (Brewfile) |
 | 2026-12-22 | oMLX.app 0.8.8 instead of the Homebrew `omlx` (uninstalled); opens at login | `home/run_onchange_after_omlx-app.sh.tmpl`: signed dmg from the GitHub release, checked by sha256 (no cask exists) | Menu bar and native kernels ([agent-services.md](agent-services.md)) | **yes** (download the models and choose the settings) |
-| 2026-12-23 | Claude Code from the `claude-code@latest` cask; default model Sonnet at high effort | In `~/.claude/settings.json`: `"model": "sonnet"` and `"modelSettings": {"claude-sonnet-5-6": {"effortLevel": "high"}}` | One model for the main conversation, no switching; the file also holds hooks written by other tools, so the repo does not manage it | **yes** (add the two settings) |
+| 2026-12-23 | Claude Code from the `claude-code@latest` cask; default model Sonnet at high effort | In `~/.claude/settings.json`: `"model": "sonnet"` `"modelSettings": {"claude-sonnet-5-6": {"effortLevel": "high"}}` and `"env": {"ANTHROPIC_DEFAULT_SONNET_MODEL": "claude-sonnet-5-6", "ANTHROPIC_DEFAULT_OPUS_MODEL": "claude-opus-5-6"}` | One model for the main conversation, no switching; the file also holds hooks written by other tools, so the repo does not manage it | **yes** (add the three settings; in Orca chats `sonnet` and `opus` meant 5.5 without the last one) |
 
 ## Still manual
 
