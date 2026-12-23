@@ -87,8 +87,8 @@ cask "1password"
 cask "1password-cli"
 # Anthropic's official Claude AI desktop app
 cask "claude"
-# Terminal-based AI coding assistant
-cask "claude-code"
+# Terminal-based AI coding assistant (newest release: the `sonnet` and `opus` names follow the newest models)
+cask "claude-code@latest"
 # Anthropic's AI agent desktop app
 cask "claude-duet"
 # AI quota (Claude, Codex) in the menu bar
