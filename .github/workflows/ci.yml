@@ -2,15 +2,21 @@ name: ci
 on: [push, pull_request]
 jobs:
   check:
-    runs-on: macos-latest
+    # Not macos-latest: GitHub is short of arm64 Macs and fails jobs that wait 15 minutes for one.
+    runs-on: ubuntu-latest
     steps:
       # shortcut: plain clone because actions/checkout can't fetch SHA-256 repos; switch back when it can
       - run: git clone "https://github.com/${{ github.repository }}" . && git fetch origin "${{ github.sha }}" && git checkout "${{ github.sha }}"
-      - run: brew install gitleaks chezmoi ripgrep
+      - run: |
+          echo /home/linuxbrew/.linuxbrew/bin >> "$GITHUB_PATH"
+          /home/linuxbrew/.linuxbrew/bin/brew install gitleaks chezmoi ripgrep zsh
       - name: No secrets in history
         run: gitleaks git --redact --verbose .
       - name: chezmoi source renders
-        run: chezmoi apply --dry-run --verbose --exclude externals --source . --destination "$(mktemp -d)"
+        run: |
+          for os in darwin linux; do
+            chezmoi apply --dry-run --verbose --exclude externals --source . --destination "$(mktemp -d)" --override-data "{\"chezmoi\":{\"os\":\"$os\"}}"
+          done
       - name: Shell aliases fall back to the real commands
         run: zsh -f tests/aliases.zsh
       - name: AI quota widget parses codexbar output

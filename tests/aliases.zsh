@@ -62,9 +62,10 @@ real egrep '^*' a
 CASES
 
 # Output goes to a file here, so the wrappers must match the real command exactly.
+# Only stable output: free disk space, CPU time or the shared temp folder can change between the two runs.
 for cmd in 'grep foo a b' 'grep -rn foo .' 'grep nomatch a' 'grep foo missing' 'grep -c foo a' \
   "egrep 'foo|bar' a" "fgrep 'x+y' a" 'rg --sort path foo' 'rg -n foo a' 'rg --files --sort path' 'rg nomatch' \
-  'cat a b' 'cat -n a' 'diff a b' 'diff -u a a' 'ls -la' 'ls -lt' 'df -k' 'ps -p 1'; do
+  'cat a b' 'cat -n a' 'diff a b' 'diff -u a a' 'ls -la sub' 'ls -lt' 'df -k missing' 'ps -o pid,comm -p 1'; do
   words=("${(@Q)${(z)cmd}}")
   case $words[1] in *grep|rg) fn=(_pretty_grep $words) ;; *) fn=(_pretty_$words[1] "${(@)words[2,-1]}") ;; esac
   "${fn[@]}" > $d/../got.$$ 2>&1 </dev/null; g=$?
@@ -102,7 +103,9 @@ CASES
 # On a terminal (a pty from `script`), rg gets its color file; nothing is exported for agents.
 export XDG_CONFIG_HOME=$d/cfg; mkdir -p $XDG_CONFIG_HOME/ripgrep
 print -- '--colors=match:fg:1,2,3' > $XDG_CONFIG_HOME/ripgrep/config
-got=$(TERM=xterm-256color script -q /dev/null zsh -fc "source ${(q)aliases_file}; _pretty_grep rg -o foo b; print env=\$RIPGREP_CONFIG_PATH." </dev/null)
+code="source ${(q)aliases_file}; _pretty_grep rg -o foo b; print env=\$RIPGREP_CONFIG_PATH."
+if [[ $OSTYPE == linux* ]]; then pty=(script -qc "zsh -fc ${(qq)code}" /dev/null); else pty=(script -q /dev/null zsh -fc $code); fi
+got=$(TERM=xterm-256color $pty </dev/null)
 [[ $got == *'38;2;1;2;3'*'env=.'* ]] || bad "rg color config on a terminal: ${(V)got}"
 got=$(_pretty_grep rg --color=always -o foo b); [[ $got != *'38;2;1;2;3'* ]] || bad "rg config used in a pipe"
 
