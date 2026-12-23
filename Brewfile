@@ -28,6 +28,8 @@ brew "git-delta"
 brew "git-lfs"
 # Stops commits that contain secrets
 brew "gitleaks"
+# Google Workspace command-line tool (`gws`)
+brew "googleworkspace-cli"
 # Terminal UI for Docker
 brew "lazydocker"
 # Simple terminal UI for git commands
