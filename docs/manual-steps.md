@@ -43,6 +43,7 @@ Every install or setting change on the Mac, newest last. "Manual" = a person has
 | 2026-12-21 | gitleaks 8.30.1 | `brew install gitleaks` | Stops commits with secrets in `ai-os-private` | no (Brewfile) |
 | 2026-12-22 | oMLX.app 0.8.8 instead of the Homebrew `omlx` (uninstalled); opens at login | `home/run_onchange_after_omlx-app.sh.tmpl`: signed dmg from the GitHub release, checked by sha256 (no cask exists) | Menu bar and native kernels ([agent-services.md](agent-services.md)) | **yes** (download the models and choose the settings) |
 | 2026-12-23 | Claude Code from the `claude-code@latest` cask; default model Sonnet at high effort | In `~/.claude/settings.json`: `"model": "sonnet"` `"modelSettings": {"claude-sonnet-5-6": {"effortLevel": "high"}}` and `"env": {"ANTHROPIC_DEFAULT_SONNET_MODEL": "claude-sonnet-5-6", "ANTHROPIC_DEFAULT_OPUS_MODEL": "claude-opus-5-6"}` | One model for the main conversation, no switching; the file also holds hooks written by other tools, so the repo does not manage it | **yes** (add the three settings; in Orca chats `sonnet` and `opus` meant 5.5 without the last one) |
+| 2026-12-24 | TypeWhisper 1.9.0 and the speech model `mlx-community/Qwen3-ASR-1.7B-8bit` (2.5 GB) in oMLX | `brew install --cask typewhisper`; `uvx --from huggingface_hub hf download` (stalled behind the proxy, finished with `curl -C -`, sha256 checked) | Local voice dictation ([agent-services.md](agent-services.md#dictation-set-up-2026-12-24)) | **yes** (see Still manual) |
 
 ## Still manual
 
@@ -62,3 +63,9 @@ Every install or setting change on the Mac, newest last. "Manual" = a person has
 - **tldr pages**: run `tldr --update` once after installing, and again when pages feel old.
 - **Docker Desktop**: `brew install --cask docker-desktop` asks for your Mac password. Open it once and accept its terms.
 - **oMLX**: download the two models and choose the settings in [agent-services.md](agent-services.md#local-models-tested-2026-12-22-mac-mini-m4-32-gb). If macOS asks, let the terminal control System Events: that adds the login item.
+- **TypeWhisper**: open it, allow Microphone and Accessibility. Then:
+  1. Integrations > Marketplace: install **OpenAI Compatible** (a plugin the app downloads itself).
+  2. In its settings: base URL `http://127.0.0.1:8000/v1`, API key from oMLX's settings, model `Qwen3-ASR-1.7B-8bit`, transport Batch, upload format WAV. Make it the transcription engine.
+  3. Hotkeys > Push-to-Talk: record the key. Not right Command or right Option (Claude Quick Write).
+  4. Choose the input device `AU05`, and add the words it gets wrong to the Dictionary.
+  - Vibe Key (Ulanzi AU05): K1 is meant to send Fn on macOS, which needs Ulanzi Studio running (not in Homebrew, not installed). In a quiet room turn Studio's noise reduction off, hold the unit close to the mouth, and lengthen its sleep timer (it disconnects after 5 minutes idle).

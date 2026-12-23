@@ -114,3 +114,5 @@ cask "rex-app"
 cask "squirrel-app"
 # Mesh VPN based on WireGuard
 cask "tailscale-app"
+# Hold-to-talk dictation, speech model in oMLX (docs/agent-services.md)
+cask "typewhisper"

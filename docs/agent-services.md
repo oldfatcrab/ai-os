@@ -23,6 +23,23 @@ Installed 2026-12-21. Hindsight holds 10 memories chosen from the old Mac; Claud
   - Python is pinned to 3.13 because onnxruntime has no 3.15 build yet.
 - **oMLX** is the app, not the Homebrew build: only the app has the native kernels, which read a prompt about twice as fast. It brings the `omlx` command too (`~/.omlx/bin`). Models and settings are in `~/.omlx`; requests need the API key from its settings.
 
+## Dictation (set up 2026-12-24)
+
+TypeWhisper (hold a key, speak, release) sends the recording to `Qwen3-ASR-1.7B-8bit` in oMLX over `/v1/audio/transcriptions`. Model: `mlx-community/Qwen3-ASR-1.7B-8bit` in `~/.omlx/models/mlx-community/`, not pinned, so it loads on first use. Restart oMLX (or reload models in its admin page) after adding it. Settings in TypeWhisper are by hand: [manual-steps.md](manual-steps.md#still-manual).
+
+Measured with a 10 s clip made by `say`, Chinese with English terms, not a real whisper:
+
+| Case | Time |
+| --- | --- |
+| first use (loads the model) | 2.5 s |
+| loaded, WAV | 1.0 s |
+| loaded, M4A upload | 2.1 s (one run) |
+| while Qwen4 was writing | 1.1 s |
+
+oMLX used 8 GB before, 10 GB with the speech model, 12 GB at peak with Qwen4 writing, no swap, under the 16 GB ceiling. Without a word list it wrote "Claude Code" as "cloud code"; with the words in the request's `prompt` (TypeWhisper's dictionary) it was right. No live text while speaking: TypeWhisper's realtime mode needs `/v1/realtime` for transcription, which oMLX uses for voice chat.
+
+To swap the model: put another speech model in `~/.omlx/models` and pick it in TypeWhisper. To swap the server or app: anything that speaks `/v1/audio/transcriptions` works; change the base URL.
+
 ## Local models (tested 2026-12-22, Mac mini M4, 32 GB)
 
 Text model: `mlx-community/Swift-Qwen4-35B-A3B-oQ4e-mtp`, UkisAI's fine-tune of Qwen4-35B-A3B, 35 GB on disk. On a new Mac:
