@@ -86,6 +86,8 @@ cask "1password-cli"
 cask "claude"
 # Terminal-based AI coding assistant
 cask "claude-code"
+# Anthropic's AI agent desktop app
+cask "claude-duet"
 # AI quota (Claude, Codex) in the menu bar
 cask "codexbar"
 # Docker Desktop (asks for your Mac password)
