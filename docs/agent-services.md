@@ -19,7 +19,7 @@ Installed 2026-12-21. Hindsight holds 10 memories chosen from the old Mac; Claud
   - Add a folder to `optInPaths` to turn memory on there. Anywhere else nothing is read or stored. To turn it off everywhere: `"disabled": true`.
   - The first message of a session gets at most 1,000 tokens of matching memories. A session is saved every 10 messages, or after 10 quiet minutes.
   - `NO_PROXY` is needed: without it, calls to oMLX went through the macOS system proxy and failed with 502.
-  - Search always returns something, also for an unrelated question. Pass `min_scores` (`{"semantic": 0.55}` found all 18 of 18 in a test with 50 made-up memories). The graph and time searches ignore this limit, so both are off in `server.env`. Test again once there are many real memories: is anything missed without them?
+  - Search always returns something, also for an unrelated question. `min_scores` cuts that off: `{"semantic": 0.6}` is in use, on observations only, set in `private_coding-agent.json` (in a test with made-up memories: about 2 per question, none for unrelated questions). The graph and time searches ignore this limit, so both are off in `server.env`. Test again once there are many real memories: is anything missed without them?
   - Python is pinned to 3.13 because onnxruntime has no 3.15 build yet.
 - **oMLX** is the app, not the Homebrew build: only the app has the native kernels, which read a prompt about twice as fast. It brings the `omlx` command too (`~/.omlx/bin`). Models and settings are in `~/.omlx`; requests need the API key from its settings.
 
