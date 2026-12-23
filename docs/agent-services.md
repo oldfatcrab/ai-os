@@ -1,6 +1,6 @@
 # Agent services
 
-Installed 2026-12-21. Hindsight holds 10 memories chosen from the old Mac; Claude Code uses them, in the `ai-os` folder only. oMLX (two models loaded) and Hindsight start at login; Magpie is software only, with no keys and no autostart. Each one speaks a standard HTTP API, so it can be swapped without touching the others.
+Installed 2026-12-21. Hindsight holds 10 memories chosen from the old Mac; Claude Code, Codex and Pi use Hindsight, in the `ai-os` folder only. oMLX (two models loaded) and Hindsight start at login; Magpie is software only, with no keys and no autostart. Each one speaks a standard HTTP API, so it can be swapped without touching the others.
 
 | Service | What | Installed by | Start it | Address |
 | --- | --- | --- | --- | --- |
@@ -13,6 +13,10 @@ Installed 2026-12-21. Hindsight holds 10 memories chosen from the old Mac; Claud
   - Haiku extracts the memories and Sonnet consolidates them, through this Mac's Claude login, so new conversation text goes to Anthropic. For another vendor change provider and model in `server.env`. The stored memories stay.
   - It keeps general knowledge only (`HINDSIGHT_API_RETAIN_MISSION`). What concerns one project goes into that project's Markdown files.
 - **Claude Code and Hindsight**: `npx @vectorize-io/hindsight-coding-agents@0.10.1 install claude-code --server self-hosted --api-url http://127.0.0.1:8888`. It adds three hooks to `~/.claude/settings.json`, an MCP server and two skills; `uninstall claude-code` removes them. Settings: `home/private_dot_hindsight/private_coding-agent.json`.
+  - Codex and Pi: the same command with `install codex` or `install pi`, same settings. Codex runs the hooks only after you trust them: start `codex` in this folder and accept.
+  - Six Claude Code sessions at once while Qwen4 wrote: all worked, no swap. With Hindsight stopped, Claude Code works as usual, without memory.
+- **Pi** (`pi-coding-agent` in the Brewfile) uses Qwen4 in oMLX: `home/private_dot_pi/private_agent/private_models.json`. Its default model is in `~/.pi/agent/settings.json` (`defaultProvider`: `omlx`, `defaultModel`), which Pi rewrites itself, so it is not managed here. A short answer took 33 s, a longer one 2 minutes. For another vendor: `/login`, then `/model`.
+- **Settings of the connection**:
   - Add a folder to `optInPaths` to turn memory on there. Anywhere else nothing is read or stored. To turn it off everywhere: `"disabled": true`.
   - The first message of a session gets at most 1,000 tokens of matching memories. A session is saved every 10 messages, or after 10 quiet minutes.
   - `NO_PROXY` is needed: without it, calls to oMLX went through the macOS system proxy and failed with 502.

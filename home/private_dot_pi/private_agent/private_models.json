@@ -1,0 +1,14 @@
+{
+  "$schema": "https://pi.dev/schemas/models.schema.json",
+  "providers": {
+    "omlx": {
+      "baseUrl": "http://127.0.0.1:8000/v1",
+      "api": "openai-completions",
+      "apiKey": "!plutil -extract auth.api_key raw -o - ~/.omlx/settings.json",
+      "models": [
+        { "id": "Swift-Qwen4-35B-A3B-oQ4e-mtp", "name": "Qwen4 (this Mac)", "reasoning": true, "contextWindow": 65536, "maxTokens": 20000,
+          "compat": { "supportsDeveloperRole": false, "thinkingFormat": "qwen-chat-template" } }
+      ]
+    }
+  }
+}
