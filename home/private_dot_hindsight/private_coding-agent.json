@@ -9,7 +9,7 @@
   "retainTags": [
     "project:{gitProject}"
   ],
-  "retainContext": "A coding session. Lines from the user are the user's words, sometimes wrapped in tags or relayed by a coordinator. Lines from the assistant are only background: never record what the assistant did, said, found or finished.",
+  "retainContext": "A coding session. Lines from the user are the user's words, sometimes wrapped in tags or relayed by a coordinator. Lines from the assistant are only background: never record what the assistant did, said, found or finished, nor memories it quotes (they are already stored).",
   "retainActions": false,
   "manageBankConfig": false,
   "writeTools": false,
