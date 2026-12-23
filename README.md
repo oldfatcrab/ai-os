@@ -48,6 +48,7 @@ Then do the manual steps in [docs/manual-steps.md](docs/manual-steps.md).
 - Chinese input: [Squirrel](https://rime.im) with rime-frost (白霜) full pinyin and the 万象 grammar model, Sogou-like keys, Bicerin colors: `home/private_Library/Rime` ([docs/input-method.md](docs/input-method.md))
 - Neovim with the stock [LazyVim starter](https://www.lazyvim.org/installation), no extras, Bicerin colors: `home/private_dot_config/nvim`
 - Rex terminal: key bindings, Bicerin theme, settings script: `home/private_dot_config/rex`
+- Models for agent tasks: one table, `ai-os.toml`; switch vendor by changing `use`
 - For agents: oMLX (local models) and Hindsight (memory) start at login; software only so far: Magpie (model gateway) ([docs/agent-services.md](docs/agent-services.md))
 - lazygit, gh, chezmoi, node
 
