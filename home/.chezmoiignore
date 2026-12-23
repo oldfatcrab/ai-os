@@ -1,5 +1,6 @@
 {{ if ne .chezmoi.os "darwin" }}
 .config/codexbar
+.config/mic-lock
 .config/omniwm
 Library/Rime
 .ssh/config

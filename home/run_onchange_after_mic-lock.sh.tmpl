@@ -1,0 +1,22 @@
+{{ if eq .chezmoi.os "darwin" -}}
+#!/bin/zsh
+# Locks the default microphone at login. Another microphone: change `mic` and run `chezmoi apply`.
+# source: {{ include "private_dot_config/mic-lock/mic-lock.swift" | sha256sum }}
+set -eu
+mic=AU05
+label=com.golsonxie.mic-lock
+bin="$HOME/.local/bin/mic-lock"
+plist="$HOME/Library/LaunchAgents/$label.plist"
+mkdir -p "${bin:h}" "${plist:h}"
+xcrun swiftc -O "$HOME/.config/mic-lock/mic-lock.swift" -o "$bin"
+
+plutil -create xml1 "$plist"
+plutil -insert Label -string "$label" "$plist"
+plutil -insert ProgramArguments -array "$plist"
+plutil -insert ProgramArguments -string "$bin" -append "$plist"
+plutil -insert ProgramArguments -string "$mic" -append "$plist"
+plutil -insert RunAtLoad -bool true "$plist"
+plutil -insert KeepAlive -bool true "$plist"
+launchctl bootout --wait "gui/$UID/$label" 2>/dev/null || true
+launchctl bootstrap "gui/$UID" "$plist"
+{{ end -}}

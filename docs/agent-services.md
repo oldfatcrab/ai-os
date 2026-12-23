@@ -38,6 +38,8 @@ Measured with a 10 s clip made by `say`, Chinese with English terms, not a real 
 
 oMLX used 8 GB before, 10 GB with the speech model, 12 GB at peak with Qwen4 writing, no swap, under the 16 GB ceiling. Without a word list it wrote "Claude Code" as "cloud code"; with the words in the request's `prompt` (TypeWhisper's dictionary) it was right. No live text while speaking: TypeWhisper's realtime mode needs `/v1/realtime` for transcription, which oMLX uses for voice chat.
 
+`mic-lock` keeps the Vibe Key's microphone (`AU05`) the default while it is plugged in ([manual-steps.md](manual-steps.md)).
+
 To swap the model: put another speech model in `~/.omlx/models` and pick it in TypeWhisper. To swap the server or app: anything that speaks `/v1/audio/transcriptions` works; change the base URL.
 
 ## Local models (tested 2026-12-22, Mac mini M4, 32 GB)
