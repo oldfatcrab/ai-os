@@ -18,6 +18,8 @@ brew "eza"
 brew "fastfetch"
 # Simple, fast and user-friendly alternative to find
 brew "fd"
+# Video and audio converter
+brew "ffmpeg"
 # Command-line fuzzy finder written in Go
 brew "fzf"
 # GitHub command-line tool
@@ -56,6 +58,8 @@ brew "tree-sitter-cli"
 brew "uv"
 # Generator for LS_COLORS with support for multiple color themes
 brew "vivid"
+# Speech to text on this Mac (needs a model, see the content-auditor skill)
+brew "whisper-cpp"
 # Blazing fast terminal file manager written in Rust, based on async I/O
 brew "yazi"
 # jq for YAML, XML and TOML
