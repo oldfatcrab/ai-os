@@ -1,6 +1,6 @@
 # Agent services
 
-Installed 2026-12-21. Hindsight holds 10 memories chosen from the old Mac; no agent uses them yet. oMLX (two models loaded) and Hindsight start at login; Magpie is software only, with no keys and no autostart. Each one speaks a standard HTTP API, so it can be swapped without touching the others.
+Installed 2026-12-21. Hindsight holds 10 memories chosen from the old Mac; Claude Code uses them, in the `ai-os` folder only. oMLX (two models loaded) and Hindsight start at login; Magpie is software only, with no keys and no autostart. Each one speaks a standard HTTP API, so it can be swapped without touching the others.
 
 | Service | What | Installed by | Start it | Address |
 | --- | --- | --- | --- | --- |
@@ -10,7 +10,11 @@ Installed 2026-12-21. Hindsight holds 10 memories chosen from the old Mac; no ag
 
 - **Hindsight** starts at login. Settings are in `hindsight/server.env`; after a change, run `hindsight/setup.sh` again. It adds oMLX's API key and writes `~/.hindsight/server/.env`. The log is `~/Library/Logs/com.golsonxie.hindsight.log`. To stop it: `launchctl bootout gui/$UID/com.golsonxie.hindsight`.
   - Embeddings come from bge-m3 in oMLX, so oMLX has to run. Changing that model means rebuilding the index. About 530 MB of memory with its own PostgreSQL.
-  - No LLM yet: text is stored as it is. To add one, set `HINDSIGHT_API_LLM_PROVIDER`, `_MODEL` and `_API_KEY`.
+  - Haiku extracts the memories and Sonnet consolidates them, through this Mac's Claude login, so new conversation text goes to Anthropic. For another vendor change provider and model in `server.env`. The stored memories stay.
+  - It keeps general knowledge only (`HINDSIGHT_API_RETAIN_MISSION`). What concerns one project goes into that project's Markdown files.
+- **Claude Code and Hindsight**: `npx @vectorize-io/hindsight-coding-agents@0.10.1 install claude-code --server self-hosted --api-url http://127.0.0.1:8888`. It adds three hooks to `~/.claude/settings.json`, an MCP server and two skills; `uninstall claude-code` removes them. Settings: `home/private_dot_hindsight/private_coding-agent.json`.
+  - Add a folder to `optInPaths` to turn memory on there. Anywhere else nothing is read or stored. To turn it off everywhere: `"disabled": true`.
+  - The first message of a session gets at most 1,000 tokens of matching memories. A session is saved every 10 messages, or after 10 quiet minutes.
   - `NO_PROXY` is needed: without it, calls to oMLX went through the macOS system proxy and failed with 502.
   - Search always returns something, also for an unrelated question. Pass `min_scores` (`{"semantic": 0.55}` found all 18 of 18 in a test with 50 made-up memories). The graph and time searches ignore this limit, so both are off in `server.env`. Test again once there are many real memories: is anything missed without them?
   - Python is pinned to 3.13 because onnxruntime has no 3.15 build yet.

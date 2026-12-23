@@ -1,0 +1,39 @@
+{
+  "apiUrl": "http://127.0.0.1:8888",
+  "serverMode": "self-hosted",
+  "bankId": "golson",
+  "optInOnly": true,
+  "optInPaths": [
+    "~/workspaces/ai-os"
+  ],
+  "retainTags": [
+    "project:{gitProject}"
+  ],
+  "retainContext": "A coding session. Lines from the user are the user's words, sometimes wrapped in tags or relayed by a coordinator. Lines from the assistant are only background: never record what the assistant did, said, found or finished.",
+  "retainActions": false,
+  "manageBankConfig": false,
+  "writeTools": false,
+  "autoInject": "recall",
+  "recallOptions": {
+    "types": [
+      "observation"
+    ],
+    "budget": "low",
+    "max_tokens": 1000,
+    "min_scores": {
+      "semantic": 0.6
+    }
+  },
+  "autoSeed": false,
+  "gitIngest": "none",
+  "codebaseSurvey": false,
+  "autoUpdate": false,
+  "pageTriggerType": "manual",
+  "pages": {
+    "Component map": false,
+    "Core concepts": false,
+    "Conventions and patterns": false,
+    "Key decisions and rationale": false,
+    "Initiatives and enhancements": false
+  }
+}
