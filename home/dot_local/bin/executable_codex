@@ -1,4 +1,0 @@
-#!/bin/sh
-# Codex's own sandbox lets it read the whole disk and cannot run inside ours, so it is off here.
-AGENT_HOME="${CODEX_HOME:-$HOME/.codex}" exec "$HOME/.local/bin/agent-sandbox" \
-  /opt/homebrew/bin/codex -c 'sandbox_mode="danger-full-access"' "$@"

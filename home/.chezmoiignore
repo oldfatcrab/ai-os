@@ -6,5 +6,4 @@ Library/Rime
 .ssh/config
 .local/bin/agent-sandbox
 .local/bin/pi
-.local/bin/codex
 {{ end }}
