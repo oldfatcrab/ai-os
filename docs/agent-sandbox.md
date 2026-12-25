@@ -5,11 +5,13 @@ the home folder and other disks under `/Volumes` are closed. The internet is not
 
 | Agent | What enforces it |
 |---|---|
-| Pi, or any command line agent without a sandbox | `agent-sandbox <command>` (`home/dot_local/bin/executable_agent-sandbox`, macOS `sandbox-exec`) |
+| Pi, Codex, or any command line agent without a good enough sandbox | `agent-sandbox <command>` (`home/dot_local/bin/executable_agent-sandbox`, macOS `sandbox-exec`) |
 | Claude Code, in the desktop app, Orca or a terminal | its own sandbox, in `~/.claude/settings.json` (below) |
 
-`~/.local/bin/pi` is a two-line shim around the first one, so every launcher gets it. A new agent gets a shim of
-its own. An agent that needs another folder: add one line to the list in `agent-sandbox`.
+`~/.local/bin/pi` and `~/.local/bin/codex` are small shims around the first one, so every command line launcher
+gets it. A new agent gets a shim of its own, which names its folder in `AGENT_HOME`. Any other folder: add one
+line to the list in `agent-sandbox`. The Codex shim turns Codex's own sandbox off: it could read the whole disk,
+and it cannot run inside this one.
 
 The wrapper also refuses what would get around it: asking another app (`open`, Apple Events, Rex, Orca, Docker),
 and writing to Homebrew, `/Applications` or the zsh completion cache.
@@ -22,6 +24,7 @@ Test: `agent-sandbox sh tests/agent-sandbox.sh`. For Claude Code, ask it to run 
 - `~/workspaces` is writable, and it holds things that later run unsandboxed: the chezmoi source and git hooks.
   Read `chezmoi diff` before `chezmoi apply`.
 - Claude Code's hooks and local MCP servers run outside its sandbox.
+- The ChatGPT desktop app runs its own Codex, which the shim does not reach.
 - Claude Code treats its start folder as open. The `claude` function in `dot_zshrc` starts it in `~/workspaces`
   when you are in the home folder. In the desktop app, do not pick the home folder.
 

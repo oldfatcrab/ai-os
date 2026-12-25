@@ -1,8 +1,9 @@
 #!/bin/sh
 # Run a command line agent that has no sandbox of its own: agent-sandbox <command> [args...]
-# Under the home folder and /Volumes it can only use the folders listed below.
+# Under the home folder and /Volumes it can only use the folders listed below, plus its own
+# folder, named in AGENT_HOME.
 # The internet is not restricted. Claude Code has its own sandbox: docs/agent-sandbox.md
-exec /usr/bin/sandbox-exec -D HOME="$HOME" -p '
+exec /usr/bin/sandbox-exec -D HOME="$HOME" -D AGENT="${AGENT_HOME:-$HOME/workspaces}" -p '
 (version 1)
 (allow default)
 (define (home path) (string-append (param "HOME") path))
@@ -15,7 +16,7 @@ exec /usr/bin/sandbox-exec -D HOME="$HOME" -p '
 (allow file-read-data file-write*
   (subpath (home "/workspaces"))
   (subpath vault)
-  (subpath (home "/.pi"))
+  (subpath (param "AGENT"))
   (subpath (home "/.npm"))
   (subpath (home "/.cache"))
   (subpath (home "/.hindsight/coding-agents-logs"))
