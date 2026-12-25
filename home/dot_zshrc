@@ -52,6 +52,9 @@ source "$ZCONF/aliases.zsh"
 source "$ZCONF/syntax-highlighting.zsh"
 source "$ZCONF/vi-mode.zsh"
 source "$HOMEBREW_PREFIX/opt/zsh-vi-mode/share/zsh-vi-mode/zsh-vi-mode.plugin.zsh"
+# Claude Code treats the folder it starts in as open to it (docs/agent-sandbox.md): never the home folder.
+claude() { ( [[ $PWD != $HOME ]] || cd ~/workspaces && command claude "$@" ) }
+
 # oMLX: CLI shim path begin
 case ":$PATH:" in
   *":$HOME/.omlx/bin:"*) ;;

@@ -4,4 +4,6 @@
 .config/omniwm
 Library/Rime
 .ssh/config
+.local/bin/agent-sandbox
+.local/bin/pi
 {{ end }}

@@ -1,0 +1,61 @@
+#!/bin/sh
+# Run a command line agent that has no sandbox of its own: agent-sandbox <command> [args...]
+# Under the home folder and /Volumes it can only use the folders listed below.
+# The internet is not restricted. Claude Code has its own sandbox: docs/agent-sandbox.md
+exec /usr/bin/sandbox-exec -D HOME="$HOME" -p '
+(version 1)
+(allow default)
+(define (home path) (string-append (param "HOME") path))
+(define vault (home "/Library/Mobile Documents/iCloud~md~obsidian/Documents/Obsidian"))
+(define op (home "/Library/Group Containers/2BUA8C4S2C.com.1password"))
+
+(deny file-read-data file-write* (subpath (param "HOME")) (subpath "/Volumes"))
+
+; read and write
+(allow file-read-data file-write*
+  (subpath (home "/workspaces"))
+  (subpath vault)
+  (subpath (home "/.pi"))
+  (subpath (home "/.npm"))
+  (subpath (home "/.cache"))
+  (subpath (home "/.hindsight/coding-agents-logs"))
+  (subpath (home "/Library/Caches")))
+
+; read only: tools, git and command line logins, shared skills, memory and Orca hooks
+(allow file-read-data
+  (subpath (home "/.hindsight"))
+  (subpath (home "/.local"))
+  (subpath (home "/.agents"))
+  (subpath (home "/.orca"))
+  (subpath (home "/Library/Application Support/orca/agent-hooks"))
+  (literal (home "/.omlx/settings.json"))  ; the local model key, for Pi
+  (literal (home "/.gitconfig"))
+  (subpath (home "/.config/git"))
+  (subpath (home "/.config/gh"))
+  (subpath (home "/.config/gws"))
+  (subpath (home "/.config/gws-standup"))
+  (subpath (home "/.config/op"))
+  (literal (home "/.ssh/config"))
+  (literal (home "/.ssh/known_hosts"))
+  (subpath (home "/Library/Keychains"))
+  (subpath op))  ; the 1Password command line
+
+; private notes, their history and their copies stay closed, also after a rename
+(deny file-read* file-write*
+  (subpath (string-append vault "/Personal"))
+  (regex #"/workspaces/[^/]*personal[^/]*\.git(/|$)")
+  (regex #"/workspaces/[^/]+/Obsidian/Personal(/|$)"))
+(deny file-write* (regex #"/workspaces/ai-os-backups[^/]*(/|$)"))
+(deny file-write-unlink (literal vault) (literal (home "/workspaces")))
+
+; nothing that would run later, outside this sandbox
+(deny file-write* (subpath "/opt/homebrew") (subpath "/Applications") (subpath (home "/.cache/zsh")))
+
+; no other program may do the work for it
+(deny appleevent-send lsopen job-creation)
+(deny network-outbound
+  (subpath (home "/Library/Application Support/rex"))
+  (subpath (home "/Library/Application Support/orca"))
+  (subpath (home "/.docker"))
+  (literal "/private/var/run/docker.sock"))
+' "$@"
