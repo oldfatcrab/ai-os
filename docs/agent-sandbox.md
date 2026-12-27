@@ -28,7 +28,10 @@ Test: `agent-sandbox sh tests/agent-sandbox.sh`. For Claude Code, ask it to run 
 
 ## Claude Code
 
-Sandboxed Claude Code cannot run `brew install` or `chezmoi apply`: run those yourself.
+`brew install` and `chezmoi apply` run outside the sandbox without asking. Anything else that has to leave it
+(another disk, opening apps, controlling Rex, writing outside the folders above) asks first; an unattended run
+waits there. `chezmoi apply` runs scripts from this repo, which agents can edit, so it is also a way out that
+does not ask. macOS permissions still apply outside the sandbox.
 
 `~/.claude/settings.json` also holds hooks written by other tools, so this repo does not manage it. Merge in
 (`<home>` is your home folder; `<vault>` is `~/Library/Mobile Documents/iCloud~md~obsidian/Documents/Obsidian`):
@@ -38,7 +41,8 @@ Sandboxed Claude Code cannot run `brew install` or `chezmoi apply`: run those yo
   "sandbox": {
     "enabled": true,
     "failIfUnavailable": true,
-    "allowUnsandboxedCommands": false,
+    "allowUnsandboxedCommands": true,
+    "excludedCommands": ["brew install *", "chezmoi apply *"],
     "enableWeakerNetworkIsolation": true,
     "filesystem": {
       "allowRead": ["~/.local", "~/.npm", "~/.cache", "~/Library/Caches", "~/Library/Keychains", "~/.agents",
@@ -60,6 +64,8 @@ Sandboxed Claude Code cannot run `brew install` or `chezmoi apply`: run those yo
   },
   "permissions": {
     "blockReadsOutsideWorkingDirectories": true,
+    "allow": ["Bash(brew install *)", "Bash(chezmoi apply *)"],
+    "ask": ["Bash(dangerouslyDisableSandbox:true)"],
     "additionalDirectories": ["<home>/workspaces", "<home>/Library/Mobile Documents/iCloud~md~obsidian/Documents/Obsidian"],
     "deny": ["Read(<vault>/Personal/**)", "Read(~/workspaces/<private repo or copy>/**)"]
   }
