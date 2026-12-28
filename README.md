@@ -49,7 +49,7 @@ Then do the manual steps in [docs/manual-steps.md](docs/manual-steps.md).
 - Neovim with the stock [LazyVim starter](https://www.lazyvim.org/installation), no extras, Bicerin colors: `home/private_dot_config/nvim`
 - Rex terminal: key bindings, Bicerin theme, settings script: `home/private_dot_config/rex`
 - For agents: oMLX (local models) and Hindsight (memory) start at login ([docs/agent-services.md](docs/agent-services.md))
-- Agent sandbox: agents get `~/workspaces`, not the rest of the home folder ([docs/agent-sandbox.md](docs/agent-sandbox.md))
+- Agent sandbox for Pi: `~/workspaces`, not the rest of the home folder; Claude Code runs without one ([docs/agent-sandbox.md](docs/agent-sandbox.md))
 - lazygit, gh, chezmoi, node
 
 Private things live in the separate private repo `ai-os-private`, never here.
