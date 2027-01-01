@@ -26,13 +26,13 @@ function look.scratchpadIcon(slot, real, member, _scratchpad, _style, m)
     look.windowIcon(slot, real, member, nil, m)
 end
 
+-- The app's name instead of the window title, which scrolled; the title is still in the tooltip.
 function look.activeWindowBar(ctx, m)
     local scale = look.scale(ctx)
     local props: { [any]: any } = {}
     if m.showIcon then props[1] = look.appIcon(m.app, 16 * scale, "secondaryForeground") end
     if m.showText then
-        props[#props + 1] = ui.row{ scroll = true, marquee = true, maxWidth = m.maxWidth,
-            look.text{ text = m.title, size = 13 * scale, weight = "medium" } }
+        props[#props + 1] = look.text{ text = m.app, size = 13 * scale, weight = "medium", maxWidth = m.maxWidth }
     end
     return look.bar(ctx, props)
 end
